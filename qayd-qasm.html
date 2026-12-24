@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA(YD+SM) (qayd-qasm) | ZAXAM-TECH</title>
+  <meta name="description" content="QA(YD+SM): Pre-execution quantum circuit reviewer and hydrodynamic phase-tube compiler for OpenQASM 3.0." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #111827;
+      --elevated: #0f172a;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #e2e8f0;
+      --text-bright: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --btn-bg: #0284c7;
+      --ok: #34d399;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; margin: 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2.5rem; }
+    .header a { color: var(--muted); text-decoration: none; margin-left: 1.25rem; font-size: 0.92rem; }
+    .header a:hover { color: var(--text-bright); }
+    .pill { display: inline-block; background: var(--surface); border: 1px solid var(--border-strong); color: var(--accent); padding: 0.25rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    h1 { color: var(--text-bright); font-size: 2.15rem; margin: 0.75rem 0; }
+    h1 code { font-size: 0.65em; color: var(--muted); background: var(--elevated); padding: 0.15rem 0.5rem; border-radius: 6px; border: 1px solid var(--border); }
+    h2 { color: var(--text-bright); font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.45rem; margin-top: 2.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem; }
+    .val { font-size: 1.35rem; font-weight: 700; color: var(--text-bright); margin: 0.2rem 0; }
+    .sub { font-size: 0.8rem; color: var(--ok); }
+    .btn { display: inline-block; padding: 0.6rem 1.2rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-right: 0.75rem; margin-top: 1rem; }
+    .btn-primary { background: var(--btn-bg); color: #ffffff; }
+    .btn-secondary { background: var(--surface); color: var(--text-bright); border: 1px solid var(--border-strong); }
+    pre { background: var(--elevated); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; overflow-x: auto; color: var(--accent); font-size: 0.88rem; }
+    .note { background: rgba(245, 158, 11, 0.08); border-left: 3px solid var(--warn); padding: 1rem 1.25rem; margin-top: 2.25rem; border-radius: 0 8px 8px 0; font-size: 0.92rem; }
+    footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    footer a { color: var(--text); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="index.html" style="margin-left:0; font-weight:700; color:var(--text-bright);">ZAXAM-TECH</a>
+      <nav>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#discipline">Approach</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <span class="pill">Evaluation-ready · Open-Core Runtime</span>
+    <h1>QA(YD+SM) <code>qayd-qasm</code></h1>
+    <p>
+      <strong>Pre-Execution Quantum Circuit Reviewer &amp; Hydrodynamic Phase-Tube Compiler for OpenQASM 3.0.</strong>
+      An offline, zero-cloud gatekeeper bridging the runtime governance principles of <strong>Maestro</strong> with the
+      quantum calibration workflows of <strong>SIMQAN</strong> to prevent high-decoherence QPU runs before dispatch.
+    </p>
+
+    <div>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Public Repository →</a>
+      <a href="mailto:contact@zaxam.net?subject=QA(YD%2BSM)%20Pro%20Evaluation" class="btn btn-secondary">Request Pro Evaluation</a>
+    </div>
+
+    <h2>Reproducible Simulation Evidence (8-Qubit GHZ)</h2>
+    <p>Validated locally against calibrated device relaxation profiles (<code>ibm_brisbane_sim</code>, T2 = 140 us):</p>
+    <div class="grid">
+      <div class="card"><div class="sub">Admission Gate</div><div class="val" style="font-size:1.05rem;">APPROVED_FOR_QPU</div></div>
+      <div class="card"><div class="sub">+2.55% vs. 95.70% Raw</div><div class="val">98.25% Fidelity</div></div>
+      <div class="card"><div class="sub">7 XY4 Pulses Injected</div><div class="val">17.98% Shots Saved</div></div>
+      <div class="card"><div class="sub">Per 10,000-Shot Run</div><div class="val">$75.52 Saved</div></div>
+    </div>
+
+    <h2>Public / Private Boundary (Open-Core)</h2>
+    <div class="grid">
+      <div class="card">
+        <strong style="color:var(--accent);">Community Edition (Public · Apache-2.0)</strong>
+        <p style="margin-bottom:0;">Open-source <code>qayd-qasm</code> circuit reviewer supporting up to <strong>12 qubits</strong> with symmetric <code>XY4</code> phase-tube shielding.</p>
+      </div>
+      <div class="card">
+        <strong style="color:var(--accent);">Restricted Extension (qayd_qasm_pro)</strong>
+        <p style="margin-bottom:0;">Compiled binary module (<code>.pyd</code>) supporting unlimited qubits, adaptive asymmetric <code>UDD</code> sequences, and <code>SHA3-256</code> execution certificates.</p>
+      </div>
+    </div>
+
+    <h2>Quickstart</h2>
+    <pre>pip install git+https://github.com
+git clone https://github.com &amp;&amp; cd qayd-qasm
+python examples/benchmark_simulation.py</pre>
+
+    <div class="note">
+      <strong>Evidence &amp; Maturity Boundary:</strong> QA(YD+SM) is validated in local calibration profiles and Monte Carlo noise-suppression simulations. It has not yet been executed on physical QPU hardware backends.
+    </div>
+
+    <footer>
+      <span>© 2026 ZAXAM-TECH · Independent software projects portfolio</span>
+      <span>Contact: <a href="mailto:contact@zaxam.net">contact@zaxam.net</a></span>
+    </footer>
+  </div>
+</body>
+</html>
