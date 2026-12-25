@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QA(YD+SM) (qayd-qasm) | ZAXAM-TECH</title>
-  <meta name="description" content="QA(YD+SM): Pre-execution quantum circuit reviewer and hydrodynamic phase-tube compiler for OpenQASM 3.0." />
+  <meta name="description" content="QA(YD+SM): Pre-execution quantum circuit reviewer and filter-function dynamical decoupling compiler and density-matrix evaluator for OpenQASM 3.0." />
   <style>
     :root {
       --bg: #0b0f17;
@@ -57,7 +57,7 @@
     <span class="pill">Evaluation-ready · Open-Core Runtime</span>
     <h1>QA(YD+SM) <code>qayd-qasm</code></h1>
     <p>
-      <strong>Pre-Execution Quantum Circuit Reviewer &amp; Hydrodynamic Phase-Tube Compiler for OpenQASM 3.0.</strong>
+      <strong>Pre-Execution Quantum Circuit Reviewer &amp; filter-function dynamical decoupling compiler and density-matrix evaluator for OpenQASM 3.0.</strong>
       An offline, zero-cloud gatekeeper bridging the runtime governance principles of <strong>Maestro</strong> with the
       quantum calibration workflows of <strong>SIMQAN</strong> to prevent high-decoherence QPU runs before dispatch.
     </p>
@@ -67,20 +67,20 @@
       <a href="mailto:contact@zaxam.net?subject=QA(YD%2BSM)%20Pro%20Evaluation" class="btn btn-secondary">Request Pro Evaluation</a>
     </div>
 
-    <h2>Reproducible Simulation Evidence (8-Qubit GHZ)</h2>
-    <p>Validated locally against calibrated device relaxation profiles (<code>ibm_brisbane_sim</code>, T2 = 140 us):</p>
+    <h2>Reproducible Density-Matrix Evidence (v0.5.1 · 5-Qubit Parametric Circuit)</h2>
+    <p>Validated locally against calibrated device relaxation profiles (<code>rigetti_ankaa_sim</code> across <code>h, rx, ry, rz, cx, cz, ecr</code> gates):</p>
     <div class="grid">
       <div class="card"><div class="sub">Admission Gate</div><div class="val" style="font-size:1.05rem;">APPROVED_FOR_QPU</div></div>
-      <div class="card"><div class="sub">+2.55% vs. 95.70% Raw</div><div class="val">98.25% Fidelity</div></div>
-      <div class="card"><div class="sub">7 XY4 Pulses Injected</div><div class="val">17.98% Shots Saved</div></div>
-      <div class="card"><div class="sub">Per 10,000-Shot Run</div><div class="val">$75.52 Saved</div></div>
+      <div class="card"><div class="sub">+10.53% vs. 63.81% Raw</div><div class="val">74.34% Fidelity</div></div>
+      <div class="card"><div class="sub">20 XY4 Pulses (5 Windows)</div><div class="val">26.32% Shots Saved</div></div>
+      <div class="card"><div class="sub">CGT Safety Factor</div><div class="val">Psi = 0.7713</div></div>
     </div>
 
     <h2>Public / Private Boundary (Open-Core)</h2>
     <div class="grid">
       <div class="card">
         <strong style="color:var(--accent);">Community Edition (Public · Apache-2.0)</strong>
-        <p style="margin-bottom:0;">Open-source <code>qayd-qasm</code> circuit reviewer supporting up to <strong>12 qubits</strong> with symmetric <code>XY4</code> phase-tube shielding.</p>
+        <p style="margin-bottom:0;">Open-source <code>qayd-qasm</code> circuit reviewer supporting up to <strong>12 qubits</strong> with symmetric <code>XY4</code> filter-function shielding.</p>
       </div>
       <div class="card">
         <strong style="color:var(--accent);">Restricted Extension (qayd_qasm_pro)</strong>
@@ -89,8 +89,7 @@
     </div>
 
     <h2>Quickstart</h2>
-    <pre>pip install git+https://github.com
-git clone https://github.com &amp;&amp; cd qayd-qasm
+    <pre>pip install qayd-qasm==0.5.1&#10;git clone https://github.com &amp;&amp; cd qayd-qasm
 python examples/benchmark_simulation.py</pre>
 
     <div class="note">
