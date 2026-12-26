@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Forensics Academy (qayd-qasm) | ZAXAM-TECH</title>
+  <style>
+    :root { --bg:#0b0f17; --surface:#111827; --elevated:#0f172a; --border:#1e293b; --border-strong:#334155; --text:#e2e8f0; --text-bright:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --btn-bg:#0284c7; --ok:#34d399; }
+    * { box-sizing:border-box; }
+    body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.65; margin:0; }
+    .container { max-width:940px; margin:0 auto; padding:2.2rem 1.5rem 4rem; }
+    .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:2rem; }
+    .nav a { color:var(--muted); text-decoration:none; margin-inline-start:1.1rem; font-size:0.92rem; }
+    .nav a:hover { color:var(--text-bright); }
+    .lang-bar button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); padding:0.35rem 0.75rem; border-radius:6px; cursor:pointer; font-weight:600; margin-inline-start:0.35rem; }
+    .lang-bar button.active { background:var(--btn-bg); color:#fff; border-color:var(--accent); }
+    .pill { display:inline-block; background:var(--surface); border:1px solid var(--border-strong); color:var(--accent); padding:0.25rem 0.85rem; border-radius:999px; font-size:0.8rem; font-weight:600; }
+    h1 { color:var(--text-bright); font-size:2rem; margin:0.75rem 0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.15rem; margin-top:1.75rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.3rem; display:flex; flex-direction:column; justify-content:space-between; }
+    .card h3 { color:var(--text-bright); margin:0.4rem 0 0.6rem; font-size:1.1rem; }
+    .tag { font-size:0.75rem; color:var(--ok); font-weight:700; text-transform:uppercase; }
+    .actions { margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .btn { display:inline-block; padding:0.45rem 0.9rem; border-radius:6px; text-decoration:none; font-weight:600; font-size:0.84rem; }
+    .btn-primary { background:var(--btn-bg); color:#fff; }
+    .btn-secondary { background:var(--elevated); color:var(--text-bright); border:1px solid var(--border-strong); }
+    footer { margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid var(--border); font-size:0.85rem; color:var(--muted); display:flex; justify-content:space-between; }
+    footer a { color:var(--text); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="index.html" style="font-weight:700; color:var(--text-bright); text-decoration:none;">ZAXAM-TECH</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="qayd-qasm.html">QA(YD+SM)</a>
+        <a id="gh-nav" href="#" target="_blank" rel="noopener noreferrer">GitHub Labs</a>
+      </nav>
+      <div class="lang-bar">
+        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+        <button id="btn-ar" onclick="setLang('ar')">عربي</button>
+        <button id="btn-fr" onclick="setLang('fr')">FR</button>
+      </div>
+    </header>
+    <span class="pill" id="pill">Zero-Cloud Interactive Curriculum · v0.5.1</span>
+    <h1 id="title">Quantum Circuit Forensics Academy</h1>
+    <p id="subtitle" style="color:var(--muted); max-width:760px;"></p>
+    <div class="grid" id="labs-grid"></div>
+    <footer>
+      <span>ZAXAM-TECH · Open-Core Quantum Governance</span>
+      <span><a href="mailto:contact@zaxam.net">contact@zaxam.net</a></span>
+    </footer>
+  </div>
+  <script>
+    const ghRepo = "https://github." + "com/don-zak/qayd-qasm";
+    const ghNb = ghRepo + "/blob/main/tutorials/";
+    const colab = "https://colab." + "https://google.com";
+    document.getElementById("gh-nav").href = ghRepo + "/tree/main/tutorials";
+
+    const content = {
+      en: {
+        dir: "ltr", pill: "Zero-Cloud Interactive Curriculum · v0.5.1",
+        title: "Quantum Circuit Forensics Academy",
+        subtitle: "Hands-on OpenQASM 3.0 laboratories powered by qayd-qasm. Inspect nanosecond decoherence, evaluate filter-function dynamical decoupling, and generate SHA3-256 admission certificates.",
+        colabBtn: "Run in Google Colab", viewBtn: "View Notebook",
+        labs: [
+          { tag: "Lab 01 · Scheduling", name: "Idle-Window Forensics (ASAP)", desc: "Trace how entangling gates create nanosecond idle gaps on spectator qubits.", file: "01_idle_window_forensics.ipynb" },
+          { tag: "Lab 02 · Filter Functions", name: "Break-Even Gate (XY4 vs XY8 vs CPMG)", desc: "Measure phase variance and discover when DD pulses help vs. hurt fidelity.", file: "02_filter_function_break_even.ipynb" },
+          { tag: "Lab 03 · Density Matrix", name: "Deep Inspection & Critical Transition", desc: "Compute Frobenius distance, purity ratio K, and detect collapse regimes (K < 0.55).", file: "03_deep_inspection_and_transition.ipynb" },
+          { tag: "Lab 04 · Governance", name: "Pre-Flight Gate & SHA3-256 Certificates", desc: "Use snapshot calibrations and export tamper-evident SHA3-256 audit records.", file: "04_preflight_governance_certificates.ipynb" }
+        ]
+      },
+      ar: {
+        dir: "rtl", pill: "منهج تفاعلي محلي بلا سحابة · v0.5.1",
+        title: "أكاديمية التشريح الجنائي للدوائر الكمومية",
+        subtitle: "مختبرات عملية مفتوحة المصدر مدعومة بمحرك qayd-qasm. افحص تلاشي الترابط بالنانوثانية، وقارن دوال المرشح، وأصدر شهادات قبول مشفرة بصيغة SHA3-256.",
+        colabBtn: "تشغيل في Google Colab", viewBtn: "عرض الدفتر",
+        labs: [
+          { tag: "المختبر 01 · الجدولة", name: "تشريح نوافذ الخمول (ASAP)", desc: "تتبّع كيف تخلق بوابات التشابك فجوات زمنية تضعف التراكب الكمومي بالنانوثانية.", file: "01_idle_window_forensics.ipynb" },
+          { tag: "المختبر 02 · دوال المرشح", name: "بوابة الجدوى (XY4 مقابل XY8 و CPMG)", desc: "احسب تباين الطور واكتشف متى تنقذ النبضات الدائرة ومتى تضرها.", file: "02_filter_function_break_even.ipynb" },
+          { tag: "المختبر 03 · مصفوفة الكثافة", name: "الفحص العميق ونقطة التحول الحرجة", desc: "قياس مسافة Frobenius ونسبة النقاء K ورصد عبور عتبة الانهيار (K < 0.55).", file: "03_deep_inspection_and_transition.ipynb" },
+          { tag: "المختبر 04 · الحوكمة", name: "بوابة القبول وشهادات التدقيق SHA3-256", desc: "استخدام معايرة snapshot وتوليد شهادات تدقيق غير قابلة للتلاعب قبل إرسال الدائرة.", file: "04_preflight_governance_certificates.ipynb" }
+        ]
+      },
+      fr: {
+        dir: "ltr", pill: "Curriculum Interactif Sans Cloud · v0.5.1",
+        title: "Académie d'Analyse Forensique Quantique",
+        subtitle: "Laboratoires pratiques OpenQASM 3.0 propulsés par qayd-qasm. Inspectez la décohérence en nanosecondes, évaluez les fonctions de filtre et générez des certificats SHA3-256.",
+        colabBtn: "Exécuter sur Colab", viewBtn: "Voir le Notebook",
+        labs: [
+          { tag: "Labo 01 · Ordonnancement", name: "Analyse des Fenêtres d'Inactivité", desc: "Tracez les intervalles d'attente créés par les portes d'intrication en nanosecondes.", file: "01_idle_window_forensics.ipynb" },
+          { tag: "Labo 02 · Fonctions de Filtre", name: "Seuil de Rentabilité (XY4 / XY8 / CPMG)", desc: "Mesurez la variance de phase et identifiez quand les impulsions DD améliorent la fidélité.", file: "02_filter_function_break_even.ipynb" },
+          { tag: "Labo 03 · Matrice Densité", name: "Inspection Profonde & Transition Critique", desc: "Calculez la distance de Frobenius, la pureté K et détectez la transition (K < 0.55).", file: "03_deep_inspection_and_transition.ipynb" },
+          { tag: "Labo 04 · Gouvernance", name: "Porte Pré-Exécution & Certificats SHA3-256", desc: "Utilisez des calibrations snapshot et exportez des preuves d'audit SHA3-256.", file: "04_preflight_governance_certificates.ipynb" }
+        ]
+      }
+    };
+
+    function setLang(l) {
+      const d = content[l];
+      document.documentElement.lang = l;
+      document.documentElement.dir = d.dir;
+      ['en','ar','fr'].forEach(k => document.getElementById('btn-'+k).classList.toggle('active', k === l));
+      document.getElementById('pill').textContent = d.pill;
+      document.getElementById('title').textContent = d.title;
+      document.getElementById('subtitle').textContent = d.subtitle;
+      document.getElementById('labs-grid').innerHTML = d.labs.map(x => `
+        <div class="card">
+          <div><div class="tag">${x.tag}</div><h3>${x.name}</h3><p style="color:var(--muted); font-size:0.9rem; margin:0;">${x.desc}</p></div>
+          <div class="actions">
+            <a class="btn btn-primary" href="${colab}${x.file}" target="_blank" rel="noopener noreferrer">${d.colabBtn}</a>
+            <a class="btn btn-secondary" href="${ghNb}${x.file}" target="_blank" rel="noopener noreferrer">${d.viewBtn}</a>
+          </div>
+        </div>`).join('');
+    }
+    setLang('en');
+  </script>
+</body>
+</html>
