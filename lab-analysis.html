@@ -1,22 +1,22 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lab Result Interpretation | QA(YD+SM) Academy</title>
   <style>
-    :root { --bg:#0b0f17; --surface:#111827; --elevated:#0f172a; --border:#1e293b; --border-strong:#334155; --text:#e2e8f0; --text-bright:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --btn-bg:#0284c7; --ok:#34d399; --warn:#f87171; }
+    :root { --bg:#07090d; --surface:#0d1117; --elevated:#11161f; --border:rgba(255,255,255,0.08); --border-strong:rgba(255,255,255,0.22); --text:#f3f5f7; --text-bright:#ffffff; --muted:#9aa4b2; --accent:#6fd3a2; --btn-bg:#6fd3a2; --ok:#6fd3a2; --warn:#f87171; }
     * { box-sizing:border-box; }
     body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.7; margin:0; }
     .container { max-width:860px; margin:0 auto; padding:2.2rem 1.5rem 4rem; }
     .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:2rem; }
     .nav a { color:var(--muted); text-decoration:none; margin-inline-start:1rem; font-size:0.92rem; }
     .lang-bar button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); padding:0.35rem 0.75rem; border-radius:6px; cursor:pointer; font-weight:600; margin-inline-start:0.35rem; }
-    .lang-bar button.active { background:var(--btn-bg); color:#fff; border-color:var(--accent); }
+    .lang-bar button.active { background:var(--btn-bg); color:#060b08; border-color:var(--accent); }
     .box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.6rem; margin-top:1.25rem; }
     .gate { border-color:var(--accent); }
     input[type="text"] { width:100%; max-width:340px; padding:0.65rem 0.9rem; border-radius:6px; border:1px solid var(--border-strong); background:var(--elevated); color:var(--text-bright); font-family:monospace; font-size:0.95rem; margin-top:0.5rem; }
-    .btn { display:inline-block; padding:0.6rem 1.15rem; border-radius:6px; border:none; background:var(--btn-bg); color:#fff; font-weight:600; cursor:pointer; margin-top:0.75rem; text-decoration:none; font-size:0.9rem; }
+    .btn { display:inline-block; padding:0.6rem 1.15rem; border-radius:6px; border:none; background:var(--btn-bg); color:#060b08; font-weight:600; cursor:pointer; margin-top:0.75rem; text-decoration:none; font-size:0.9rem; }
     h1, h2, h3 { color:var(--text-bright); }
     .hidden { display:none; }
     .badge { display:inline-block; background:var(--elevated); border:1px solid var(--ok); color:var(--ok); padding:0.2rem 0.7rem; border-radius:999px; font-size:0.78rem; font-weight:700; }
@@ -49,9 +49,9 @@
   </div>
   <script>
     const params = new URLSearchParams(window.location.search);
-    const labId = ['1','2','3','4'].includes(params.get('lab')) ? params.get('lab') : '1';
+    const labId = ['1','2','3','4','5'].includes(params.get('lab')) ? params.get('lab') : '1';
     const expectedKey = `QAYD-LAB0${labId}-VERIFIED`;
-    const files = { '1':'01_idle_window_forensics.ipynb', '2':'02_filter_function_break_even.ipynb', '3':'03_deep_inspection_and_transition.ipynb', '4':'04_preflight_governance_certificates.ipynb' };
+    const files = { '1':'01_idle_window_forensics.ipynb', '2':'02_filter_function_break_even.ipynb', '3':'03_deep_inspection_and_transition.ipynb', '4':'04_preflight_governance_certificates.ipynb', '5':'05_molecular_vqe_and_noise_attribution.ipynb' };
     const colabHost = ['colab','research','google','com'].join('.');
     document.getElementById('colab-link').href = `https://${colabHost}/github/don-zak/qayd-qasm/blob/main/tutorials/${files[labId]}`;
     document.getElementById('key-input').placeholder = expectedKey;
@@ -90,7 +90,8 @@
           '1': { title:'Interprétation Labo 01 : Fenêtres d\'Inactivité ASAP', body:'<h3>1. Perte de cohérence des qubits spectateurs</h3><p>Les portes d\'intrication (300–450 ns) laissent les qubits voisins inactifs sous bruit 1/f. <code>qayd-qasm</code> n\'injecte <code>XY4</code> que lorsque le gain net est positif, faisant passer la fidélité de <strong>63.81% à 74.34% (+10.53%)</strong>.</p>' },
           '2': { title:'Interprétation Labo 02 : Fonctions de Filtre & Seuil de Rentabilité', body:'<h3>1. Fenêtre courte (120 ns) vs longue (800 ns)</h3><p>À <strong>120 ns</strong>, le coût des portes dépasse le gain de cohérence (<code>beneficial=False</code>). À <strong>800 ns</strong>, <code>XY8</code> réduit la variance de phase de trois ordres de grandeur.</p>' },
           '3': { title:'Interprétation Labo 03 : Distance de Frobenius & Transition Critique', body:'<h3>1. Franchissement du seuil critique (K &lt; 0.55)</h3><p>Sous fort bruit, la distance de Frobenius dépasse <code>0.70</code> et la pureté <code>K</code> chute sous <code>0.55</code>, déclenchant <code>transition=True</code>.</p>' },
-          '4': { title:'Interprétation Labo 04 : Gouvernance Pré-Exécution & Certificat SHA3-256', body:'<h3>1. Porte d\'admission &Psi; et sceau cryptographique</h3><p>L\'indice &Psi; bloque les circuits dégradés avant l\'envoi au QPU et scelle le rapport via <code>SHA3-256</code>.</p>' }
+                    '4': { title:'Interprétation Labo 04 : Gouvernance Pré-Exécution & Certificat SHA3-256', body:'<h3>1. Porte d\'admission &Psi; et sceau cryptographique</h3><p>L\'indice &Psi; bloque les circuits dégradés avant l\'envoi au QPU et scelle le rapport via <code>SHA3-256</code>.</p>' },
+          '5': { title:'Interprétation Labo 05 : VQE Moléculaire & Attribution Triple du Bruit', body:'<h3>1. Échelles d\'intrication en chimie quantique</h3><p>Dans les circuits moléculaires (H<sub>2</sub> / LiH), <code>attribute_noise()</code> compare <code>FREE</code>, <code>CPMG</code> et <code>XY8</code> pour distinguer le déphasage 1/f des erreurs de contrôle, tandis que <code>spectral_routing()</code> optimise chaque fenêtre d\'attente.</p>' }
         }
       }
     };
