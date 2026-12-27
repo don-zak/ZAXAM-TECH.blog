@@ -10,13 +10,13 @@
     body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.7; margin:0; }
     .container { max-width:860px; margin:0 auto; padding:2.2rem 1.5rem 4rem; }
     .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:2rem; }
-    .nav a { color:var(--muted); text-decoration:none; margin-inline-start:1rem; font-size:0.92rem; }
     .lang-bar button { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); padding:0.35rem 0.75rem; border-radius:6px; cursor:pointer; font-weight:600; margin-inline-start:0.35rem; }
     .lang-bar button.active { background:var(--btn-bg); color:#060b08; border-color:var(--accent); }
     .box { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.6rem; margin-top:1.25rem; }
     .gate { border-color:var(--accent); }
     input[type="text"] { width:100%; max-width:340px; padding:0.65rem 0.9rem; border-radius:6px; border:1px solid var(--border-strong); background:var(--elevated); color:var(--text-bright); font-family:monospace; font-size:0.95rem; margin-top:0.5rem; }
     .btn { display:inline-block; padding:0.6rem 1.15rem; border-radius:6px; border:none; background:var(--btn-bg); color:#060b08; font-weight:600; cursor:pointer; margin-top:0.75rem; text-decoration:none; font-size:0.9rem; }
+    .btn-sec { background:var(--elevated); color:var(--text-bright); border:1px solid var(--border-strong); margin-inline-start:0.5rem; }
     h1, h2, h3 { color:var(--text-bright); }
     .hidden { display:none; }
     .badge { display:inline-block; background:var(--elevated); border:1px solid var(--ok); color:var(--ok); padding:0.2rem 0.7rem; border-radius:999px; font-size:0.78rem; font-weight:700; }
@@ -36,18 +36,17 @@
     <div id="gate-box" class="box gate">
       <h3 id="gate-heading" style="margin-top:0;">Execution Verification Required</h3>
       <p id="gate-desc" style="color:var(--muted);"></p>
-      <input type="text" id="key-input" placeholder="QAYD-LAB01-VERIFIED" />
+      <input type="text" id="key-input" placeholder="QAYD-LAB05-VERIFIED" />
       <br />
       <button class="btn" id="unlock-btn" onclick="unlockLab()">Unlock Scientific Interpretation</button>
-      <a class="btn" id="colab-link" href="#" target="_blank" rel="noopener noreferrer" style="background:var(--elevated); border:1px solid var(--border-strong); margin-inline-start:0.5rem;">Open Lab in Colab</a>
+      <a class="btn btn-sec" id="colab-link" href="#" target="_blank" rel="noopener noreferrer">Open Lab in Colab</a>
       <p id="err-msg" style="color:var(--warn); font-size:0.88rem; margin-bottom:0;"></p>
     </div>
     <div id="analysis-box" class="box hidden">
       <span class="badge" id="verified-badge">VERIFIED EXPERIMENT</span>
       <div id="analysis-content" style="margin-top:1rem;"></div>
     </div>
-  </div>
-  <script>
+  </div>  <script>
     const params = new URLSearchParams(window.location.search);
     const labId = ['1','2','3','4','5'].includes(params.get('lab')) ? params.get('lab') : '1';
     const expectedKey = `QAYD-LAB0${labId}-VERIFIED`;
@@ -63,10 +62,10 @@
         btn:'Unlock Scientific Interpretation', err:'Invalid key. Please run the notebook cell and copy the exact verification key.',
         badge:`LAB 0${labId} VERIFIED · PHYSICAL INTERPRETATION`,
         labs: {
-          '1': { title:'Lab 01 Interpretation: ASAP Idle-Window Forensics', body:'<h3>1. Why Spectator Qubits Lose Coherence</h3><p>Sequential entangling gates (<code>cx</code>, <code>cz</code>, <code>ecr</code>) span 300–450 ns each, leaving spectator qubits idle under 1/f noise.</p><h3>2. Reading the Output</h3><p><code>qayd-qasm</code> injects symmetric <code>XY4</code> only where net filter advantage is positive, lifting fidelity from <strong>63.81% to 74.34% (+10.53%)</strong>.</p>' },
-          '2': { title:'Lab 02 Interpretation: Filter Functions & Break-Even Gate', body:'<h3>1. Short Window (120 ns) vs. Long Window (800 ns)</h3><p>At <strong>120 ns</strong>, 4&epsilon;<sub>1q</sub> pulse cost exceeds saved phase error (<code>beneficial=False</code>). At <strong>800 ns</strong>, <code>XY8</code> suppresses phase variance by three orders of magnitude.</p>' },
-          '3': { title:'Lab 03 Interpretation: Frobenius Distance & Critical Transition', body:'<h3>1. Crossing the Critical Boundary (K &lt; 0.55)</h3><p>Under strong noise, off-diagonal coherences collapse, Frobenius distance exceeds <code>0.70</code>, and purity <code>K</code> drops below <code>0.55</code> (<code>transition=True</code>).</p>' },
-          '4': { title:'Lab 04 Interpretation: Pre-Flight Governance & SHA3-256 Seal', body:'<h3>1. Pre-Flight Gate (&Psi;) &amp; SHA3-256</h3><p>Continuity index &Psi; blocks degraded circuits prior to QPU queue submission and binds the audit trail via <code>SHA3-256</code>.</p>' },
+          '1': { title:'Lab 01 Interpretation: ASAP Idle-Window Forensics', body:'<h3>1. Spectator Qubit Decoherence</h3><p><code>qayd-qasm</code> injects symmetric <code>XY4</code> only where net filter advantage is positive, lifting fidelity from <strong>63.81% to 74.34% (+10.53%)</strong>.</p>' },
+          '2': { title:'Lab 02 Interpretation: Filter Functions & Break-Even Gate', body:'<h3>1. Short (120 ns) vs. Long (800 ns)</h3><p>At <strong>120 ns</strong>, 4&epsilon;<sub>1q</sub> pulse cost exceeds saved phase error (<code>beneficial=False</code>). At <strong>800 ns</strong>, <code>XY8</code> suppresses phase variance by three orders of magnitude.</p>' },
+          '3': { title:'Lab 03 Interpretation: Frobenius Distance & Critical Transition', body:'<h3>1. Crossing the Critical Boundary (K &lt; 0.55)</h3><p>Under strong noise, Frobenius distance exceeds <code>0.70</code> and purity <code>K</code> drops below <code>0.55</code> (<code>transition=True</code>).</p>' },
+          '4': { title:'Lab 04 Interpretation: Pre-Flight Governance & SHA3-256 Seal', body:'<h3>1. Pre-Flight Gate (&Psi;)</h3><p>Continuity index &Psi; blocks degraded circuits prior to QPU queue submission and binds the audit trail via <code>SHA3-256</code>.</p>' },
           '5': { title:'Lab 05 Interpretation: Molecular VQE & 3-Point CGT Noise Attribution', body:'<h3>1. Interpreting Your Colab Output (96.93% &rarr; 96.77%, Gain: -0.16%)</h3><p>In a shallow 4-qubit VQE ansatz, the 3 detected idle windows are brief. Injecting 8 single-qubit pulses (<code>XY8</code>) introduces cumulative gate depolarization (8&epsilon;<sub>1q</sub>) that slightly exceeds the small 1/f phase drift saved—proving empirically why pre-flight verification prevents blind DD degradation.</p><h3>2. Spectral Prism &amp; Admission</h3><p><code>spectral_routing()</code> classified 2 multi-frequency windows and 1 slow-drift window while sealing <code>APPROVED_FOR_QPU</code> with your <code>SHA3-256</code> hash.</p>' }
         }
       },
@@ -76,10 +75,59 @@
         btn:'فتح التفسير العلمي للنتائج', err:'المفتاح غير صحيح. يرجى تشغيل خلية الكود في المختبر ونسخ مفتاح التحقق بدقة.',
         badge:`تم التحقق من المختبر 0${labId} · التفسير الفيزيائي`,
         labs: {
-          '1': { title:'تفسير المختبر 01: التشريح الزمني ونوافذ الخمول', body:'<h3>1. فقدان الترابط في الكيوبتات المنتظرة</h3><p>تحقن الأداة نبضات <code>XY4</code> في الفجوات القابلة للإنقاذ فقط، مما يرفع الدقة من <strong>63.81% إلى 74.34% (+10.53%)</strong>.</p>' },
-          '2': { title:'تفسير المختبر 02: دوال المرشح وبوابة الجدوى الفيزيائية', body:'<h3>1. النافذة القصيرة مقابل الطويلة</h3><p>عند <strong>120 ns</strong> ترفض البوابة الحقن لحماية الدائرة، بينما يخفض <code>XY8</code> تباين الطور بثلاث مراتب عشرية عند <strong>800 ns</strong>.</p>' },
-          '3': { title:'تفسير المختبر 03: مسافة Frobenius ونقطة التحول الحرجة', body:'<h3>1. عبور عتبة الانهيار (K &lt; 0.55)</h3><p>تتجاوز مسافة Frobenius قيمة <code>0.70</code> وينخفض النقاء <code>K</code> تحت <code>0.55</code> فتُطلق الدالة إنذار التحول الحرج.</p>' },
+          '1': { title:'تفسير المختبر 01: التشريح الزمني ونوافذ الخمول', body:'<h3>1. فقدان الترابط</h3><p>تحقن الأداة نبضات <code>XY4</code> في الفجوات القابلة للإنقاذ فقط، مما يرفع الدقة من <strong>63.81% إلى 74.34% (+10.53%)</strong>.</p>' },
+          '2': { title:'تفسير المختبر 02: دوال المرشح وبوابة الجدوى الفيزيائية', body:'<h3>1. النافذة القصيرة مقابل الطويلة</h3><p>عند <strong>120 ns</strong> ترفض البوابة الحقن، بينما يخفض <code>XY8</code> تباين الطور بثلاث مراتب عشرية عند <strong>800 ns</strong>.</p>' },
+          '3': { title:'تفسير المختبر 03: مسافة Frobenius ونقطة التحول الحرجة', body:'<h3>1. عبور عتبة الانهيار (K &lt; 0.55)</h3><p>تتجاوز مسافة Frobenius قيمة <code>0.70</code> وينخفض النقاء <code>K</code> تحت <code>0.55</code>.</p>' },
           '4': { title:'تفسير المختبر 04: حوكمة الإرسال وشهادة التدقيق SHA3-256', body:'<h3>1. بوابة القبول والختم المشفر</h3><p>يرفض مؤشر &Psi; الدوائر المتدهورة قبل الإرسال ويوثّق التقرير ببصمة <code>SHA3-256</code>.</p>' },
           '5': { title:'تفسير المختبر 05: دوائر VQE الجزيئية وتصنيف الضوضاء الثلاثي', body:'<h3>1. قراءة النتيجة في Colab (96.93% &rarr; 96.77%, Gain: -0.16%)</h3><p>في دائرة VQE الرباعية الضحلة، كانت نوافذ الخمول الثلاث قصيرة زمنياً؛ لذا فإن حقن 8 نبضات (<code>XY8</code>) أضاف خطأ بوابات تراكمي تجاوز قليلاً التوفير في ضوضاء الطور، وهو برهان عملي على أهمية الفحص المسبق قبل الحقن.</p><h3>2. التوجيه الطيفي والاعتماد</h3><p>صنّفت <code>spectral_routing()</code> النوافذ وأصدرت شهادة <code>SHA3-256</code> بحالة <code>APPROVED_FOR_QPU</code>.</p>' }
         }
       },
+      fr: {
+        dir:'ltr', gateH:'Interprétation Conditionnée à l\'Exécution',
+        gateD:`Exécutez d'abord le Labo 0${labId} sur Google Colab ou en local, puis copiez la clé [UNLOCK KEY] affichée en sortie pour déverrouiller l'analyse physique.`,
+        btn:'Déverrouiller l\'Analyse Scientifique', err:'Clé invalide. Veuillez exécuter le notebook et copier la clé exacte.',
+        badge:`LABO 0${labId} VÉRIFIÉ · INTERPRÉTATION PHYSIQUE`,
+        labs: {
+          '1': { title:'Interprétation Labo 01 : Fenêtres d\'Inactivité ASAP', body:'<h3>1. Perte de cohérence</h3><p><code>qayd-qasm</code> injecte <code>XY4</code> uniquement lorsque le gain net est positif, faisant passer la fidélité de <strong>63.81% à 74.34% (+10.53%)</strong>.</p>' },
+          '2': { title:'Interprétation Labo 02 : Fonctions de Filtre & Seuil de Rentabilité', body:'<h3>1. Fenêtre courte vs longue</h3><p>À <strong>120 ns</strong>, le coût des portes dépasse le gain (<code>beneficial=False</code>). À <strong>800 ns</strong>, <code>XY8</code> réduit la variance de phase de trois ordres de grandeur.</p>' },
+          '3': { title:'Interprétation Labo 03 : Distance de Frobenius & Transition Critique', body:'<h3>1. Seuil critique (K &lt; 0.55)</h3><p>Sous fort bruit, la distance de Frobenius dépasse <code>0.70</code> et la pureté <code>K</code> chute sous <code>0.55</code>.</p>' },
+          '4': { title:'Interprétation Labo 04 : Gouvernance Pré-Exécution & Certificat SHA3-256', body:'<h3>1. Porte d\'admission &Psi;</h3><p>L\'indice &Psi; bloque les circuits dégradés avant l\'envoi au QPU et scelle le rapport via <code>SHA3-256</code>.</p>' },
+          '5': { title:'Interprétation Labo 05 : VQE Moléculaire & Attribution Triple du Bruit', body:'<h3>1. Lecture du résultat Colab (96.93% &rarr; 96.77%, Gain: -0.16%)</h3><p>Dans un circuit VQE peu profond, les 3 fenêtres d\'inactivité sont brèves : le coût de dépolarisation des 8 impulsions <code>XY8</code> dépasse légèrement le gain de phase 1/f, démontrant l\'importance de la vérification pré-exécution.</p>' }
+        }
+      }
+    };
+
+    let curLang = 'en';
+    function setLang(l) {
+      curLang = l;
+      const d = db[l];
+      document.documentElement.lang = l;
+      document.documentElement.dir = d.dir;
+      ['en','ar','fr'].forEach(k => document.getElementById('btn-'+k).classList.toggle('active', k === l));
+      document.getElementById('lab-title').textContent = d.labs[labId].title;
+      document.getElementById('gate-heading').textContent = d.gateH;
+      document.getElementById('gate-desc').textContent = d.gateD;
+      document.getElementById('unlock-btn').textContent = d.btn;
+      document.getElementById('verified-badge').textContent = d.badge;
+      document.getElementById('analysis-content').innerHTML = d.labs[labId].body;
+    }
+
+    function unlockLab() {
+      const val = document.getElementById('key-input').value.trim().toUpperCase();
+      if (val === expectedKey) {
+        localStorage.setItem('unlocked_lab_' + labId, '1');
+        document.getElementById('gate-box').classList.add('hidden');
+        document.getElementById('analysis-box').classList.remove('hidden');
+      } else {
+        document.getElementById('err-msg').textContent = db[curLang].err;
+      }
+    }
+
+    setLang('en');
+    if (localStorage.getItem('unlocked_lab_' + labId) === '1') {
+      document.getElementById('gate-box').classList.add('hidden');
+      document.getElementById('analysis-box').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
