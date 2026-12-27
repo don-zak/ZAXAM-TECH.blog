@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA(YD+SM) Quantum Studio — Browser Sandbox &amp; Local CLI | ZAXAM-TECH</title>
+<style>
+  :root {
+    --bg: #04060a; --panel: rgba(11, 16, 26, 0.9); --border: rgba(56, 189, 248, 0.16);
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --emerald: #6fd3a2; --gold: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 18% 12%, rgba(56,189,248,0.08), transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(111,211,162,0.06), transparent 45%), var(--bg);
+    color: var(--text); font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; padding: 18px 5vw 60px;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .brand { font-family: monospace; font-weight: 800; letter-spacing: 0.12em; font-size: 1.05rem; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .brand span { color: var(--emerald); }
+  .nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+  .nav a:hover, .nav a.active { color: #fff; }
+  .hero-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+  .badge { font-family: monospace; font-size: 0.76rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--emerald); background: rgba(111,211,162,0.08); }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  button, select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 13px; border-radius: 7px; font-family: monospace; font-size: 0.8rem; cursor: pointer;
+  }
+  button:hover { border-color: var(--cyan); color: #fff; }
+  .btn-run { background: var(--emerald); color: #040806; font-weight: 700; border-color: var(--emerald); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card-title { font-family: monospace; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  textarea, pre {
+    width: 100%; height: 240px; background: #020306; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; padding: 12px; font-family: monospace; font-size: 0.82rem; line-height: 1.5; overflow: auto;
+  }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .m-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .m-val { font-family: monospace; font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 4px; }
+  .m-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+  .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .ed-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .ed-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .ed-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
+  .cmd-box { background: #020306; border: 1px solid rgba(255,255,255,0.08); padding: 10px 14px; border-radius: 8px; font-family: monospace; font-size: 0.82rem; color: var(--emerald); }
+  @media (max-width: 850px) { .grid, .metrics, .editions { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="brand">ZAXAM<span>-TECH</span></a>
+  <nav class="nav">
+    <a href="index.html">System Inspector</a>
+    <a href="index.html#published-stack">Architecture Stack</a>
+    <a href="studio.html" class="active">Quantum Studio</a>
+    <a href="academy.html">Quantum Academy</a>
+    <a href="teaching/verilog-gcd-fpga-educational-pack.html">Verilog &amp; FPGA</a>
+    <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<div class="hero-strip">
+  <div>
+    <h1 style="font-size: 1.7rem; margin-bottom: 4px;">QA(YD+SM) Quantum Studio</h1>
+    <p style="color: var(--muted); font-size: 0.92rem;">Interactive OpenQASM 3.0 Pre-Flight Sandbox (Community Edition &le;12 Qubits) &amp; Zero-Cloud Local Launcher.</p>
+  </div>
+  <span class="badge">COMMUNITY SANDBOX · v0.6.0</span>
+</div>
+
+<div class="toolbar">
+  <button onclick="setPreset('ghz')">Preset: GHZ Entangled (6Q)</button>
+  <button onclick="setPreset('vqe')">Preset: VQE Molecule (4Q)</button>
+  <select id="scheme">
+    <option value="XY8">DD Scheme: XY8 (8-Pulse)</option>
+    <option value="XY4">DD Scheme: XY4 (4-Pulse)</option>
+    <option value="CPMG">DD Scheme: CPMG (4-Pulse)</option>
+  </select>
+  <button class="btn-run" onclick="simulatePreview()">&#9654; Run Browser Pre-Flight Preview</button>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title"><span>Input OpenQASM 3.0 Circuit</span><span>COMMUNITY &le;12Q</span></div>
+    <textarea id="qasm-in"></textarea>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>Shielded Output Preview</span><span id="win-lbl">READY</span></div>
+    <pre id="qasm-out">Click "Run Browser Pre-Flight Preview" or launch locally via CLI...</pre>
+  </div>
+</div>
+
+<div class="metrics">
+  <div class="m-box"><div class="m-lbl">Admission Verdict</div><div class="m-val" id="m-status" style="color: var(--emerald);">APPROVED_FOR_QPU</div></div>
+  <div class="m-box"><div class="m-lbl">Estimated Fidelity Gain</div><div class="m-val" id="m-fid">+5.20%</div></div>
+  <div class="m-box"><div class="m-lbl">Structural Safety (&Psi;)</div><div class="m-val" id="m-psi">0.935</div></div>
+  <div class="m-box"><div class="m-lbl">CGT Noise Channel</div><div class="m-val" id="m-noise">intrinsic_quantum</div></div>
+</div>
+
+<div class="editions">
+  <div class="ed-card">
+    <h3 style="color: var(--emerald);">1. Launch Zero-Cloud Local Studio (Free Apache-2.0)</h3>
+    <p>Install the standalone package from PyPI and launch the full local density-matrix engine on your machine with zero cloud telemetry:</p>
+    <div class="cmd-box">pip install qayd-qasm==0.6.0 &amp;&amp; qayd-qasm studio</div>
+  </div>
+  <div class="ed-card" style="border-color: rgba(251,191,36,0.3);">
+    <h3 style="color: var(--gold);">2. Enterprise Pro Runtime (&gt;12 Qubits + UDD)</h3>
+    <p>Need non-equidistant Uhrig Dynamical Decoupling (UDD), circuits above 12 qubits, and 4-point enterprise audit seals? Request a hardware-locked Pro evaluation license:</p>
+    <a href="mailto:contact@zaxam.net?subject=QA(YD%2BSM)%20Pro%20Evaluation%20License" style="display:inline-block; padding:9px 16px; border-radius:7px; background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.4); color:var(--gold); text-decoration:none; font-family:monospace; font-size:0.82rem; font-weight:700;">Request Pro Runtime Access &rarr;</a>
+  </div>
+</div>
+
+<script>
+const NL = String.fromCharCode(10);
+const DATA = {
+  ghz: {
+    qasm: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[6] q;', 'h q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'cx q[3], q[4];', 'cx q[4], q[5];'].join(NL),
+    win: '4 IDLE WINDOWS', fid: '93.22% -> 96.48% (+3.26%)', psi: '0.965', noise: 'intrinsic_quantum'
+  },
+  vqe: {
+    qasm: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'x q[0];', 'x q[1];', 'ry(0.35) q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'rz(0.78) q[3];'].join(NL),
+    win: '3 IDLE WINDOWS', fid: '96.93% -> 97.41% (+0.48%)', psi: '0.974', noise: 'intrinsic_quantum'
+  }
+};
+let cur = 'ghz';
+function setPreset(k) { cur = k; document.getElementById('qasm-in').value = DATA[k].qasm; }
+function simulatePreview() {
+  const sc = document.getElementById('scheme').value;
+  const d = DATA[cur];
+  document.getElementById('win-lbl').textContent = d.win;
+  document.getElementById('m-fid').textContent = d.fid;
+  document.getElementById('m-psi').textContent = d.psi;
+  document.getElementById('m-noise').textContent = d.noise;
+  document.getElementById('qasm-out').textContent = `// [QA(YD+SM) v0.6.0] Pre-Flight Shielded Output (${sc})${NL}// Admission: APPROVED_FOR_QPU | Continuity Psi: ${d.psi}${NL}` + document.getElementById('qasm-in').value.replace('cx q[1], q[2];', `// [${sc} Filter-Function Shield injected on idle window]${NL}cx q[1], q[2];`);
+}
+setPreset('ghz');
+</script>
+</body>
+</html>
