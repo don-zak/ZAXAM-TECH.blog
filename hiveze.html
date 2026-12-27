@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HiveZe (Hafzi) — Autonomous RTL-to-GDSII Chip Design Framework | ZAXAM-TECH</title>
+<meta name="description" content="Governed digital integrated circuit design automation framework bridging Yosys, OpenROAD, and OpenLane 2 across SkyWater 130nm, IHP 130nm, and GF180MCU PDKs.">
+<link rel="stylesheet" href="assets/design-system.css">
+</head>
+<body>
+<canvas id="architectural-canvas"></canvas>
+
+<header class="topbar">
+  <a href="index.html" class="brand"><span class="brand-dot"></span>ZAXAM<span>-TECH</span></a>
+  <nav class="nav-links">
+    <a href="index.html">Stack Overview</a>
+    <a href="qayd-qasm.html">QA(YD+SM)</a>
+    <a href="maestro.html">Maestro</a>
+    <a href="hiveze.html" class="active">HiveZe</a>
+    <a href="teaching/verilog-gcd-fpga-educational-pack.html">Curriculum</a>
+    <a href="https://github.com/don-zak" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow-badge">Silicon EDA &amp; Physical Synthesis · Open-Core</div>
+    <h1>HiveZe <code>Hafzi</code></h1>
+    <p class="hero-lead">
+      <strong>Governed RTL-to-GDSII Integrated Circuit Design &amp; Verification Framework.</strong>
+      HiveZe orchestrates open-source synthesis and physical implementation toolchains (<strong>Yosys</strong>, <strong>OpenROAD</strong>, <strong>OpenLane 2</strong>, <strong>KLayout</strong>) under deterministic structural invariants and multi-PDK sign-off gates.
+    </p>
+    <div class="action-row">
+      <a href="https://github.com/don-zak/hiveze-eda" target="_blank" rel="noopener" class="btn btn-solid">Public Repository (hiveze-eda)</a>
+      <a href="mailto:contact@zaxam.net?subject=HiveZe%20Academic%20Evaluation%20%2F%20GDSII%20Request" class="btn">Request Binary Runtime / GDSII Run</a>
+    </div>
+  </section>
+
+  <section class="telemetry-grid">
+    <div class="telemetry-card">
+      <div class="telemetry-val" style="color: var(--accent-silicon);">3 PDKs</div>
+      <div class="telemetry-lbl">Sky130 · IHP130 · GF180MCU</div>
+    </div>
+    <div class="telemetry-card">
+      <div class="telemetry-val">RTL → GDSII</div>
+      <div class="telemetry-lbl">End-to-End Automated Flow</div>
+    </div>
+    <div class="telemetry-card">
+      <div class="telemetry-val">Tiny Tapeout</div>
+      <div class="telemetry-lbl">Silicon Submission Ready</div>
+    </div>
+    <div class="telemetry-card">
+      <div class="telemetry-val">DRC / LVS</div>
+      <div class="telemetry-lbl">Fail-Closed Sign-Off Audit</div>
+    </div>
+  </section>
+
+  <section class="section-divider" style="margin-top: 20px;">
+    <h2>Deterministic RTL-to-GDSII Execution Pipeline</h2>
+    <p style="color: var(--text-secondary);">Every design passes through five governed physical stages before sign-off artifacts are emitted.</p>
+    <div class="pipeline-track">
+      <div class="pipe-node">
+        <div class="pipe-step">STAGE 01</div>
+        <div class="pipe-title">RTL Ingestion</div>
+        <div class="pipe-sub">Verilog / SystemVerilog structural linting &amp; parameter validation.</div>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-step">STAGE 02</div>
+        <div class="pipe-title">Logic Synthesis</div>
+        <div class="pipe-sub">Yosys gate-level mapping &amp; latch-free sequential audit.</div>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-step">STAGE 03</div>
+        <div class="pipe-title">Floorplan &amp; CTS</div>
+        <div class="pipe-sub">OpenROAD macro placement, power grid, and clock-tree synthesis.</div>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-step">STAGE 04</div>
+        <div class="pipe-title">Global &amp; Detail Route</div>
+        <div class="pipe-sub">Congestion-aware routing &amp; static timing analysis (STA).</div>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-step">STAGE 05</div>
+        <div class="pipe-title">Physical Sign-Off</div>
+        <div class="pipe-sub">Netgen LVS, Magic/KLayout DRC, and final GDSII export.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-divider">
+    <h2>Validated Reference Architectures</h2>
+    <p style="color: var(--text-secondary);">Benchmarked across standard cryptographic, arithmetic, and RISC-V processor cores included in the public repository.</p>
+    <div class="data-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Design Block</th>
+            <th>Category</th>
+            <th>Target PDK</th>
+            <th>Verification Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>PicoRV32 / Ibex</strong></td>
+            <td>32-bit RISC-V CPU Core</td>
+            <td>SkyWater 130nm / IHP 130nm</td>
+            <td>Full synthesis, STA, and audit trail in <code>IBEX_RESULTS.txt</code></td>
+          </tr>
+          <tr>
+            <td><strong>AES-128 &amp; SHA-256</strong></td>
+            <td>Cryptographic Accelerators</td>
+            <td>SkyWater 130nm / GF180MCU</td>
+            <td>Gate-level equivalence &amp; routing closure</td>
+          </tr>
+          <tr>
+            <td><strong>8KB SRAM &amp; MAC16</strong></td>
+            <td>Memory &amp; DSP Datapath</td>
+            <td>Triple PDK Fixtures</td>
+            <td>Timing sign-off &amp; density verification</td>
+          </tr>
+          <tr>
+            <td><strong>Tiny Tapeout Tile</strong></td>
+            <td>Fabrication Submission</td>
+            <td>SkyWater 130nm Shuttle</td>
+            <td>Packaged in <code>tiny_tapeout_submission/</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-divider">
+    <h2>Public / Private Boundary (Open-Core)</h2>
+    <div class="discipline-grid" style="grid-template-columns: repeat(2, 1fr);">
+      <div class="discipline-card" style="border-color: rgba(16, 185, 129, 0.35);">
+        <div class="layer-tag tag-silicon" style="margin-bottom: 12px;">Public Repository · hiveze-eda</div>
+        <h3>Benchmarks, Templates &amp; ORFS Configs</h3>
+        <p>Includes synthesizable Verilog IP templates, OpenROAD Flow Scripts Makefiles, Tiny Tapeout submission packages, and interactive HTML verification dashboards.</p>
+        <div class="action-row" style="margin-top: 18px;">
+          <a href="https://github.com/don-zak/hiveze-eda" target="_blank" rel="noopener" class="btn">Explore on GitHub →</a>
+        </div>
+      </div>
+      <div class="discipline-card">
+        <div class="layer-tag tag-maestro" style="margin-bottom: 12px;">Restricted Core · hiveze-core</div>
+        <h3>Compiled Runtime &amp; Physical Layout Delivery</h3>
+        <p>Proprietary structural optimization engines and compiled Nuitka binaries are maintained privately. University laboratories and design partners may request compiled evaluation binaries or custom GDSII generation runs.</p>
+        <div class="action-row" style="margin-top: 18px;">
+          <a href="mailto:contact@zaxam.net?subject=HiveZe%20Core%20Evaluation" class="btn">Contact for Access →</a>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer-banner">
+      <strong>Evidence &amp; Maturity Boundary:</strong> HiveZe flows are validated across local OpenROAD/OpenLane 2 calibration runs and Tiny Tapeout pre-silicon checks. Physical silicon tapeout fabrication is pending shuttle allocation.
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 ZAXAM-TECH · Independent Systems Architecture &amp; R&amp;D Portfolio</div>
+  <div>Contact: <a href="mailto:contact@zaxam.net">contact@zaxam.net</a></div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
