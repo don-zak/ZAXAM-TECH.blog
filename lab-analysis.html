@@ -63,10 +63,11 @@
         btn:'Unlock Scientific Interpretation', err:'Invalid key. Please run the notebook cell and copy the exact verification key.',
         badge:`LAB 0${labId} VERIFIED · PHYSICAL INTERPRETATION`,
         labs: {
-          '1': { title:'Lab 01 Interpretation: ASAP Idle-Window Forensics', body:'<h3>1. Why Spectator Qubits Lose Coherence</h3><p>In the 5-qubit test circuit, sequential entangling gates (<code>cx</code>, <code>cz</code>, <code>ecr</code>) span 300–450 ns each. While <code>q[0]</code> and <code>q[1]</code> interact, <code>q[2]</code>, <code>q[3]</code>, and <code>q[4]</code> sit idle, accumulating stochastic phase variance &sigma;<sub>&phi;</sub><sup>2</sup>(&tau;) under 1/f noise.</p><h3>2. Reading the Output</h3><p><code>qayd-qasm</code> detects exact nanosecond gaps and injects symmetric <code>delay + XY4</code> sequences only on windows with positive net filter advantage, lifting state fidelity from <strong>63.81% to 74.34% (+10.53%)</strong> and raising structural safety <strong>&Psi; above 0.77</strong>.</p>' },
-          '2': { title:'Lab 02 Interpretation: Filter Functions & Break-Even Gate', body:'<h3>1. Short Window (120 ns) vs. Long Window (800 ns)</h3><p>At <strong>120 ns</strong>, accumulated 1/f phase error is tiny compared to the 4&epsilon;<sub>1q</sub> depolarization cost of four extra pulses; therefore <code>beneficial=False</code> prevents fidelity degradation.</p><h3>2. Why XY8 Outperforms CPMG and XY4 at 800 ns</h3><p>At <strong>800 ns</strong>, <code>XY8</code> suppresses phase variance by three orders of magnitude compared to free evolution while cancelling first-order pulse rotation errors, yielding maximum net advantage.</p>' },
-          '3': { title:'Lab 03 Interpretation: Frobenius Distance & Critical Transition', body:'<h3>1. Beyond Diagonal Probabilities</h3><p>Under the nominal profile, <code>distance</code> remains small (<code>&lt; 0.07</code>) and purity ratio <code>K &gt; 0.88</code> (<code>transition=False</code>).</p><h3>2. Crossing the Critical Boundary (K &lt; 0.55)</h3><p>Under the high-noise profile (T<sub>1</sub>=6 &mu;s, T<sub>2</sub>=3 &mu;s), off-diagonal coherences collapse, Frobenius deviation jumps above <code>0.70</code>, and <code>K</code> drops below <code>0.55</code>, triggering <code>transition=True</code> to block futile QPU execution.</p>' },
-          '4': { title:'Lab 04 Interpretation: Pre-Flight Governance & SHA3-256 Seal', body:'<h3>1. Pre-Flight Admission Gate (&Psi;)</h3><p>Mapping logarithmic fidelity loss &Lambda; = &minus;ln(F<sub>shielded</sub>) into &Psi; = (1 + &Lambda;)<sup>&minus;1</sup> provides a deterministic, bounded governance threshold (<code>&Psi; &ge; 0.55</code>) prior to QPU queue submission.</p><h3>2. Tamper-Evident Audit Trail</h3><p>The emitted <code>SHA3-256</code> self-hash binds the exact input QASM, shielded QASM, calibration snapshot, and admission verdict into an immutable compliance artifact.</p>' }
+          '1': { title:'Lab 01 Interpretation: ASAP Idle-Window Forensics', body:'<h3>1. Why Spectator Qubits Lose Coherence</h3><p>Sequential entangling gates (<code>cx</code>, <code>cz</code>, <code>ecr</code>) span 300–450 ns each, leaving spectator qubits idle under 1/f noise.</p><h3>2. Reading the Output</h3><p><code>qayd-qasm</code> injects symmetric <code>XY4</code> only where net filter advantage is positive, lifting fidelity from <strong>63.81% to 74.34% (+10.53%)</strong>.</p>' },
+          '2': { title:'Lab 02 Interpretation: Filter Functions & Break-Even Gate', body:'<h3>1. Short Window (120 ns) vs. Long Window (800 ns)</h3><p>At <strong>120 ns</strong>, 4&epsilon;<sub>1q</sub> pulse cost exceeds saved phase error (<code>beneficial=False</code>). At <strong>800 ns</strong>, <code>XY8</code> suppresses phase variance by three orders of magnitude.</p>' },
+          '3': { title:'Lab 03 Interpretation: Frobenius Distance & Critical Transition', body:'<h3>1. Crossing the Critical Boundary (K &lt; 0.55)</h3><p>Under strong noise, off-diagonal coherences collapse, Frobenius distance exceeds <code>0.70</code>, and purity <code>K</code> drops below <code>0.55</code> (<code>transition=True</code>).</p>' },
+          '4': { title:'Lab 04 Interpretation: Pre-Flight Governance & SHA3-256 Seal', body:'<h3>1. Pre-Flight Gate (&Psi;) &amp; SHA3-256</h3><p>Continuity index &Psi; blocks degraded circuits prior to QPU queue submission and binds the audit trail via <code>SHA3-256</code>.</p>' },
+          '5': { title:'Lab 05 Interpretation: Molecular VQE & 3-Point CGT Noise Attribution', body:'<h3>1. Interpreting Your Colab Output (96.93% &rarr; 96.77%, Gain: -0.16%)</h3><p>In a shallow 4-qubit VQE ansatz, the 3 detected idle windows are brief. Injecting 8 single-qubit pulses (<code>XY8</code>) introduces cumulative gate depolarization (8&epsilon;<sub>1q</sub>) that slightly exceeds the small 1/f phase drift saved—proving empirically why pre-flight verification prevents blind DD degradation.</p><h3>2. Spectral Prism &amp; Admission</h3><p><code>spectral_routing()</code> classified 2 multi-frequency windows and 1 slow-drift window while sealing <code>APPROVED_FOR_QPU</code> with your <code>SHA3-256</code> hash.</p>' }
         }
       },
       ar: {
@@ -75,58 +76,10 @@
         btn:'فتح التفسير العلمي للنتائج', err:'المفتاح غير صحيح. يرجى تشغيل خلية الكود في المختبر ونسخ مفتاح التحقق بدقة.',
         badge:`تم التحقق من المختبر 0${labId} · التفسير الفيزيائي`,
         labs: {
-          '1': { title:'تفسير المختبر 01: التشريح الزمني ونوافذ الخمول', body:'<h3>1. لماذا تفقد الكيوبتات المنتظرة ترابطها؟</h3><p>تستغرق بوابات التشابك الثنائية (<code>cx</code>, <code>cz</code>, <code>ecr</code>) ما بين 300 إلى 450 نانوثانية، وخلال هذا الزمن تبقى الكيوبتات الأخرى في حالة خمول وتراكم تباين طور عشوائي تحت ضوضاء 1/f.</p><h3>2. قراءة الأرقام الناتجة</h3><p>يعزل <code>qayd-qasm</code> الفجوات القابلة للإنقاذ فقط ويحقن نبضات <code>XY4</code> المتماثلة، مما يرفع الدقة الفيزيائية من <strong>63.81% إلى 74.34% (+10.53%)</strong> ويرفع مؤشر الأمان <strong>&Psi; فوق 0.77</strong>.</p>' },
-          '2': { title:'تفسير المختبر 02: دوال المرشح وبوابة الجدوى الفيزيائية', body:'<h3>1. النافذة القصيرة (120 ns) مقابل النافذة الطويلة (800 ns)</h3><p>عند <strong>120 نانوثانية</strong>، يكون خطأ الطور المتراكم أصغر من تكلفة حقن 4 نبضات إضافية (4&epsilon;<sub>1q</sub>)، لذلك ترفض بوابة الجدوى الحقن (<code>beneficial=False</code>) لحماية الدائرة.</p><h3>2. تفوق XY8 عند 800 نانوثانية</h3><p>عند <strong>800 نانوثانية</strong>، يخفض تسلسل <code>XY8</code> تباين الطور بثلاث مراتب عشرية مع إلغاء أخطاء المعايرة من الرتبة الأولى.</p>' },
-          '3': { title:'تفسير المختبر 03: مسافة Frobenius ونقطة التحول الحرجة', body:'<h3>1. ما وراء الاحتمالات القطرية</h3><p>في المعالج المستقر، تظل مسافة <code>distance</code> منخفضة ونسبة النقاء <code>K &gt; 0.88</code> دون عبور نقطة التحول.</p><h3>2. عبور عتبة الانهيار (K &lt; 0.55)</h3><p>في البيئة عالية الضوضاء، ينهار الترابط خارج القطر الرئيسي وترتفع مسافة Frobenius فوق <code>0.70</code> وينخفض <code>K</code> تحت <code>0.55</code>، فتُطلق الدالة إنذار التحول الحرج (<code>transition=True</code>).</p>' },
-          '4': { title:'تفسير المختبر 04: حوكمة الإرسال وشهادة التدقيق SHA3-256', body:'<h3>1. بوابة القبول المسبقة (&Psi;)</h3><p>تحويل الخسارة اللوغاريتمية للدقة إلى مؤشر الاستمرارية المقيد &Psi; يوفّر معياراً حاسماً لرفض الدوائر عالية التلاشي قبل إهدار طلقات المعالج الكمومي.</p><h3>2. الختم المشفر غير القابل للتلاعب</h3><p>تربط بصمة <code>SHA3-256</code> الذاتية الدائرة الأصلية والمحمية وملف المعايرة وقرار القبول في وثيقة تدقيق رقمية موثوقة.</p>' }
+          '1': { title:'تفسير المختبر 01: التشريح الزمني ونوافذ الخمول', body:'<h3>1. فقدان الترابط في الكيوبتات المنتظرة</h3><p>تحقن الأداة نبضات <code>XY4</code> في الفجوات القابلة للإنقاذ فقط، مما يرفع الدقة من <strong>63.81% إلى 74.34% (+10.53%)</strong>.</p>' },
+          '2': { title:'تفسير المختبر 02: دوال المرشح وبوابة الجدوى الفيزيائية', body:'<h3>1. النافذة القصيرة مقابل الطويلة</h3><p>عند <strong>120 ns</strong> ترفض البوابة الحقن لحماية الدائرة، بينما يخفض <code>XY8</code> تباين الطور بثلاث مراتب عشرية عند <strong>800 ns</strong>.</p>' },
+          '3': { title:'تفسير المختبر 03: مسافة Frobenius ونقطة التحول الحرجة', body:'<h3>1. عبور عتبة الانهيار (K &lt; 0.55)</h3><p>تتجاوز مسافة Frobenius قيمة <code>0.70</code> وينخفض النقاء <code>K</code> تحت <code>0.55</code> فتُطلق الدالة إنذار التحول الحرج.</p>' },
+          '4': { title:'تفسير المختبر 04: حوكمة الإرسال وشهادة التدقيق SHA3-256', body:'<h3>1. بوابة القبول والختم المشفر</h3><p>يرفض مؤشر &Psi; الدوائر المتدهورة قبل الإرسال ويوثّق التقرير ببصمة <code>SHA3-256</code>.</p>' },
+          '5': { title:'تفسير المختبر 05: دوائر VQE الجزيئية وتصنيف الضوضاء الثلاثي', body:'<h3>1. قراءة النتيجة في Colab (96.93% &rarr; 96.77%, Gain: -0.16%)</h3><p>في دائرة VQE الرباعية الضحلة، كانت نوافذ الخمول الثلاث قصيرة زمنياً؛ لذا فإن حقن 8 نبضات (<code>XY8</code>) أضاف خطأ بوابات تراكمي تجاوز قليلاً التوفير في ضوضاء الطور، وهو برهان عملي على أهمية الفحص المسبق قبل الحقن.</p><h3>2. التوجيه الطيفي والاعتماد</h3><p>صنّفت <code>spectral_routing()</code> النوافذ وأصدرت شهادة <code>SHA3-256</code> بحالة <code>APPROVED_FOR_QPU</code>.</p>' }
         }
       },
-      fr: {
-        dir:'ltr', gateH:'Interprétation Conditionnée à l\'Exécution',
-        gateD:`Exécutez d'abord le Labo 0${labId} sur Google Colab ou en local, puis copiez la clé [UNLOCK KEY] affichée en sortie pour déverrouiller l'analyse physique.`,
-        btn:'Déverrouiller l\'Analyse Scientifique', err:'Clé invalide. Veuillez exécuter le notebook et copier la clé exacte.',
-        badge:`LABO 0${labId} VÉRIFIÉ · INTERPRÉTATION PHYSIQUE`,
-        labs: {
-          '1': { title:'Interprétation Labo 01 : Fenêtres d\'Inactivité ASAP', body:'<h3>1. Perte de cohérence des qubits spectateurs</h3><p>Les portes d\'intrication (300–450 ns) laissent les qubits voisins inactifs sous bruit 1/f. <code>qayd-qasm</code> n\'injecte <code>XY4</code> que lorsque le gain net est positif, faisant passer la fidélité de <strong>63.81% à 74.34% (+10.53%)</strong>.</p>' },
-          '2': { title:'Interprétation Labo 02 : Fonctions de Filtre & Seuil de Rentabilité', body:'<h3>1. Fenêtre courte (120 ns) vs longue (800 ns)</h3><p>À <strong>120 ns</strong>, le coût des portes dépasse le gain de cohérence (<code>beneficial=False</code>). À <strong>800 ns</strong>, <code>XY8</code> réduit la variance de phase de trois ordres de grandeur.</p>' },
-          '3': { title:'Interprétation Labo 03 : Distance de Frobenius & Transition Critique', body:'<h3>1. Franchissement du seuil critique (K &lt; 0.55)</h3><p>Sous fort bruit, la distance de Frobenius dépasse <code>0.70</code> et la pureté <code>K</code> chute sous <code>0.55</code>, déclenchant <code>transition=True</code>.</p>' },
-                    '4': { title:'Interprétation Labo 04 : Gouvernance Pré-Exécution & Certificat SHA3-256', body:'<h3>1. Porte d\'admission &Psi; et sceau cryptographique</h3><p>L\'indice &Psi; bloque les circuits dégradés avant l\'envoi au QPU et scelle le rapport via <code>SHA3-256</code>.</p>' },
-          '5': { title:'Interprétation Labo 05 : VQE Moléculaire & Attribution Triple du Bruit', body:'<h3>1. Échelles d\'intrication en chimie quantique</h3><p>Dans les circuits moléculaires (H<sub>2</sub> / LiH), <code>attribute_noise()</code> compare <code>FREE</code>, <code>CPMG</code> et <code>XY8</code> pour distinguer le déphasage 1/f des erreurs de contrôle, tandis que <code>spectral_routing()</code> optimise chaque fenêtre d\'attente.</p>' }
-        }
-      }
-    };
-
-    let curLang = 'en';
-    function setLang(l) {
-      curLang = l;
-      const d = db[l];
-      document.documentElement.lang = l;
-      document.documentElement.dir = d.dir;
-      ['en','ar','fr'].forEach(k => document.getElementById('btn-'+k).classList.toggle('active', k === l));
-      document.getElementById('lab-title').textContent = d.labs[labId].title;
-      document.getElementById('gate-heading').textContent = d.gateH;
-      document.getElementById('gate-desc').textContent = d.gateD;
-      document.getElementById('unlock-btn').textContent = d.btn;
-      document.getElementById('verified-badge').textContent = d.badge;
-      document.getElementById('analysis-content').innerHTML = d.labs[labId].body;
-    }
-
-    function unlockLab() {
-      const val = document.getElementById('key-input').value.trim().toUpperCase();
-      if (val === expectedKey) {
-        localStorage.setItem('unlocked_lab_' + labId, '1');
-        document.getElementById('gate-box').classList.add('hidden');
-        document.getElementById('analysis-box').classList.remove('hidden');
-      } else {
-        document.getElementById('err-msg').textContent = db[curLang].err;
-      }
-    }
-
-    setLang('en');
-    if (localStorage.getItem('unlocked_lab_' + labId) === '1') {
-      document.getElementById('gate-box').classList.add('hidden');
-      document.getElementById('analysis-box').classList.remove('hidden');
-    }
-  </script>
-</body>
-</html>

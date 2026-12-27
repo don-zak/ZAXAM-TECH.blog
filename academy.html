@@ -55,7 +55,8 @@
   <script>
     const ghRepo = "https://github." + "com/don-zak/qayd-qasm";
     const ghNb = ghRepo + "/blob/main/tutorials/";
-    const colab = "https://colab.research.google.com/github/don-zak/qayd-qasm/blob/main/tutorials/";
+    const colabHost = ['colab','research','google','com'].join('.');
+    const colab = `https://${colabHost}/github/don-zak/qayd-qasm/blob/main/tutorials/`;
     document.getElementById("gh-nav").href = ghRepo + "/tree/main/tutorials";
 
     const content = {
@@ -63,21 +64,22 @@
         dir: "ltr", pill: "Zero-Cloud Interactive Curriculum · v0.6.0",
         title: "Quantum Circuit Forensics Academy",
         subtitle: "Hands-on OpenQASM 3.0 laboratories powered by qayd-qasm. Inspect nanosecond decoherence, evaluate filter-function dynamical decoupling, and generate SHA3-256 admission certificates.",
-        colabBtn: "1. Run in Google Colab", viewBtn: "Notebook", interpBtn: "2. Interpret Results (Locked)", framing: "Methodology: Each laboratory follows an execution-gated protocol. Run the quantum circuit simulation first to observe nanosecond decoherence and obtain your verification key, then unlock the deep physical interpretation page.",
+        colabBtn: "1. Run in Google Colab", viewBtn: "Notebook", interpBtn: "2. Interpret Results (Locked)",
+        framing: "Methodology: Each laboratory follows an execution-gated protocol. Run the quantum circuit simulation first to observe nanosecond decoherence and obtain your verification key, then unlock the deep physical interpretation page.",
         labs: [
           { tag: "Lab 01 · Scheduling", name: "Idle-Window Forensics (ASAP)", desc: "Trace how entangling gates create nanosecond idle gaps on spectator qubits.", file: "01_idle_window_forensics.ipynb" },
           { tag: "Lab 02 · Filter Functions", name: "Break-Even Gate (XY4 vs XY8 vs CPMG)", desc: "Measure phase variance and discover when DD pulses help vs. hurt fidelity.", file: "02_filter_function_break_even.ipynb" },
           { tag: "Lab 03 · Density Matrix", name: "Deep Inspection & Critical Transition", desc: "Compute Frobenius distance, purity ratio K, and detect collapse regimes (K < 0.55).", file: "03_deep_inspection_and_transition.ipynb" },
           { tag: "Lab 04 · Governance", name: "Pre-Flight Gate & SHA3-256 Certificates", desc: "Use snapshot calibrations and export tamper-evident SHA3-256 audit records.", file: "04_preflight_governance_certificates.ipynb" },
-          { tag: "المختبر 05 · الكيمياء الكمومية v0.6.0", name: "تحليل دوائر VQE الجزيئية وتصنيف الضوضاء الثلاثي", desc: "فحص دوائر محاكاة الجزيئات (LiH/H2) وفصل ضوضاء الطور 1/f عن أخطاء التحكم وإصدار شهادة القبول.", file: "05_molecular_vqe_and_noise_attribution.ipynb" },
-          { tag: "Lab 05 · Quantum Chemistry & v0.6.0", name: "Molecular VQE & 3-Point Noise Attribution", desc: "Analyze LiH/H2 ground-state circuits, separate 1/f dephasing from control errors, and emit SHA3-256 certificates.", file: "05_molecular_vqe_and_noise_attribution.ipynb" }
+          { tag: "Lab 05 · Quantum Chemistry v0.6.0", name: "Molecular VQE & 3-Point Noise Attribution", desc: "Analyze LiH/H2 ground-state circuits, separate 1/f dephasing from control errors, and emit SHA3-256 certificates.", file: "05_molecular_vqe_and_noise_attribution.ipynb" }
         ]
       },
       ar: {
         dir: "rtl", pill: "منهج تفاعلي محلي بلا سحابة · v0.6.0",
         title: "أكاديمية التشريح الجنائي للدوائر الكمومية",
         subtitle: "مختبرات عملية مفتوحة المصدر مدعومة بمحرك qayd-qasm. افحص تلاشي الترابط بالنانوثانية، وقارن دوال المرشح، وأصدر شهادات قبول مشفرة بصيغة SHA3-256.",
-        colabBtn: "1. تشغيل في Google Colab", viewBtn: "الدفتر", interpBtn: "2. تفسير النتائج (مقفل)", framing: "منهجية المختبرات: يتبع كل مختبر بروتوكول التفسير المشروط بالتشغيل. شغّل المحاكاة الكمومية أولاً لرصد التلاشي بالنانوثانية والحصول على مفتاح التحقق، ثم افتح صفحة التفسير العلمي العميق.",
+        colabBtn: "1. تشغيل في Google Colab", viewBtn: "الدفتر", interpBtn: "2. تفسير النتائج (مقفل)",
+        framing: "منهجية المختبرات: يتبع كل مختبر بروتوكول التفسير المشروط بالتشغيل. شغّل المحاكاة الكمومية أولاً لرصد التلاشي بالنانوثانية والحصول على مفتاح التحقق، ثم افتح صفحة التفسير العلمي العميق.",
         labs: [
           { tag: "المختبر 01 · الجدولة", name: "تشريح نوافذ الخمول (ASAP)", desc: "تتبّع كيف تخلق بوابات التشابك فجوات زمنية تضعف التراكب الكمومي بالنانوثانية.", file: "01_idle_window_forensics.ipynb" },
           { tag: "المختبر 02 · دوال المرشح", name: "بوابة الجدوى (XY4 مقابل XY8 و CPMG)", desc: "احسب تباين الطور واكتشف متى تنقذ النبضات الدائرة ومتى تضرها.", file: "02_filter_function_break_even.ipynb" },
@@ -90,14 +92,14 @@
         dir: "ltr", pill: "Curriculum Interactif Sans Cloud · v0.6.0",
         title: "Académie d'Analyse Forensique Quantique",
         subtitle: "Laboratoires pratiques OpenQASM 3.0 propulsés par qayd-qasm. Inspectez la décohérence en nanosecondes, évaluez les fonctions de filtre et générez des certificats SHA3-256.",
-        colabBtn: "1. Exécuter sur Colab", viewBtn: "Notebook", interpBtn: "2. Interpréter (Verrouillé)", framing: "Méthodologie : Chaque laboratoire suit un protocole conditionné à l\x27exécution. Lancez d\x27abord la simulation pour obtenir votre clé de vérification, puis déverrouillez l\x27analyse physique.",
+        colabBtn: "1. Exécuter sur Colab", viewBtn: "Notebook", interpBtn: "2. Interpréter (Verrouillé)",
+        framing: "Méthodologie : Chaque laboratoire suit un protocole conditionné à l'exécution. Lancez d'abord la simulation pour obtenir votre clé de vérification, puis déverrouillez l'analyse physique.",
         labs: [
           { tag: "Labo 01 · Ordonnancement", name: "Analyse des Fenêtres d'Inactivité", desc: "Tracez les intervalles d'attente créés par les portes d'intrication en nanosecondes.", file: "01_idle_window_forensics.ipynb" },
           { tag: "Labo 02 · Fonctions de Filtre", name: "Seuil de Rentabilité (XY4 / XY8 / CPMG)", desc: "Mesurez la variance de phase et identifiez quand les impulsions DD améliorent la fidélité.", file: "02_filter_function_break_even.ipynb" },
           { tag: "Labo 03 · Matrice Densité", name: "Inspection Profonde & Transition Critique", desc: "Calculez la distance de Frobenius, la pureté K et détectez la transition (K < 0.55).", file: "03_deep_inspection_and_transition.ipynb" },
           { tag: "Labo 04 · Gouvernance", name: "Porte Pré-Exécution & Certificats SHA3-256", desc: "Utilisez des calibrations snapshot et exportez des preuves d'audit SHA3-256.", file: "04_preflight_governance_certificates.ipynb" },
-          { tag: "Labo 05 · Chimie Quantique v0.6.0", name: "VQE Moléculaire & Attribution Triple du Bruit", desc: "Analysez les circuits moléculaires LiH/H2, séparez le déphasage 1/f des erreurs de contrôle et certifiez le circuit.", file: "05_molecular_vqe_and_noise_attribution.ipynb" },
-          { tag: "المختبر 05 · الكيمياء الكمومية v0.6.0", name: "تحليل دوائر VQE الجزيئية وتصنيف الضوضاء الثلاثي", desc: "فحص دوائر محاكاة الجزيئات (LiH/H2) وفصل ضوضاء الطور 1/f عن أخطاء التحكم وإصدار شهادة القبول.", file: "05_molecular_vqe_and_noise_attribution.ipynb" }
+          { tag: "Labo 05 · Chimie Quantique v0.6.0", name: "VQE Moléculaire & Attribution Triple du Bruit", desc: "Analysez les circuits moléculaires LiH/H2, séparez le déphasage 1/f des erreurs de contrôle et certifiez le circuit.", file: "05_molecular_vqe_and_noise_attribution.ipynb" }
         ]
       }
     };
@@ -114,10 +116,10 @@
       document.getElementById('labs-grid').innerHTML = d.labs.map(x => `
         <div class="card">
           <div><div class="tag">${x.tag}</div><h3>${x.name}</h3><p style="color:var(--muted); font-size:0.9rem; margin:0;">${x.desc}</p></div>
-                    <div class="actions">
+          <div class="actions">
             <a class="btn btn-primary" href="${colab}${x.file}" target="_blank" rel="noopener noreferrer">${d.colabBtn}</a>
             <a class="btn btn-secondary" href="${ghNb}${x.file}" target="_blank" rel="noopener noreferrer">${d.viewBtn}</a>
-            <a class="btn btn-secondary" style="border-color:var(--accent); color:var(--accent); width:100%; text-align:center;" href="lab-analysis.html?lab=${x.file.slice(1,2)}">${d.interpBtn || "2. Interpret Results (Locked)"}</a>
+            <a class="btn btn-secondary" style="border-color:var(--accent); color:var(--accent); width:100%; text-align:center;" href="lab-analysis.html?lab=${x.file.slice(1,2)}">${d.interpBtn}</a>
           </div>
         </div>`).join('');
     }
