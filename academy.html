@@ -45,7 +45,7 @@
     </header>
     <span class="pill" id="pill">Zero-Cloud Interactive Curriculum · v0.5.2</span>
     <h1 id="title">Quantum Circuit Forensics Academy</h1>
-    <p id="subtitle" style="color:var(--muted); max-width:760px;"></p>
+    <p id="subtitle" style="color:var(--muted); max-width:780px;"></p><div id="framing-box" style="background:var(--surface); border-inline-start:3px solid var(--accent); padding:1rem 1.25rem; border-radius:6px; margin-top:1rem; font-size:0.92rem; color:var(--text);"></div>
     <div class="grid" id="labs-grid"></div>
     <footer>
       <span>ZAXAM-TECH · Open-Core Quantum Governance</span>
@@ -63,7 +63,7 @@
         dir: "ltr", pill: "Zero-Cloud Interactive Curriculum · v0.5.2",
         title: "Quantum Circuit Forensics Academy",
         subtitle: "Hands-on OpenQASM 3.0 laboratories powered by qayd-qasm. Inspect nanosecond decoherence, evaluate filter-function dynamical decoupling, and generate SHA3-256 admission certificates.",
-        colabBtn: "Run in Google Colab", viewBtn: "View Notebook",
+        colabBtn: "1. Run in Google Colab", viewBtn: "Notebook", interpBtn: "2. Interpret Results (Locked)", framing: "Methodology: Each laboratory follows an execution-gated protocol. Run the quantum circuit simulation first to observe nanosecond decoherence and obtain your verification key, then unlock the deep physical interpretation page.",
         labs: [
           { tag: "Lab 01 · Scheduling", name: "Idle-Window Forensics (ASAP)", desc: "Trace how entangling gates create nanosecond idle gaps on spectator qubits.", file: "01_idle_window_forensics.ipynb" },
           { tag: "Lab 02 · Filter Functions", name: "Break-Even Gate (XY4 vs XY8 vs CPMG)", desc: "Measure phase variance and discover when DD pulses help vs. hurt fidelity.", file: "02_filter_function_break_even.ipynb" },
@@ -75,7 +75,7 @@
         dir: "rtl", pill: "منهج تفاعلي محلي بلا سحابة · v0.5.2",
         title: "أكاديمية التشريح الجنائي للدوائر الكمومية",
         subtitle: "مختبرات عملية مفتوحة المصدر مدعومة بمحرك qayd-qasm. افحص تلاشي الترابط بالنانوثانية، وقارن دوال المرشح، وأصدر شهادات قبول مشفرة بصيغة SHA3-256.",
-        colabBtn: "تشغيل في Google Colab", viewBtn: "عرض الدفتر",
+        colabBtn: "1. تشغيل في Google Colab", viewBtn: "الدفتر", interpBtn: "2. تفسير النتائج (مقفل)", framing: "منهجية المختبرات: يتبع كل مختبر بروتوكول التفسير المشروط بالتشغيل. شغّل المحاكاة الكمومية أولاً لرصد التلاشي بالنانوثانية والحصول على مفتاح التحقق، ثم افتح صفحة التفسير العلمي العميق.",
         labs: [
           { tag: "المختبر 01 · الجدولة", name: "تشريح نوافذ الخمول (ASAP)", desc: "تتبّع كيف تخلق بوابات التشابك فجوات زمنية تضعف التراكب الكمومي بالنانوثانية.", file: "01_idle_window_forensics.ipynb" },
           { tag: "المختبر 02 · دوال المرشح", name: "بوابة الجدوى (XY4 مقابل XY8 و CPMG)", desc: "احسب تباين الطور واكتشف متى تنقذ النبضات الدائرة ومتى تضرها.", file: "02_filter_function_break_even.ipynb" },
@@ -87,7 +87,7 @@
         dir: "ltr", pill: "Curriculum Interactif Sans Cloud · v0.5.2",
         title: "Académie d'Analyse Forensique Quantique",
         subtitle: "Laboratoires pratiques OpenQASM 3.0 propulsés par qayd-qasm. Inspectez la décohérence en nanosecondes, évaluez les fonctions de filtre et générez des certificats SHA3-256.",
-        colabBtn: "Exécuter sur Colab", viewBtn: "Voir le Notebook",
+        colabBtn: "1. Exécuter sur Colab", viewBtn: "Notebook", interpBtn: "2. Interpréter (Verrouillé)", framing: "Méthodologie : Chaque laboratoire suit un protocole conditionné à l\x27exécution. Lancez d\x27abord la simulation pour obtenir votre clé de vérification, puis déverrouillez l\x27analyse physique.",
         labs: [
           { tag: "Labo 01 · Ordonnancement", name: "Analyse des Fenêtres d'Inactivité", desc: "Tracez les intervalles d'attente créés par les portes d'intrication en nanosecondes.", file: "01_idle_window_forensics.ipynb" },
           { tag: "Labo 02 · Fonctions de Filtre", name: "Seuil de Rentabilité (XY4 / XY8 / CPMG)", desc: "Mesurez la variance de phase et identifiez quand les impulsions DD améliorent la fidélité.", file: "02_filter_function_break_even.ipynb" },
@@ -105,12 +105,13 @@
       document.getElementById('pill').textContent = d.pill;
       document.getElementById('title').textContent = d.title;
       document.getElementById('subtitle').textContent = d.subtitle;
+      document.getElementById('framing-box').textContent = d.framing;
       document.getElementById('labs-grid').innerHTML = d.labs.map(x => `
         <div class="card">
           <div><div class="tag">${x.tag}</div><h3>${x.name}</h3><p style="color:var(--muted); font-size:0.9rem; margin:0;">${x.desc}</p></div>
           <div class="actions">
             <a class="btn btn-primary" href="${colab}${x.file}" target="_blank" rel="noopener noreferrer">${d.colabBtn}</a>
-            <a class="btn btn-secondary" href="${ghNb}${x.file}" target="_blank" rel="noopener noreferrer">${d.viewBtn}</a>
+            <a class="btn btn-secondary" href="${ghNb}${x.file}" target="_blank" rel="noopener noreferrer">${d.viewBtn}</a><a class="btn btn-secondary" style="border-color:var(--accent); color:var(--accent);" href="lab-analysis.html?lab=${x.file.slice(1,2)}">${d.interpBtn}</a>
           </div>
         </div>`).join('');
     }
