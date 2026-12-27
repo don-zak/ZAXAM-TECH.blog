@@ -1,135 +1,70 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZAXAM-TECH | Systems Architecture &amp; R&amp;D Lab</title>
-<meta name="description" content="Independent research and software engineering portfolio spanning quantum compilation, governed AI control planes, silicon automation, and open FPGA curricula.">
+<meta name="description" content="Independent systems engineering portfolio spanning quantum compilation, governed AI control planes, silicon automation, and open FPGA curricula.">
 <link rel="stylesheet" href="assets/design-system.css">
 </head>
 <body>
-<canvas id="architectural-canvas"></canvas>
-
 <header class="topbar">
   <a href="index.html" class="brand"><span class="brand-dot"></span>ZAXAM<span>-TECH</span></a>
   <nav class="nav-links">
-    <a href="#stack" class="active">Architecture Stack</a>
+    <a href="#inspector" class="active">System Inspector</a>
+    <a href="#stack">Architecture Stack</a>
     <a href="academy.html">Quantum Academy</a>
     <a href="teaching/verilog-gcd-fpga-educational-pack.html">Verilog &amp; FPGA</a>
-    <a href="#discipline">Discipline</a>
     <a href="https://github.com/don-zak" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
 
 <main class="container">
   <section class="hero">
-    <div class="eyebrow-badge">Independent Systems Architecture &amp; R&amp;D Portfolio</div>
-    <h1>Engineering Systems from Silicon RTL to Quantum Circuits &amp; Governed AI.</h1>
+    <div class="eyebrow-badge">Independent Systems Architecture &amp; R&amp;D Lab</div>
+    <h1>Deterministic Systems from Silicon RTL to Quantum Circuits &amp; Governed AI.</h1>
     <p class="hero-lead">
-      Led by <strong>Zakaria Essamit (Zaksam)</strong>, ZAXAM-TECH builds deterministic software infrastructure constrained by explicit physical, mathematical, and operational invariants.
+      Led by <strong>Zakaria Essamit (Zaksam)</strong>, ZAXAM-TECH engineers self-verifying software infrastructure where execution is bounded by physical, mathematical, and operational invariants.
     </p>
     <div class="action-row">
-      <a href="#stack" class="btn btn-solid">Explore Published Stack</a>
-      <a href="academy.html" class="btn">Launch Quantum Academy</a>
-      <a href="https://github.com/don-zak" target="_blank" rel="noopener" class="btn">GitHub Profile</a>
+      <a href="#inspector" class="btn btn-solid">Inspect Live Telemetry</a>
+      <a href="academy.html" class="btn">Quantum Forensics Academy</a>
+      <a href="https://github.com/don-zak" target="_blank" rel="noopener" class="btn">GitHub Repositories</a>
     </div>
   </section>
 
   <section class="telemetry-grid">
-    <div class="telemetry-card"><div class="telemetry-val" style="color: var(--accent-quantum);">PyPI v0.5.2</div><div class="telemetry-lbl">qayd-qasm Live Package</div></div>
+    <div class="telemetry-card"><div class="telemetry-val accent">PyPI v0.6.0</div><div class="telemetry-lbl">qayd-qasm Live Package</div></div>
     <div class="telemetry-card"><div class="telemetry-val">10.5281/zenodo</div><div class="telemetry-lbl">DOI: 25642067 Archived</div></div>
-    <div class="telemetry-card"><div class="telemetry-val" style="color: var(--accent-silicon);">3 PDKs</div><div class="telemetry-lbl">Sky130 · IHP130 · GF180</div></div>
-    <div class="telemetry-card"><div class="telemetry-val" style="color: var(--accent-edu);">17 Labs &amp; TPs</div><div class="telemetry-lbl">Open Verilog + FPGA Pack</div></div>
+    <div class="telemetry-card"><div class="telemetry-val accent">Triple PDK</div><div class="telemetry-lbl">Sky130 · IHP130 · GF180</div></div>
+    <div class="telemetry-card"><div class="telemetry-val">17 Labs &amp; TPs</div><div class="telemetry-lbl">Open Verilog + FPGA Pack</div></div>
   </section>
 
-  <div id="stack" class="filter-bar">
-    <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-right: 6px;">FILTER LAYER:</span>
-    <button class="filter-btn active" data-filter="all">All Layers (05)</button>
-    <button class="filter-btn" data-filter="quantum">01 · Quantum</button>
-    <button class="filter-btn" data-filter="ai">02 · AI Governance</button>
-    <button class="filter-btn" data-filter="silicon">03 · Silicon EDA</button>
-    <button class="filter-btn" data-filter="education">04 · Curriculum</button>
-    <button class="filter-btn" data-filter="simulation">05 · Simulation</button>
-  </div>
-
-  <section class="stack-list">
-    <article class="stack-card" data-domain="quantum" style="--card-glow: rgba(168, 85, 247, 0.35); --card-accent: var(--accent-quantum);">
-      <div class="card-header">
-        <span class="layer-tag tag-quantum">Layer 01 · Quantum Compiler · PyPI v0.5.2</span>
-        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">DOI: 10.5281/zenodo.25642067</span>
+  <!-- INTERACTIVE SYSTEM TELEMETRY INSPECTOR -->
+  <section id="inspector" class="inspector-shell">
+    <div class="inspector-nav">
+      <div class="inspector-tab active" data-tab="quantum">
+        <div class="tab-code">01 · QUANTUM COMPILER</div>
+        <div class="tab-title">QA(YD+SM) qayd-qasm</div>
       </div>
-      <h2>QA(YD+SM) <code>qayd-qasm</code></h2>
-      <p class="stack-desc">Offline OpenQASM 3.0 circuit gatekeeper performing nanosecond idle scheduling, analytical filter-function dynamical decoupling (XY4/XY8/UDD), and structural safety gating (&Psi;).</p>
-      <div class="spec-pills"><span class="pill">OpenQASM 3.0</span><span class="pill">Kraus Density-Matrix</span><span class="pill">XY4 / XY8 / UDD</span><span class="pill">SHA3-256 Certificate</span></div>
-      <div class="evidence-box"><strong>Boundary:</strong> Validated against Qiskit Aer (&Delta; &lt; 1%) in local calibration profiles; physical QPU validation pending.</div>
-      <div class="action-row">
-        <a href="qayd-qasm.html" class="btn btn-solid">Technical Overview</a>
-        <a href="academy.html" class="btn">Quantum Academy</a>
-        <a href="https://pypi.org/project/qayd-qasm/0.5.2/" target="_blank" rel="noopener" class="btn">PyPI</a>
-        <a href="https://github.com/don-zak/qayd-qasm" target="_blank" rel="noopener" class="btn">GitHub</a>
+      <div class="inspector-tab" data-tab="maestro">
+        <div class="tab-code">02 · AI CONTROL PLANE</div>
+        <div class="tab-title">Processual Maestro</div>
       </div>
-    </article>
-
-    <article class="stack-card" data-domain="ai" style="--card-glow: rgba(56, 189, 248, 0.35); --card-accent: var(--accent-maestro);">
-      <div class="card-header"><span class="layer-tag tag-maestro">Layer 02 · AI Governance Control Plane · Evaluation-Ready</span></div>
-      <h2>Maestro</h2>
-      <p class="stack-desc">Fail-closed runtime control plane governing agentic workflows across identity, authority, entitlements, quota, idempotency, and tamper-evident audit trails.</p>
-      <div class="spec-pills"><span class="pill">Identity &amp; Authority</span><span class="pill">Quota Control</span><span class="pill">Fail-Closed Runtime</span><span class="pill">Audit Trail</span></div>
-      <div class="evidence-box"><strong>Boundary:</strong> Portable local evaluation runtime and sandboxed workspace; not presented as production-certified.</div>
-      <div class="action-row">
-        <a href="maestro.html" class="btn btn-solid">Control Plane Overview</a>
-        <a href="maestro-demo-v5.html" class="btn">Interactive Demo</a>
-        <a href="https://github.com/don-zak/processual-maestro-kernel" target="_blank" rel="noopener" class="btn">GitHub</a>
+      <div class="inspector-tab" data-tab="hiveze">
+        <div class="tab-code">03 · SILICON EDA</div>
+        <div class="tab-title">HiveZe (Hafzi)</div>
       </div>
-    </article>
-    <article class="stack-card" data-domain="silicon" style="--card-glow: rgba(16, 185, 129, 0.35); --card-accent: var(--accent-silicon);">
-      <div class="card-header"><span class="layer-tag tag-silicon">Layer 03 · Silicon EDA &amp; Physical Design · Open-Core</span></div>
-      <h2>HiveZe <code>Hafzi</code></h2>
-      <p class="stack-desc">Autonomous RTL-to-GDSII digital IC design framework orchestrating Yosys, OpenROAD, OpenLane 2, and KLayout across SkyWater 130nm, IHP 130nm, and GF180MCU PDKs.</p>
-      <div class="spec-pills"><span class="pill">RTL-to-GDSII</span><span class="pill">Triple PDK</span><span class="pill">PicoRV32 &amp; AES-128</span><span class="pill">Tiny Tapeout Ready</span></div>
-      <div class="evidence-box"><strong>Boundary:</strong> Public benchmarks, ORFS configs, and Tiny Tapeout files on GitHub; optimization engine compiled privately.</div>
-      <div class="action-row">
-        <a href="hiveze.html" class="btn btn-solid">Architecture &amp; Benchmarks</a>
-        <a href="https://github.com/don-zak/hiveze-eda" target="_blank" rel="noopener" class="btn">Public Repository</a>
+      <div class="inspector-tab" data-tab="curriculum">
+        <div class="tab-code">04 · ACADEMIC PACK</div>
+        <div class="tab-title">Verilog &amp; iCEBreaker</div>
       </div>
-    </article>
-
-    <article class="stack-card" data-domain="education" style="--card-glow: rgba(245, 158, 11, 0.35); --card-accent: var(--accent-edu);">
-      <div class="card-header"><span class="layer-tag tag-edu">Layer 04 · Academic Curriculum · Open Educational Resource</span></div>
-      <h2>Verilog HDL &amp; iCEBreaker FPGA Pack</h2>
-      <p class="stack-desc">Bilingual (FR/EN) university course covering Verilog digital logic, Yosys synthesis, a complete GCD processor case study, and eight iCEBreaker FPGA hardware labs (F0–F7).</p>
-      <div class="spec-pills"><span class="pill">8 Chapters</span><span class="pill">5 TDs &amp; 9 TPs</span><span class="pill">8 FPGA Labs (F0–F7)</span><span class="pill">Instructor Solutions Vault</span></div>
-      <div class="evidence-box"><strong>Access Policy:</strong> Student materials are 100% open; instructor solutions are distributed separately to verified faculty.</div>
-      <div class="action-row">
-        <a href="teaching/verilog-gcd-fpga-educational-pack.html" class="btn btn-solid">Open Curriculum</a>
-        <a href="https://github.com/don-zak/verilog-gcd-fpga-educational-pack" target="_blank" rel="noopener" class="btn">GitHub Repository</a>
-        <a href="https://github.com/don-zak/verilog-gcd-fpga-educational-pack/archive/refs/heads/main.zip" class="btn">Download Student ZIP</a>
-      </div>
-    </article>
-
-    <article class="stack-card" data-domain="simulation" style="--card-glow: rgba(236, 72, 153, 0.35); --card-accent: var(--accent-game);">
-      <div class="card-header"><span class="layer-tag tag-game">Layer 05 · Symbolic Simulation · Published on itch.io</span></div>
-      <h2>Cyclus Prime</h2>
-      <p class="stack-desc">Experimental browser strategy simulation built around five interacting physical elements and an adversarial state entity (<em>n'yar</em>) in a clean runtime.</p>
-      <div class="action-row"><a href="cyclus-prime.html" class="btn">Simulation Note &amp; Launch →</a></div>
-    </article>
-  </section>
-
-  <section id="discipline" class="section-divider">
-    <h2>Engineering Discipline &amp; Governance Principles</h2>
-    <div class="discipline-grid">
-      <div class="discipline-card"><h3>Evidence Before Claims</h3><p>Published packages, DOIs, and benchmark outputs are separated from unvalidated hardware or commercial milestones.</p></div>
-      <div class="discipline-card"><h3>Strict Open-Core Boundaries</h3><p>Public repositories expose reproducible interfaces and tests without leaking proprietary kernels or credentials.</p></div>
-      <div class="discipline-card"><h3>Explicit Maturity Labels</h3><p>Every artifact is labeled strictly according to its current verification gate.</p></div>
     </div>
-    <div class="disclaimer-banner"><strong>Portfolio Notice:</strong> ZAXAM-TECH is an independent, founder-led software engineering portfolio based in Tunisia and is not presented as an incorporated legal entity.</div>
+    <div class="inspector-screen">
+      <div class="terminal-bar">
+        <div class="term-dots"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span></div>
+        <span id="inspector-filename" class="term-title">qayd-qasm --certificate --calibration-source snapshot</span>
+      </div>
+      <pre id="inspector-code" class="code-output"></pre>
+    </div>
   </section>
-</main>
-
-<footer>
-  <div>© 2026 ZAXAM-TECH · Zakaria Essamit (Zaksam)</div>
-  <div>Contact: <a href="mailto:contact@zaxam.net">contact@zaxam.net</a> · <a href="https://github.com/don-zak" target="_blank" rel="noopener">GitHub</a></div>
-</footer>
-<script src="assets/app.js"></script>
-</body>
-</html>
