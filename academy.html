@@ -109,9 +109,10 @@
       document.getElementById('labs-grid').innerHTML = d.labs.map(x => `
         <div class="card">
           <div><div class="tag">${x.tag}</div><h3>${x.name}</h3><p style="color:var(--muted); font-size:0.9rem; margin:0;">${x.desc}</p></div>
-          <div class="actions">
+                    <div class="actions">
             <a class="btn btn-primary" href="${colab}${x.file}" target="_blank" rel="noopener noreferrer">${d.colabBtn}</a>
-            <a class="btn btn-secondary" href="${ghNb}${x.file}" target="_blank" rel="noopener noreferrer">${d.viewBtn}</a><a class="btn btn-secondary" style="border-color:var(--accent); color:var(--accent); width:100%; text-align:center;" href="lab-analysis.html?lab=${x.file.slice(1,2)}">${d.interpBtn || "2. Interpret Results (Locked)"}</a><a class="btn btn-secondary" style="border-color:var(--accent); color:var(--accent);" href="lab-analysis.html?lab=${x.file.slice(1,2)}">${d.interpBtn}</a>
+            <a class="btn btn-secondary" href="${ghNb}${x.file}" target="_blank" rel="noopener noreferrer">${d.viewBtn}</a>
+            <a class="btn btn-secondary" style="border-color:var(--accent); color:var(--accent); width:100%; text-align:center;" href="lab-analysis.html?lab=${x.file.slice(1,2)}">${d.interpBtn || "2. Interpret Results (Locked)"}</a>
           </div>
         </div>`).join('');
     }
