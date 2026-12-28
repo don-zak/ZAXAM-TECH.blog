@@ -94,14 +94,15 @@
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h2 style="margin:0;">Quickstart</h2>
-      <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent); background:var(--accent-dim); border:1px solid rgba(111,211,162,0.3); padding:3px 9px; border-radius:999px;">LOCAL ZERO-CLOUD RUNTIME</span>
+      <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent); background:var(--accent-dim); border:1px solid rgba(111,211,162,0.3); padding:3px 9px; border-radius:999px;">PASTE IN POWERSHELL OR CMD</span>
     </div>
     <div style="position:relative;">
       <button id="btn-copy-qs" onclick="copyQuickstart()" title="Copy commands to clipboard" style="position:absolute; top:10px; right:10px; display:inline-flex; align-items:center; gap:6px; background:rgba(15,23,42,0.92); color:#e2e8f0; border:1px solid rgba(111,211,162,0.35); border-radius:7px; padding:6px 11px; font-family:var(--font-mono); font-size:0.75rem; font-weight:600; cursor:pointer; transition:0.2s;">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
         <span id="lbl-copy-qs">Copy</span>
       </button>
-      <pre id="qs-code" style="padding-right:95px; border:1px solid rgba(111,211,162,0.22);">pip install qayd-qasm==0.6.0
+      <pre id="qs-code" style="padding-right:95px; border:1px solid rgba(111,211,162,0.22);">mkdir qayd-workspace; cd qayd-workspace
+pip install qayd-qasm==0.6.0
 qayd-qasm studio</pre>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center;">
@@ -132,6 +133,7 @@ qayd-qasm studio</pre>
   </div>
 </body>
 </html>
+
 
 
 
