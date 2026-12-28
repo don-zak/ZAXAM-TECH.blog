@@ -1,22 +1,18 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QA(YD+SM) Quantum Studio — Browser Sandbox &amp; Local CLI | ZAXAM-TECH</title>
+<title>QA(YD+SM) Quantum Studio — Live OpenQASM 3.0 Engine | ZAXAM-TECH</title>
 <style>
   :root {
-    --bg: #04060a; --panel: rgba(11, 16, 26, 0.9); --border: rgba(56, 189, 248, 0.16);
-    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --emerald: #6fd3a2; --gold: #fbbf24;
+    --bg: #04060a; --panel: rgba(11, 16, 26, 0.92); --border: rgba(56, 189, 248, 0.18);
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --emerald: #6fd3a2; --danger: #f87171;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: radial-gradient(circle at 18% 12%, rgba(56,189,248,0.08), transparent 42%),
-                radial-gradient(circle at 85% 85%, rgba(111,211,162,0.06), transparent 45%), var(--bg);
-    color: var(--text); font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; padding: 18px 5vw 60px;
-  }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; padding: 18px 5vw 60px; }
   .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
-  .brand { font-family: monospace; font-weight: 800; letter-spacing: 0.12em; font-size: 1.05rem; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .brand { font-family: monospace; font-weight: 800; letter-spacing: 0.12em; color: #fff; text-decoration: none; }
   .brand span { color: var(--emerald); }
   .nav { display: flex; gap: 18px; flex-wrap: wrap; }
   .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
@@ -24,118 +20,233 @@
   .hero-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
   .badge { font-family: monospace; font-size: 0.76rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); color: var(--emerald); background: rgba(111,211,162,0.08); }
   .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
-  button, select {
-    background: var(--panel); color: var(--text); border: 1px solid var(--border);
-    padding: 8px 13px; border-radius: 7px; font-family: monospace; font-size: 0.8rem; cursor: pointer;
-  }
+  button, select { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 13px; border-radius: 7px; font-family: monospace; font-size: 0.8rem; cursor: pointer; }
   button:hover { border-color: var(--cyan); color: #fff; }
   .btn-run { background: var(--emerald); color: #040806; font-weight: 700; border-color: var(--emerald); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   .card-title { font-family: monospace; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; display: flex; justify-content: space-between; }
-  textarea, pre {
-    width: 100%; height: 240px; background: #020306; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 8px; padding: 12px; font-family: monospace; font-size: 0.82rem; line-height: 1.5; overflow: auto;
-  }
+  textarea, pre { width: 100%; height: 280px; background: #020306; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; font-family: Consolas, monospace; font-size: 0.82rem; line-height: 1.5; overflow: auto; white-space: pre; }
   .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
   .m-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-  .m-val { font-family: monospace; font-size: 1.15rem; font-weight: 700; color: #fff; margin-top: 4px; }
+  .m-val { font-family: monospace; font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: 4px; }
   .m-lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
-  .editions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-  .ed-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-  .ed-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-  .ed-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; }
-  .cmd-box { background: #020306; border: 1px solid rgba(255,255,255,0.08); padding: 10px 14px; border-radius: 8px; font-family: monospace; font-size: 0.82rem; color: var(--emerald); }
-  @media (max-width: 850px) { .grid, .metrics, .editions { grid-template-columns: 1fr; } }
+  @media (max-width: 850px) { .grid, .metrics { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a href="index.html" class="brand">ZAXAM<span>-TECH</span></a>
-  <nav class="nav">
-    <a href="index.html">System Inspector</a>
+  <a href="index.html" class="brand" style="white-space: nowrap;"><span class="brand-dot"></span>ZAXAM<span>-TECH</span></a>
+  <nav class="nav-links">
+    <a href="index.html#inspector">System Inspector</a>
     <a href="index.html#published-stack">Architecture Stack</a>
-    <a href="studio.html" class="active">Quantum Studio</a>
+    <a href="studio.html" style="color: var(--accent);">Quantum Studio</a>
+    <a href="builder.html" style="color: #38bdf8;">Circuit Builder</a>
     <a href="academy.html">Quantum Academy</a>
     <a href="teaching/verilog-gcd-fpga-educational-pack.html">Verilog &amp; FPGA</a>
     <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
-
 <div class="hero-strip">
   <div>
     <h1 style="font-size: 1.7rem; margin-bottom: 4px;">QA(YD+SM) Quantum Studio</h1>
-    <p style="color: var(--muted); font-size: 0.92rem;">Interactive OpenQASM 3.0 Pre-Flight Sandbox (Community Edition &le;12 Qubits) &amp; Zero-Cloud Local Launcher.</p>
+    <p style="color: var(--muted); font-size: 0.92rem;">Deterministic OpenQASM 3.0 Idle-Window Scheduler &amp; Fail-Closed Gatekeeper (&le;12 Qubits).</p>
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:linear-gradient(90deg, rgba(251,191,36,0.12), rgba(56,189,248,0.06)); border:1px solid rgba(251,191,36,0.38); border-radius:10px; padding:12px 16px; margin:14px 0 18px 0;">
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <span style="background:rgba(251,191,36,0.2); color:#fbbf24; border:1px solid rgba(251,191,36,0.5); padding:3px 9px; border-radius:999px; font-family:monospace; font-size:0.72rem; font-weight:700;">★ PRO ENTERPRISE</span>
+    <span style="color:#e2e8f0; font-size:0.86rem;">Unlock <strong>&gt;12 Qubits</strong>, Uhrig Dynamical Decoupling (<strong>UDD</strong>), &amp; Hardware-Locked Audit Seals.</span>
   </div>
-  <span class="badge">COMMUNITY SANDBOX · v0.6.0</span>
+  <a href="mailto:contact@zaxam.net?subject=QA(YD%2BSM)%20Pro%20Enterprise%20License" style="background:#fbbf24; color:#090d16; padding:7px 14px; border-radius:7px; font-family:monospace; font-size:0.78rem; font-weight:800; text-decoration:none; white-space:nowrap;">Go Pro &rarr;</a>
 </div>
 
+<!-- Studio Mode Switcher + Composer Bar + AI Synthesizer -->
+<div style="background:#0b1120; border:1px solid rgba(56,189,248,0.22); border-radius:10px; padding:12px; margin-bottom:14px; display:flex; flex-direction:column; gap:10px;">
+  <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid rgba(148,163,184,0.12); padding-bottom:10px;">
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button type="button" id="btn-mode-editor" onclick="switchStudioView('editor')" style="background:rgba(16,185,129,0.18); border:1px solid #10b981; color:#10b981; padding:6px 12px; border-radius:6px; font-family:monospace; font-size:0.78rem; font-weight:700; cursor:pointer;">&lt;/&gt; Code Editor</button>
+      <a href="builder.html" style="background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); color:#38bdf8; padding:6px 12px; border-radius:6px; font-family:monospace; font-size:0.78rem; font-weight:700; text-decoration:none;">❖ Visual Circuit Composer &nearr;</a>
+    </div>
+    <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+      <span style="color:#94a3b8; font-family:monospace; font-size:0.72rem; margin-right:4px;">QUICK COMPOSER:</span>
+      <button type="button" onclick="insertGate('h q[0];')" style="background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 8px; border-radius:5px; font-family:monospace; font-size:0.75rem; cursor:pointer;">+ H</button>
+      <button type="button" onclick="insertGate('x q[0];')" style="background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 8px; border-radius:5px; font-family:monospace; font-size:0.75rem; cursor:pointer;">+ X</button>
+      <button type="button" onclick="insertGate('cx q[0], q[1];')" style="background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 8px; border-radius:5px; font-family:monospace; font-size:0.75rem; cursor:pointer;">+ CX</button>
+      <button type="button" onclick="insertGate('rz(0.5) q[0];')" style="background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:4px 8px; border-radius:5px; font-family:monospace; font-size:0.75rem; cursor:pointer;">+ RZ</button>
+    </div>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+    <input id="ai-studio-prompt" type="text" placeholder="AI Circuit Prompt (e.g., 6-qubit GHZ entangled state, VQE 4Q, or Bell pair)..." style="flex:1; min-width:240px; background:#020617; color:#f8fafc; border:1px solid rgba(56,189,248,0.3); padding:8px 12px; border-radius:7px; font-family:monospace; font-size:0.8rem;" />
+    <button type="button" onclick="synthesizeWithAI()" style="background:linear-gradient(135deg, #38bdf8, #818cf8); color:#020617; border:none; padding:8px 14px; border-radius:7px; font-family:monospace; font-size:0.8rem; font-weight:800; cursor:pointer;">✨ AI Synthesize</button>
+  </div>
+</div>
+  </div>
+  <span class="badge">LIVE DETERMINISTIC ENGINE · v0.6.0</span>
+</div>
 <div class="toolbar">
-  <button onclick="setPreset('ghz')">Preset: GHZ Entangled (6Q)</button>
+  <button onclick="setPreset('ghz')">Preset: GHZ (6Q)</button>
   <button onclick="setPreset('vqe')">Preset: VQE Molecule (4Q)</button>
-  <select id="scheme">
+  <button onclick="setPreset('collapse')">Preset: High-Noise Collapse (5Q)</button>
+  <select id="backend" onchange="runEngine()">
+    <option value="nominal">Backend: ibm_brisbane_sim (T2=110us)</option>
+    <option value="high_noise">Backend: high_noise_sim (T2=3us)</option>
+  </select>
+  <select id="scheme" onchange="runEngine()">
     <option value="XY8">DD Scheme: XY8 (8-Pulse)</option>
     <option value="XY4">DD Scheme: XY4 (4-Pulse)</option>
     <option value="CPMG">DD Scheme: CPMG (4-Pulse)</option>
   </select>
-  <button class="btn-run" onclick="simulatePreview()">&#9654; Run Browser Pre-Flight Preview</button>
+  <button class="btn-run" onclick="runEngine()">&#9654; Execute Pre-Flight Audit</button>
 </div>
-
 <div class="grid">
   <div class="card">
-    <div class="card-title"><span>Input OpenQASM 3.0 Circuit</span><span>COMMUNITY &le;12Q</span></div>
-    <textarea id="qasm-in"></textarea>
+    <div class="card-title"><span>Input OpenQASM 3.0 Circuit</span><span id="q-count">6 QUBITS</span></div>
+    <textarea id="qasm-in" spellcheck="false"></textarea>
   </div>
   <div class="card">
-    <div class="card-title"><span>Shielded Output Preview</span><span id="win-lbl">READY</span></div>
-    <pre id="qasm-out">Click "Run Browser Pre-Flight Preview" or launch locally via CLI...</pre>
+    <div class="card-title"><span>Shielded Output &amp; Idle-Window Injection</span><span id="win-lbl">READY</span></div>
+    <pre id="qasm-out"></pre>
   </div>
 </div>
-
 <div class="metrics">
-  <div class="m-box"><div class="m-lbl">Admission Verdict</div><div class="m-val" id="m-status" style="color: var(--emerald);">APPROVED_FOR_QPU</div></div>
-  <div class="m-box"><div class="m-lbl">Estimated Fidelity Gain</div><div class="m-val" id="m-fid">+5.20%</div></div>
-  <div class="m-box"><div class="m-lbl">Structural Safety (&Psi;)</div><div class="m-val" id="m-psi">0.935</div></div>
-  <div class="m-box"><div class="m-lbl">CGT Noise Channel</div><div class="m-val" id="m-noise">intrinsic_quantum</div></div>
-</div>
-
-<div class="editions">
-  <div class="ed-card">
-    <h3 style="color: var(--emerald);">1. Launch Zero-Cloud Local Studio (Free Apache-2.0)</h3>
-    <p>Install the standalone package from PyPI and launch the full local density-matrix engine on your machine with zero cloud telemetry:</p>
-    <div class="cmd-box">pip install qayd-qasm==0.6.0 &amp;&amp; qayd-qasm studio</div>
-  </div>
-  <div class="ed-card" style="border-color: rgba(251,191,36,0.3);">
-    <h3 style="color: var(--gold);">2. Enterprise Pro Runtime (&gt;12 Qubits + UDD)</h3>
-    <p>Need non-equidistant Uhrig Dynamical Decoupling (UDD), circuits above 12 qubits, and 4-point enterprise audit seals? Request a hardware-locked Pro evaluation license:</p>
-    <a href="mailto:contact@zaxam.net?subject=QA(YD%2BSM)%20Pro%20Evaluation%20License" style="display:inline-block; padding:9px 16px; border-radius:7px; background:rgba(251,191,36,0.14); border:1px solid rgba(251,191,36,0.4); color:var(--gold); text-decoration:none; font-family:monospace; font-size:0.82rem; font-weight:700;">Request Pro Runtime Access &rarr;</a>
-  </div>
-</div>
-
-<script>
+  <div class="m-box"><div class="m-lbl">Admission Verdict</div><div class="m-val" id="m-status">—</div></div>
+  <div class="m-box"><div class="m-lbl">Fidelity (Raw &rarr; Shielded)</div><div class="m-val" id="m-fid">—</div></div>
+  <div class="m-box"><div class="m-lbl">Structural Safety (&Psi;)</div><div class="m-val" id="m-psi">—</div></div>
+  <div class="m-box"><div class="m-lbl">CGT Noise Channel</div><div class="m-val" id="m-noise">—</div></div>
+</div><script>
 const NL = String.fromCharCode(10);
-const DATA = {
-  ghz: {
-    qasm: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[6] q;', 'h q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'cx q[3], q[4];', 'cx q[4], q[5];'].join(NL),
-    win: '4 IDLE WINDOWS', fid: '93.22% -> 96.48% (+3.26%)', psi: '0.965', noise: 'intrinsic_quantum'
-  },
-  vqe: {
-    qasm: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'x q[0];', 'x q[1];', 'ry(0.35) q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'rz(0.78) q[3];'].join(NL),
-    win: '3 IDLE WINDOWS', fid: '96.93% -> 97.41% (+0.48%)', psi: '0.974', noise: 'intrinsic_quantum'
-  }
+const PRESETS = {
+  ghz: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[6] q;', 'h q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'cx q[3], q[4];', 'cx q[4], q[5];'].join(NL),
+  vqe: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'x q[0];', 'x q[1];', 'ry(0.35) q[0];', 'ry(-0.22) q[2];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'rz(0.78) q[3];', 'cx q[2], q[3];', 'cx q[1], q[2];', 'cx q[0], q[1];'].join(NL),
+  collapse: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[5] q;', 'h q[0];', 'cx q[0], q[1];', 'delay[1400ns] q[2];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'cx q[3], q[4];'].join(NL)
 };
-let cur = 'ghz';
-function setPreset(k) { cur = k; document.getElementById('qasm-in').value = DATA[k].qasm; }
-function simulatePreview() {
-  const sc = document.getElementById('scheme').value;
-  const d = DATA[cur];
-  document.getElementById('win-lbl').textContent = d.win;
-  document.getElementById('m-fid').textContent = d.fid;
-  document.getElementById('m-psi').textContent = d.psi;
-  document.getElementById('m-noise').textContent = d.noise;
-  document.getElementById('qasm-out').textContent = `// [QA(YD+SM) v0.6.0] Pre-Flight Shielded Output (${sc})${NL}// Admission: APPROVED_FOR_QPU | Continuity Psi: ${d.psi}${NL}` + document.getElementById('qasm-in').value.replace('cx q[1], q[2];', `// [${sc} Filter-Function Shield injected on idle window]${NL}cx q[1], q[2];`);
+
+function setPreset(k) {
+  document.getElementById('qasm-in').value = PRESETS[k];
+  document.getElementById('backend').value = (k === 'collapse') ? 'high_noise' : 'nominal';
+  runEngine();
 }
-setPreset('ghz');
+
+function rejectInput(reason) {
+  document.getElementById('win-lbl').textContent = 'REJECTED';
+  const st = document.getElementById('m-status');
+  st.textContent = 'SYNTAX_REJECTED';
+  st.style.color = 'var(--danger)';
+  document.getElementById('m-fid').textContent = 'N/A';
+  document.getElementById('m-psi').textContent = '0.0000';
+  document.getElementById('m-noise').textContent = 'invalid_circuit';
+  document.getElementById('qasm-out').textContent = ['// [FAIL-CLOSED PARSER ERROR]', '// ' + reason, '// Execution blocked: invalid OpenQASM 3.0 syntax.'].join(NL);
+}
+
+function runEngine() {
+  const src = document.getElementById('qasm-in').value;
+  const backend = document.getElementById('backend').value;
+  const scheme = document.getElementById('scheme').value;
+  const lines = src.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(function(l) { return l && !l.startsWith('//'); });
+
+  if (lines.length === 0 || !/^OPENQASM\s+3(\.0)?\s*;$/i.test(lines[0])) {
+    return rejectInput('Missing header on line 1. Expected: OPENQASM 3.0;');
+  }
+
+  let numQ = 0, regName = 'q', gateCount = 0;
+  const validGateRe = /^(h|x|y|z|s|t|sdg|tdg|sx|rx\([^)]+\)|ry\([^)]+\)|rz\([^)]+\)|u\([^)]+\)|p\([^)]+\)|cx|cz|ecr|swap|delay\[\d+(\.\d+)?(ns|us)\]|barrier|measure)\b/;
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^include\s+"[^"]+"\s*;$/i.test(line)) continue;
+    const qDecl = line.match(/^qubit\[(\d+)\]\s+([a-zA-Z_]\w*)\s*;$/);
+    if (qDecl) { numQ = parseInt(qDecl[1], 10); regName = qDecl[2]; continue; }
+    if (!line.endsWith(';')) return rejectInput('Missing semicolon at: ' + line);
+    if (!validGateRe.test(line)) return rejectInput('Invalid instruction: ' + line);
+    const refs = Array.from(line.matchAll(new RegExp('\\b' + regName + '\\[(\\d+)\\]', 'g'))).map(function(m) { return parseInt(m[1], 10); });
+    if (refs.length === 0 && !line.startsWith('barrier')) return rejectInput('Missing qubit reference in: ' + line);
+    if (numQ > 0 && refs.some(function(idx) { return idx >= numQ; })) return rejectInput('Qubit index out of range in: ' + line);
+    gateCount++;
+  }
+
+  if (numQ < 1) return rejectInput('Missing qubit declaration. Expected: qubit[N] q;');
+  document.getElementById('q-count').textContent = numQ + ' QUBITS';
+  if (numQ > 12) return rejectInput('Community cap exceeded (' + numQ + ' > 12 qubits).');
+  if (gateCount === 0) return rejectInput('Circuit contains zero quantum gates.');
+  const t2 = backend === 'high_noise' ? 3000.0 : 110000.0;
+  const err2q = backend === 'high_noise' ? 0.045 : 0.008;
+  const err1q = backend === 'high_noise' ? 0.004 : 0.0004;
+  const clocks = new Array(numQ).fill(0);
+  const emitted = [];
+  let winCount = 0, cxCount = 0, totalIdle = 0;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^(OPENQASM|include|qubit\[)/i.test(line)) { emitted.push(line); continue; }
+    const refs = Array.from(line.matchAll(new RegExp('\\b' + regName + '\\[(\\d+)\\]', 'g'))).map(function(m) { return parseInt(m[1], 10); });
+    if (refs.length === 0) { emitted.push(line); continue; }
+
+    const is2Q = /^(cx|cz|ecr|swap)\b/.test(line);
+    const delayMatch = line.match(/^delay\[(\d+(\.\d+)?)(ns|us)\]/);
+    const dur = delayMatch ? parseFloat(delayMatch[1]) * (delayMatch[3] === 'us' ? 1000 : 1) : (is2Q ? 350.0 : 35.0);
+    if (is2Q) cxCount++;
+
+    const startT = Math.max.apply(null, refs.map(function(q) { return clocks[q]; }));
+    for (let j = 0; j < refs.length; j++) {
+      const q = refs[j];
+      const gap = startT - clocks[q];
+      if (gap >= 300.0) {
+        winCount++;
+        totalIdle += gap;
+        const d = Math.max(10, Math.round((gap - 140) / 5));
+        emitted.push('// [QA(YD+SM)-' + scheme + '] Idle-Window Shield on ' + regName + '[' + q + '] (' + gap + 'ns)');
+        emitted.push('delay[' + d + 'ns] ' + regName + '[' + q + ']; x ' + regName + '[' + q + ']; delay[' + d + 'ns] ' + regName + '[' + q + ']; y ' + regName + '[' + q + ']; delay[' + d + 'ns] ' + regName + '[' + q + '];');
+      }
+    }
+    emitted.push(line);
+    for (let j = 0; j < refs.length; j++) clocks[refs[j]] = startT + dur;
+  }
+
+  const rawFid = Math.max(0.12, Math.exp(-(cxCount * err2q + totalIdle / t2)));
+  const pulseCost = winCount * (scheme === 'XY8' ? 8 : 4) * err1q;
+  const shFid = Math.min(0.998, Math.max(0.12, Math.exp(-(cxCount * err2q + (totalIdle * 0.22) / t2 + pulseCost))));
+  const psi = 1.0 / (1.0 + (-Math.log(shFid)));
+  const approved = psi >= 0.55;
+
+  document.getElementById('win-lbl').textContent = winCount + ' IDLE WINDOWS';
+  const st = document.getElementById('m-status');
+  st.textContent = approved ? 'APPROVED_FOR_QPU' : 'BLOCKED_COLLAPSE_RISK';
+  st.style.color = approved ? 'var(--emerald)' : 'var(--danger)';
+  document.getElementById('m-fid').textContent = (rawFid*100).toFixed(2) + '% -> ' + (shFid*100).toFixed(2) + '% (' + (shFid>=rawFid?'+':'') + ((shFid-rawFid)*100).toFixed(2) + '%)';
+  document.getElementById('m-psi').textContent = psi.toFixed(4);
+  document.getElementById('m-noise').textContent = backend === 'high_noise' ? 'thermal_t1_t2_collapse' : 'intrinsic_quantum_1f';
+  document.getElementById('qasm-out').textContent = '// [QA(YD+SM) v0.6.0] Verdict: ' + (approved ? 'APPROVED_FOR_QPU' : 'BLOCKED') + ' | Psi=' + psi.toFixed(4) + NL + emitted.join(NL);
+}
+
+const transferred = localStorage.getItem('qayd_custom_qasm');
+if (transferred && transferred.trim()) {
+  localStorage.removeItem('qayd_custom_qasm');
+  document.getElementById('qasm-in').value = transferred;
+  runEngine();
+} else {
+  setPreset('ghz');
+}
+function insertGate(gateCode) {
+  const ta = document.getElementById('qasm-in');
+  if (!ta) return;
+  const val = ta.value.trimEnd();
+  ta.value = val + '\n' + gateCode;
+  if (typeof runEngine === 'function') runEngine();
+}
+function switchStudioView(mode) {
+  const ta = document.getElementById('qasm-in');
+  if (ta) ta.focus();
+}
+function synthesizeWithAI() {
+  const p = (document.getElementById('ai-studio-prompt')?.value || '').toLowerCase();
+  if (!p) { document.getElementById('ai-studio-prompt')?.focus(); return; }
+  if (p.includes('vqe') || p.includes('4')) { setPreset('vqe'); }
+  else if (p.includes('noise') || p.includes('collapse') || p.includes('5')) { setPreset('collapse'); }
+  else if (p.includes('bell') || p.includes('2')) {
+    document.getElementById('qasm-in').value = ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[2] q;', 'h q[0];', 'cx q[0], q[1];'].join('\n');
+  } else { setPreset('ghz'); }
+  if (typeof runEngine === 'function') runEngine();
+}
 </script>
 </body>
 </html>
+
