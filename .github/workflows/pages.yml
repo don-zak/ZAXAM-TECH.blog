@@ -1,4 +1,4 @@
-name: Deploy ZAXAM-TECH to GitHub Pages
+﻿name: Deploy ZAXAM-TECH to GitHub Pages
 
 on:
   push:
@@ -86,8 +86,12 @@ jobs:
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
+          name: zaxam-pages
           path: .
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: zaxam-pages
+
