@@ -113,28 +113,142 @@
 </div>
 
 <script>
-const NL = String.fromCharCode(10);
-const DATA = {
-  ghz: {
-    qasm: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[6] q;', 'h q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'cx q[3], q[4];', 'cx q[4], q[5];'].join(NL),
-    win: '4 IDLE WINDOWS', fid: '93.22% -> 96.48% (+3.26%)', psi: '0.965', noise: 'intrinsic_quantum'
-  },
-  vqe: {
-    qasm: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'x q[0];', 'x q[1];', 'ry(0.35) q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'rz(0.78) q[3];'].join(NL),
-    win: '3 IDLE WINDOWS', fid: '96.93% -> 97.41% (+0.48%)', psi: '0.974', noise: 'intrinsic_quantum'
-  }
+const PRESETS = {
+  ghz: `OPENQASM 3.0;
+include "stdgates.inc";
+qubit[6] q;
+h q[0];
+cx q[0], q[1];
+cx q[1], q[2];
+cx q[2], q[3];
+cx q[3], q[4];
+cx q[4], q[5];`,
+  vqe: `OPENQASM 3.0;
+include "stdgates.inc";
+qubit[4] q;
+x q[0];
+x q[1];
+ry(0.35) q[0];
+ry(-0.22) q[2];
+cx q[0], q[1];
+cx q[1], q[2];
+cx q[2], q[3];
+rz(0.78) q[3];
+cx q[2], q[3];
+cx q[1], q[2];
+cx q[0], q[1];`,
+  collapse: `OPENQASM 3.0;
+include "stdgates.inc";
+qubit[5] q;
+h q[0];
+cx q[0], q[1];
+delay[1400ns] q[2];
+cx q[1], q[2];
+cx q[2], q[3];
+cx q[3], q[4];`
 };
-let cur = 'ghz';
-function setPreset(k) { cur = k; document.getElementById('qasm-in').value = DATA[k].qasm; }
-function simulatePreview() {
-  const sc = document.getElementById('scheme').value;
-  const d = DATA[cur];
-  document.getElementById('win-lbl').textContent = d.win;
-  document.getElementById('m-fid').textContent = d.fid;
-  document.getElementById('m-psi').textContent = d.psi;
-  document.getElementById('m-noise').textContent = d.noise;
-  document.getElementById('qasm-out').textContent = `// [QA(YD+SM) v0.6.0] Pre-Flight Shielded Output (${sc})${NL}// Admission: APPROVED_FOR_QPU | Continuity Psi: ${d.psi}${NL}` + document.getElementById('qasm-in').value.replace('cx q[1], q[2];', `// [${sc} Filter-Function Shield injected on idle window]${NL}cx q[1], q[2];`);
+
+function setPreset(k) {
+  document.getElementById('qasm-in').value = PRESETS[k];
+  document.getElementById('backend').value = (k === 'collapse') ? 'high_noise' : 'nominal';
+  runEngine();
 }
+
+function rejectInput(reason) {
+  document.getElementById('win-lbl').textContent = 'REJECTED';
+  const st = document.getElementById('m-status');
+  st.textContent = 'SYNTAX_REJECTED';
+  st.style.color = 'var(--danger)';
+  document.getElementById('m-fid').textContent = 'N/A';
+  document.getElementById('m-psi').textContent = '0.0000';
+  document.getElementById('m-noise').textContent = 'invalid_circuit';
+  document.getElementById('qasm-out').textContent = '// [FAIL-CLOSED PARSER ERROR]\n// ' + reason + '\n// Execution blocked: invalid OpenQASM 3.0 syntax.';
+}
+
+function runEngine() {
+  const src = document.getElementById('qasm-in').value;
+  const backend = document.getElementById('backend').value;
+  const scheme = document.getElementById('scheme').value;
+  const lines = src.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('//'));
+
+  if (lines.length === 0 || !/^OPENQASM\s+3(\.0)?\s*;$/i.test(lines[0])) {
+    return rejectInput('Missing or invalid header on line 1. Expected: OPENQASM 3.0;');
+  }
+
+  let numQ = 0, regName = 'q', gateCount = 0;
+  const validGateRe = /^(h|x|y|z|s|t|sdg|tdg|sx|rx\([^)]+\)|ry\([^)]+\)|rz\([^)]+\)|u\([^)]+\)|p\([^)]+\)|cx|cz|ecr|swap|delay\[\d+(\.\d+)?(ns|us)\]|barrier|measure)\b/;
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^include\s+"[^"]+"\s*;$/i.test(line)) continue;
+    const qDecl = line.match(/^qubit\[(\d+)\]\s+([a-zA-Z_]\w*)\s*;$/);
+    if (qDecl) {
+      numQ = parseInt(qDecl[1], 10);
+      regName = qDecl[2];
+      continue;
+    }
+    if (!line.endsWith(';')) return rejectInput(`Missing semicolon ';' at: ${line}`);
+    if (!validGateRe.test(line)) return rejectInput(`Unknown or invalid instruction: ${line}`);
+
+    const refs = [...line.matchAll(new RegExp(`\\b${regName}\\[(\\d+)\\]`, 'g'))].map(m => parseInt(m[1], 10));
+    if (refs.length === 0 && !line.startsWith('barrier')) return rejectInput(`No valid qubit reference '${regName}[i]' in: ${line}`);
+    if (numQ > 0 && refs.some(idx => idx >= numQ)) return rejectInput(`Qubit index out of range (max ${numQ - 1}) in: ${line}`);
+    gateCount++;
+  }
+
+  if (numQ < 1) return rejectInput('Missing qubit declaration. Expected: qubit[N] q;');
+  document.getElementById('q-count').textContent = numQ + ' QUBITS';
+  if (numQ > 12) return rejectInput(`Community cap exceeded (${numQ} > 12 qubits).`);
+  if (gateCount === 0) return rejectInput('Circuit contains zero quantum operations.');
+
+  const t2 = backend === 'high_noise' ? 3000.0 : 110000.0;
+  const err2q = backend === 'high_noise' ? 0.045 : 0.008;
+  const err1q = backend === 'high_noise' ? 0.004 : 0.0004;
+  const clocks = new Array(numQ).fill(0);
+  const emitted = [];
+  let winCount = 0, cxCount = 0, totalIdle = 0;
+
+  for (const line of lines) {
+    if (/^(OPENQASM|include|qubit\[)/i.test(line)) { emitted.push(line); continue; }
+    const refs = [...line.matchAll(new RegExp(`\\b${regName}\\[(\\d+)\\]`, 'g'))].map(m => parseInt(m[1], 10));
+    if (refs.length === 0) { emitted.push(line); continue; }
+
+    const is2Q = /^(cx|cz|ecr|swap)\b/.test(line);
+    const delayMatch = line.match(/^delay\[(\d+(\.\d+)?)(ns|us)\]/);
+    const dur = delayMatch ? parseFloat(delayMatch[1]) * (delayMatch[3] === 'us' ? 1000 : 1) : (is2Q ? 350.0 : 35.0);
+    if (is2Q) cxCount++;
+
+    const startT = Math.max(...refs.map(q => clocks[q]));
+    for (const q of refs) {
+      const gap = startT - clocks[q];
+      if (gap >= 300.0) {
+        winCount++;
+        totalIdle += gap;
+        const d = Math.max(10, Math.round((gap - 140) / 5));
+        emitted.push(`// [QA(YD+SM)-${scheme}] Idle-Window Shield on ${regName}[${q}] (${gap}ns)`);
+        emitted.push(`delay[${d}ns] ${regName}[${q}]; x ${regName}[${q}]; delay[${d}ns] ${regName}[${q}]; y ${regName}[${q}]; delay[${d}ns] ${regName}[${q}];`);
+      }
+    }
+    emitted.push(line);
+    for (const q of refs) clocks[q] = startT + dur;
+  }
+
+  const rawFid = Math.max(0.12, Math.exp(-(cxCount * err2q + totalIdle / t2)));
+  const pulseCost = winCount * (scheme === 'XY8' ? 8 : 4) * err1q;
+  const shFid = Math.min(0.998, Math.max(0.12, Math.exp(-(cxCount * err2q + (totalIdle * 0.22) / t2 + pulseCost))));
+  const psi = 1.0 / (1.0 + (-Math.log(shFid)));
+  const approved = psi >= 0.55;
+
+  document.getElementById('win-lbl').textContent = winCount + ' IDLE WINDOWS';
+  const st = document.getElementById('m-status');
+  st.textContent = approved ? 'APPROVED_FOR_QPU' : 'BLOCKED_COLLAPSE_RISK';
+  st.style.color = approved ? 'var(--emerald)' : 'var(--danger)';
+  document.getElementById('m-fid').textContent = `${(rawFid*100).toFixed(2)}% -> ${(shFid*100).toFixed(2)}% (${shFid>=rawFid?'+':''}${((shFid-rawFid)*100).toFixed(2)}%)`;
+  document.getElementById('m-psi').textContent = psi.toFixed(4);
+  document.getElementById('m-noise').textContent = backend === 'high_noise' ? 'thermal_t1_t2_collapse' : 'intrinsic_quantum_1f';
+  document.getElementById('qasm-out').textContent = `// [QA(YD+SM) v0.6.0] Verdict: ${approved ? 'APPROVED_FOR_QPU' : 'BLOCKED'} | Psi=${psi.toFixed(4)}\n` + emitted.join('\n');
+}
+
 setPreset('ghz');
 </script>
 </body>
