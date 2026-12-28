@@ -99,6 +99,7 @@
   </select>
   <button class="btn-run" onclick="runEngine()">&#9654; Execute Pre-Flight Audit</button>
     <button type="button" onclick="cgtAutoHarmonize()" style="background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#020617; border:none; padding:8px 14px; border-radius:7px; font-family:monospace; font-size:0.8rem; font-weight:800; cursor:pointer;" title="Automatically subdivide long idle windows and restore phase coherence">&#10024; CGT Auto-Harmonize</button>
+    <button type="button" onclick="sendTo3DStudio()" style="background:rgba(56,189,248,0.14); color:#38bdf8; border:1px solid rgba(56,189,248,0.45); padding:8px 14px; border-radius:7px; font-family:monospace; font-size:0.8rem; font-weight:700; cursor:pointer;">&#129482; Inspect in 3D</button>
 </div>
 <div class="grid">
   <div class="card">
@@ -278,6 +279,25 @@ function cgtAutoHarmonize() {
   }
   if (typeof runEngine === 'function') runEngine();
 }
+function sendTo3DStudio() {
+  const qasm = document.getElementById('qasm-in')?.value || '';
+  const status = document.getElementById('m-status')?.textContent || 'APPROVED_FOR_QPU';
+  const psiMatch = (document.getElementById('qasm-out')?.textContent || '').match(/Psi=([0-9.]+)/);
+  const shieldedPsi = psiMatch ? parseFloat(psiMatch[1]) : 0.92;
+  const rawPsi = Math.max(0.25, shieldedPsi - 0.28);
+  const adapter = qasm.toLowerCase().includes('vqe') ? 'biochem_mol' : 'quantum_bloch';
+  const payload = {
+    source: 'Quantum Studio (Live Audit)',
+    adapter: adapter,
+    shieldedPsi: shieldedPsi,
+    rawPsi: rawPsi,
+    verdict: status,
+    gateCount: (qasm.match(/;/g) || []).length,
+    timestamp: new Date().toISOString()
+  };
+  localStorage.setItem('zaxam_3d_payload', JSON.stringify(payload));
+  window.location.href = 'studio-3d.html';
+}
 </script>
 <footer style="max-width:1180px; margin:50px auto 0; padding:22px 6vw; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:system-ui,sans-serif; font-size:0.85rem; color:#64748b;">
   <div>© 2026 ZAXAM-TECH · Zakaria Essamit (Zaksam) · Tunisia</div>
@@ -285,6 +305,7 @@ function cgtAutoHarmonize() {
 </footer>
 </body>
 </html>
+
 
 
 

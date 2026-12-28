@@ -163,13 +163,18 @@ function drawLine3D(p1, p2, color, width = 1.5, dash = []) {
 }
 
 // Adapter 1: QA(YD+SM) Quantum Bloch & CGT Envelope
-const livePsi = parseFloat(localStorage.getItem('qayd_last_psi') || '0.94');
+const rawPayloadStr = localStorage.getItem('zaxam_3d_payload');
+const bridgeData = rawPayloadStr ? JSON.parse(rawPayloadStr) : null;
+const livePsi = bridgeData && bridgeData.shieldedPsi ? Number(bridgeData.shieldedPsi) : 0.94;
+const rawDriftPsi = bridgeData && bridgeData.rawPsi ? Number(bridgeData.rawPsi) : 0.612;
+const thetaShield = Math.acos(Math.min(1, Math.max(-1, livePsi)));
+const thetaRaw = Math.acos(Math.min(1, Math.max(-1, rawDriftPsi)));
 Zaxam3D.registerAdapter('quantum_bloch', {
   name: '01 · QA(YD+SM) Quantum Bloch Sphere',
   telemetry: [
     ['Target Domain', 'OpenQASM 3.0 Statevector'],
     ['Shielded Continuity (Ψ)', livePsi.toFixed(3) + ' (XY8 Locked)'],
-    ['Raw Unshielded Drift', '0.612 (Phase Collapse Risk)'],
+    ['Raw Unshielded Drift', rawDriftPsi.toFixed(3) + ' (Theta = ' + (thetaRaw * 57.3).toFixed(1) + '°)'],
     ['CGT Harmony Radius', 'R = 0.85 (Constitutive Bound)']
   ],
   diagnostics: [
@@ -187,9 +192,9 @@ Zaxam3D.registerAdapter('quantum_bloch', {
     drawLine3D([0, -1.25, 0], [0, 1.25, 0], '#64748b', 1.2, [4, 4]);
     drawLine3D([-1.25, 0, 0], [1.25, 0, 0], '#64748b', 1.2, [4, 4]);
     // Raw Noisy Vector (Red)
-    drawLine3D([0, 0, 0], [0.72, 0.35, 0.55], '#f87171', 2.4, [3, 3]);
+    drawLine3D([0, 0, 0], [Math.sin(thetaRaw)*0.85, Math.cos(thetaRaw), Math.sin(thetaRaw)*0.52], '#f87171', 2.6, [3, 3]);
     // Shielded Coherent Vector (Emerald)
-    drawLine3D([0, 0, 0], [0.18, livePsi, 0.14], '#10b981', 3.5);
+    drawLine3D([0, 0, 0], [Math.sin(thetaShield)*0.7, Math.cos(thetaShield), Math.sin(thetaShield)*0.7], '#10b981', 3.6);
   }
 });
 
@@ -326,7 +331,11 @@ window.addEventListener('mouseup', () => dragging = false);
 window.addEventListener('mousemove', e => { if (!dragging) return; rotY += (e.clientX - lastX) * 0.008; rotX += (e.clientY - lastY) * 0.008; lastX = e.clientX; lastY = e.clientY; });
 canvas.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.min(2.4, Math.max(0.45, zoom - e.deltaY * 0.001)); }, { passive: false });
 
-if (localStorage.getItem('qayd_custom_qasm')) document.getElementById('bridge-badge').textContent = 'LINKED TO QAYD-QASM CIRCUIT';
+if (bridgeData) {
+  document.getElementById('bridge-badge').textContent = 'LIVE SYNC: ' + bridgeData.source.toUpperCase() + ' (' + (bridgeData.verdict || 'ACTIVE') + ')';
+  document.getElementById('bridge-badge').style.color = '#fbbf24';
+  if (bridgeData.adapter && Adapters[bridgeData.adapter]) activeId = bridgeData.adapter;
+}
 
 function animate() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -334,9 +343,10 @@ function animate() {
   if (Adapters[activeId]) Adapters[activeId].render();
   requestAnimationFrame(animate);
 }
-switchAdapter('quantum_bloch');
+switchAdapter(activeId);
 animate();
 </script>
 </body>
 </html>
+
 

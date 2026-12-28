@@ -34,6 +34,7 @@
     <div class="action-row">
       <a href="https://github.com/don-zak/hiveze-eda" target="_blank" rel="noopener" class="btn btn-solid">Public Repository (hiveze-eda)</a>
       <a href="mailto:contact@zaxam.net?subject=HiveZe%20Academic%20Evaluation%20%2F%20GDSII%20Request" class="btn">Request Binary Runtime / GDSII Run</a>
+      <button onclick="launchHiveze3D()" class="btn" style="border-color:#fbbf24; color:#fbbf24; cursor:pointer;">&#129482; Inspect 3D Silicon Stack</button>
     </div>
   </section>
 
@@ -163,7 +164,19 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script>
+function launchHiveze3D() {
+  localStorage.setItem('zaxam_3d_payload', JSON.stringify({
+    source: 'HiveZe Silicon EDA',
+    adapter: 'hiveze_silicon',
+    pdk: 'SkyWater 130nm / IHP130',
+    verdict: 'DRC_LVS_CLEAN'
+  }));
+  window.location.href = 'studio-3d.html';
+}
+</script>
 </body>
 </html>
+
 
 

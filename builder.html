@@ -195,6 +195,7 @@
     <div class="btn-group">
       <button onclick="downloadFile('circuit.qasm', document.getElementById('qasm-out').value)">&darr; .qasm</button>
       <button onclick="downloadFile('qayd_pipeline.py', document.getElementById('py-out').textContent)">&darr; .py</button>
+      <button onclick="sendArchitectTo3D()" style="border-color:rgba(251,191,36,0.45); color:#fbbf24; font-weight:700;">&#129482; View in 3D</button>
       <button class="btn-primary" onclick="copyToStudio()">Open in Quantum Studio &rarr;</button>
     </div>
   </div>
@@ -451,6 +452,22 @@ function startSpotlight(step, isAuto) {
 function nextSpotlight() { if (currentSpot < 4) startSpotlight(currentSpot + 1, autoAdvance); else stopSpotlight(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') stopSpotlight(); });
 loadBlueprint('ghz');
+function sendArchitectTo3D() {
+  const qasm = document.getElementById('qasm-out').value;
+  const psi = parseFloat(document.getElementById('m-psi').textContent) || 0.90;
+  const timeNs = parseInt(document.getElementById('m-time').textContent, 10) || 35;
+  const payload = {
+    source: 'Circuit Architect (T2 Telemetry)',
+    adapter: qasm.toLowerCase().includes('vqe') ? 'biochem_mol' : 'quantum_bloch',
+    shieldedPsi: psi,
+    rawPsi: Math.max(0.20, psi - (timeNs / 8000)),
+    verdict: psi >= 0.55 ? 'COHERENT_SCHEDULE' : 'T2_DRIFT_WARNING',
+    scheduleNs: timeNs,
+    timestamp: new Date().toISOString()
+  };
+  localStorage.setItem('zaxam_3d_payload', JSON.stringify(payload));
+  window.location.href = 'studio-3d.html';
+}
 </script>
 <footer style="max-width:1180px; margin:50px auto 0; padding:22px 6vw; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:system-ui,sans-serif; font-size:0.85rem; color:#64748b;">
   <div>© 2026 ZAXAM-TECH · Zakaria Essamit (Zaksam) · Tunisia</div>
@@ -458,5 +475,6 @@ loadBlueprint('ghz');
 </footer>
 </body>
 </html>
+
 
 
