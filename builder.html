@@ -18,11 +18,17 @@
   .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
   .nav a:hover, .nav a.active { color: #fff; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
   .card-title { font-family: monospace; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
-  pre, textarea { width: 100%; height: 260px; background: #020306; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; font-family: Consolas, monospace; font-size: 0.84rem; line-height: 1.5; }
+  pre, textarea {
+    width: 100%; height: 300px; background: #020306; color: #cbd5e1;
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;
+    font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.84rem; line-height: 1.5;
+    overflow: auto; resize: vertical; white-space: pre;
+  }
+  textarea:focus { outline: none; border-color: var(--cyan); }
   .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-  button { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 7px; font-family: monospace; font-size: 0.8rem; cursor: pointer; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 7px; font-family: monospace; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
   button:hover { border-color: var(--cyan); color: #fff; }
   .btn-primary { background: var(--emerald); color: #040806; font-weight: 700; border-color: var(--emerald); }
   @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
@@ -41,7 +47,7 @@
 </header>
 
 <h1 style="font-size: 1.7rem; margin-bottom: 6px;">QAYDCircuitBuilder SDK (v0.6.0)</h1>
-<p style="color: var(--muted); font-size: 0.94rem;">Zero-dependency fluent Python SDK to synthesize OpenQASM 3.0 circuits and run pre-flight audits without external frameworks.</p>
+<p style="color: var(--muted); font-size: 0.94rem;">Zero-dependency fluent Python SDK to synthesize OpenQASM 3.0 circuits and transfer them directly to Quantum Studio.</p>
 
 <div class="toolbar">
   <button onclick="addGate('h')">+ H Gate</button>
@@ -54,12 +60,12 @@
 
 <div class="grid">
   <div class="card">
-    <div class="card-title"><span>Python SDK Code (qayd_qasm.builder)</span><span>ZERO-DEPENDENCY</span></div>
+    <div class="card-title"><span>Python SDK Code (qayd_qasm.builder)</span><span>SCROLLABLE · READ-ONLY</span></div>
     <pre id="py-out"></pre>
   </div>
   <div class="card">
-    <div class="card-title"><span>Compiled OpenQASM 3.0 Output</span><span>READY FOR QPU</span></div>
-    <pre id="qasm-out"></pre>
+    <div class="card-title"><span>Compiled OpenQASM 3.0 Output</span><span>EDITABLE · TRANSFERS TO STUDIO</span></div>
+    <textarea id="qasm-out" spellcheck="false"></textarea>
   </div>
 </div>
 
@@ -69,16 +75,22 @@ let qasmLines = ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'h q
 let step = 0;
 
 function render() {
-  document.getElementById('py-out').textContent = pyLines.join('\n') + '\n\nreport = qc.audit(backend="ibm_brisbane_sim", dd_scheme="XY8")\nprint(report.admission_status, report.shielded_fidelity_pct)';
-  document.getElementById('qasm-out').textContent = qasmLines.join('\n');
+  document.getElementById('py-out').textContent = pyLines.join('
+') + '
+
+report = qc.audit(backend="ibm_brisbane_sim", dd_scheme="XY8")
+print(report.admission_status, report.shielded_fidelity_pct)';
+  document.getElementById('qasm-out').value = qasmLines.join('
+');
 }
 function addGate(g) {
-  const q1 = step % 3;
-  const q2 = (step + 1) % 4;
-  if (g === 'h') { pyLines.push(`qc.h(${q2})`); qasmLines.push(`h q[${q2}];`); }
-  if (g === 'cx') { pyLines.push(`qc.cx(${q1}, ${q2})`); qasmLines.push(`cx q[${q1}], q[${q2}];`); }
-  if (g === 'ry') { pyLines.push(`qc.ry(0.35, ${q2})`); qasmLines.push(`ry(0.35) q[${q2}];`); }
-  if (g === 'delay') { pyLines.push(`qc.delay(900, ${q2})`); qasmLines.push(`delay[900ns] q[${q2}];`); }
+  const qCtrl = step % 3;
+  const qTarg = qCtrl + 1;
+  const qSingle = step % 4;
+  if (g === 'h') { pyLines.push(`qc.h(${qSingle})`); qasmLines.push(`h q[${qSingle}];`); }
+  if (g === 'cx') { pyLines.push(`qc.cx(${qCtrl}, ${qTarg})`); qasmLines.push(`cx q[${qCtrl}], q[${qTarg}];`); }
+  if (g === 'ry') { pyLines.push(`qc.ry(0.35, ${qSingle})`); qasmLines.push(`ry(0.35) q[${qSingle}];`); }
+  if (g === 'delay') { pyLines.push(`qc.delay(900, ${qTarg})`); qasmLines.push(`delay[900ns] q[${qTarg}];`); }
   step++;
   render();
 }
@@ -89,7 +101,8 @@ function resetCircuit() {
   render();
 }
 function copyToStudio() {
-  localStorage.setItem('qayd_custom_qasm', qasmLines.join('\n'));
+  const exactCode = document.getElementById('qasm-out').value;
+  localStorage.setItem('qayd_custom_qasm', exactCode);
   window.location.href = 'studio.html';
 }
 render();

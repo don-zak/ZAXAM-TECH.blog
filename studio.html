@@ -250,7 +250,14 @@ function runEngine() {
   document.getElementById('qasm-out').textContent = `// [QA(YD+SM) v0.6.0] Verdict: ${approved ? 'APPROVED_FOR_QPU' : 'BLOCKED'} | Psi=${psi.toFixed(4)}\n` + emitted.join('\n');
 }
 
-setPreset('ghz');
+const transferred = localStorage.getItem('qayd_custom_qasm');
+if (transferred && transferred.trim()) {
+  localStorage.removeItem('qayd_custom_qasm');
+  document.getElementById('qasm-in').value = transferred;
+  runEngine();
+} else {
+  setPreset('ghz');
+}
 </script>
 </body>
 </html>
