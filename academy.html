@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
@@ -29,20 +29,20 @@
   </style>
 </head>
 <body>
+<header class="topbar" style="display:flex; justify-content:space-between; align-items:center; padding:14px 6vw; background:rgba(7,9,13,0.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.08); flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+  <a href="index.html" class="brand" style="font-family:monospace; font-weight:800; font-size:1.05rem; letter-spacing:0.1em; text-decoration:none; color:#f3f5f7; display:flex; align-items:center; gap:10px; white-space:nowrap;"><span style="width:8px; height:8px; border-radius:50%; background:#6fd3a2; display:inline-block;"></span>ZAXAM<span style="color:#6fd3a2;">-TECH</span></a>
+  <nav class="nav-links" style="display:flex; gap:18px; flex-wrap:wrap; align-items:center; font-family:system-ui,sans-serif; font-size:0.9rem;">
+    <a href="index.html#inspector" style="color:#9aa4b2; text-decoration:none;">System Inspector</a>
+    <a href="index.html#stack" style="color:#9aa4b2; text-decoration:none;">Architecture Stack</a>
+    <a href="studio.html" style="color:#6fd3a2; font-weight:600; text-decoration:none;">Quantum Studio</a>
+    <a href="builder.html" style="color:#38bdf8; text-decoration:none;">Circuit Architect</a>
+    <a href="academy.html" style="color:#9aa4b2; text-decoration:none;">Quantum Academy</a>
+    <a href="teaching/verilog-gcd-fpga-educational-pack.html" style="color:#9aa4b2; text-decoration:none;">Verilog &amp; FPGA</a>
+    <a href="https://github.com" target="_blank" rel="noopener" style="color:#9aa4b2; text-decoration:none;">GitHub</a>
+  </nav>
+</header>
   <div class="container">
-    <header class="header">
-      <a href="index.html" style="font-weight:700; color:var(--text-bright); text-decoration:none;">ZAXAM-TECH</a>
-      <nav class="nav">
-        <a href="index.html">Home</a>
-        <a href="qayd-qasm.html">QA(YD+SM)</a>
-        <a id="gh-nav" href="#" target="_blank" rel="noopener noreferrer">GitHub Labs</a>
-      </nav>
-      <div class="lang-bar">
-        <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
-        <button id="btn-ar" onclick="setLang('ar')">عربي</button>
-        <button id="btn-fr" onclick="setLang('fr')">FR</button>
-      </div>
-    </header>
+    
     <span class="pill" id="pill">Zero-Cloud Interactive Curriculum · v0.6.0</span>
     <h1 id="title">Quantum Circuit Forensics Academy</h1>
     <p id="subtitle" style="color:var(--muted); max-width:780px;"></p><div id="framing-box" style="background:var(--surface); border-inline-start:3px solid var(--accent); padding:1rem 1.25rem; border-radius:6px; margin-top:1rem; font-size:0.92rem; color:var(--text);"></div>
