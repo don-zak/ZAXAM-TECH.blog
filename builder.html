@@ -83,10 +83,10 @@ function addGate(g) {
   const qCtrl = step % 3;
   const qTarg = qCtrl + 1;
   const qSingle = step % 4;
-  if (g === 'h') { pyLines.push(`qc.h(${qSingle})`); qasmLines.push(`h q[${qSingle}];`); }
-  if (g === 'cx') { pyLines.push(`qc.cx(${qCtrl}, ${qTarg})`); qasmLines.push(`cx q[${qCtrl}], q[${qTarg}];`); }
-  if (g === 'ry') { pyLines.push(`qc.ry(0.35, ${qSingle})`); qasmLines.push(`ry(0.35) q[${qSingle}];`); }
-  if (g === 'delay') { pyLines.push(`qc.delay(900, ${qTarg})`); qasmLines.push(`delay[900ns] q[${qTarg}];`); }
+  if (g === 'h') { pyLines.push('qc.h(' + qSingle + ')'); qasmLines.push('h q[' + qSingle + '];'); }
+  if (g === 'cx') { pyLines.push('qc.cx(' + qCtrl + ', ' + qTarg + ')'); qasmLines.push('cx q[' + qCtrl + '], q[' + qTarg + '];'); }
+  if (g === 'ry') { pyLines.push('qc.ry(0.35, ' + qSingle + ')'); qasmLines.push('ry(0.35) q[' + qSingle + '];'); }
+  if (g === 'delay') { pyLines.push('qc.delay(900, ' + qTarg + ')'); qasmLines.push('delay[900ns] q[' + qTarg + '];'); }
   step++;
   render();
 }
