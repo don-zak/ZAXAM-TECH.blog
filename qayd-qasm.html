@@ -102,7 +102,8 @@
         <span id="lbl-copy-qs">Copy</span>
       </button>
       <pre id="qs-code" style="padding-right:95px; border:1px solid rgba(111,211,162,0.22);">pip install qayd-qasm==0.6.0
-git clone https://github.com &amp;&amp; cd qayd-qasm
+git clone https://github.com
+cd qayd-qasm
 qayd-qasm studio</pre>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; align-items:center;">
@@ -111,7 +112,7 @@ qayd-qasm studio</pre>
     </div>
     <script>
     function copyQuickstart() {
-      const code = document.getElementById('qs-code').innerText;
+      const code = document.getElementById('qs-code').textContent;
       navigator.clipboard.writeText(code);
       const btn = document.getElementById('btn-copy-qs');
       const lbl = document.getElementById('lbl-copy-qs');
@@ -133,6 +134,7 @@ qayd-qasm studio</pre>
   </div>
 </body>
 </html>
+
 
 
 
