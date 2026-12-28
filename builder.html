@@ -1,109 +1,455 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QAYDCircuitBuilder — Programmatic Quantum Circuit SDK | ZAXAM-TECH</title>
+<title>Quantum Circuit Architect &amp; SDK Generator | ZAXAM-TECH</title>
 <style>
   :root {
-    --bg: #04060a; --panel: rgba(11, 16, 26, 0.92); --border: rgba(56, 189, 248, 0.18);
-    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --emerald: #6fd3a2;
+    --bg: #030712; --panel: rgba(11, 17, 32, 0.92); --border: rgba(56, 189, 248, 0.2);
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --emerald: #10b981;
+    --gold: #fbbf24; --danger: #f87171;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 18px 5vw 60px; }
-  .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
-  .brand { font-family: monospace; font-weight: 800; letter-spacing: 0.12em; color: #fff; text-decoration: none; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-image: radial-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px; padding: 18px 5vw 70px;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 22px;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .brand { font-family: monospace; font-weight: 800; letter-spacing: 0.12em; color: #fff; text-decoration: none; white-space: nowrap; }
   .brand span { color: var(--emerald); }
-  .nav { display: flex; gap: 18px; flex-wrap: wrap; }
-  .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
-  .nav a:hover, .nav a.active { color: #fff; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
-  .card-title { font-family: monospace; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
-  pre, textarea {
-    width: 100%; height: 300px; background: #020306; color: #cbd5e1;
-    border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;
-    font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.84rem; line-height: 1.5;
+  .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: 0.15s; }
+  .nav-links a:hover { color: #fff; }
+  .hero-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .badge-arch {
+    font: 700 0.72rem ui-monospace, monospace; color: var(--cyan);
+    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 5px 11px; border-radius: 999px; letter-spacing: 0.05em;
+  }
+  .control-deck {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .deck-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .lbl-tag { font: 700 0.7rem ui-monospace, monospace; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+  button, select {
+    background: #0f172a; color: var(--text); border: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 6px 11px; border-radius: 7px; font-family: ui-monospace, monospace; font-size: 0.78rem;
+    cursor: pointer; transition: 0.15s;
+  }
+  button:hover, select:hover { border-color: var(--cyan); color: #fff; }
+  .btn-gate { border-color: rgba(56, 189, 248, 0.3); }
+  .btn-stress { border-color: rgba(251, 191, 36, 0.35); color: #fde68a; }
+  .btn-stress:hover { border-color: var(--gold); background: rgba(251, 191, 36, 0.12); }
+  .btn-xray.active { background: rgba(248, 113, 113, 0.18); border-color: var(--danger); color: #fecaca; }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #34d399); color: #020617;
+    font-weight: 800; border: none; padding: 7px 15px;
+  }
+  .btn-primary:hover { filter: brightness(1.08); color: #020617; }
+  .workspace { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 15px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card-title {
+    font-family: ui-monospace, monospace; font-size: 0.76rem; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  textarea, pre {
+    width: 100%; height: 290px; background: #020617; color: #e2e8f0;
+    border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 8px; padding: 12px;
+    font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.82rem; line-height: 1.55;
     overflow: auto; resize: vertical; white-space: pre;
   }
   textarea:focus { outline: none; border-color: var(--cyan); }
-  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-  button { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 7px; font-family: monospace; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
-  button:hover { border-color: var(--cyan); color: #fff; }
-  .btn-primary { background: var(--emerald); color: #040806; font-weight: 700; border-color: var(--emerald); }
-  @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+  .xray-box {
+    display: none; background: rgba(248, 113, 113, 0.08); border: 1px solid rgba(248, 113, 113, 0.32);
+    border-radius: 8px; padding: 10px 12px; font: 0.76rem/1.5 ui-monospace, monospace; color: #fecaca;
+  }
+  .xray-box.visible { display: block; }
+  .radar-wrap {
+    background: #020617; border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 8px;
+    padding: 10px; display: flex; flex-direction: column; align-items: center;
+  }
+  .t2-meter {
+    background: #020617; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 8px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .bar-bg { width: 100%; height: 9px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 12%; background: var(--emerald); transition: width 0.25s, background 0.25s; }
+  .metrics-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .m-cell { background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 6px; padding: 6px; }
+  .m-cell span { display: block; font: 0.65rem ui-monospace, monospace; color: var(--muted); }
+  .m-cell strong { font: 700 0.88rem ui-monospace, monospace; color: #f8fafc; }
+  .snap-diff { font: 0.74rem ui-monospace, monospace; color: var(--gold); min-height: 18px; }
+  .sdk-section { margin-top: 16px; }
+  .tab-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn.active { background: rgba(56, 189, 248, 0.18); border-color: var(--cyan); color: #fff; }
+  @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; } }
+  .top-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn-tuto {
+    font: 800 0.72rem ui-monospace, monospace; color: #020617;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b); border: none;
+    padding: 5px 12px; border-radius: 999px; letter-spacing: 0.05em; cursor: pointer;
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.28); transition: 0.2s;
+  }
+  .btn-tuto:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .tuto-drawer {
+    display: none; background: rgba(15, 23, 42, 0.96); border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 10px; padding: 10px 14px; margin-bottom: 14px;
+    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .tuto-drawer.open { display: flex; }
+  .tuto-step-btn { border-color: rgba(251, 191, 36, 0.3); color: #fde68a; font-size: 0.75rem; padding: 5px 10px; }
+  .tuto-step-btn.active { background: rgba(251, 191, 36, 0.2); border-color: var(--gold); color: #fff; }
+  .spot-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+    backdrop-filter: blur(2px); z-index: 900; cursor: pointer;
+  }
+  .spot-backdrop.active { display: block; }
+  .spot-highlight {
+    position: relative !important; z-index: 950 !important;
+    box-shadow: 0 0 0 3px #fbbf24, 0 0 32px rgba(251, 191, 36, 0.45) !important;
+    border-radius: 12px; transition: box-shadow 0.25s ease;
+  }
+  .spot-callout {
+    display: none; position: fixed; bottom: 24px; right: 24px; width: min(410px, 90vw);
+    background: #0b1120; border: 1px solid #fbbf24; border-radius: 12px; padding: 15px;
+    z-index: 1000; box-shadow: 0 12px 40px rgba(0,0,0,0.75); cursor: default;
+  }
+  .spot-callout.active { display: block; }
+  .spot-prog-bg { width: 100%; height: 4px; background: #1e293b; border-radius: 4px; overflow: hidden; margin: 10px 0; }
+  .spot-prog-fill { height: 100%; width: 100%; background: #fbbf24; transition: width 0.1s linear; }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a href="index.html" class="brand" style="white-space: nowrap;"><span class="brand-dot"></span>ZAXAM<span>-TECH</span></a>
+  <a href="index.html" class="brand"><span class="brand-dot"></span>ZAXAM<span>-TECH</span></a>
   <nav class="nav-links">
     <a href="index.html#inspector">System Inspector</a>
     <a href="index.html#published-stack">Architecture Stack</a>
-    <a href="studio.html" style="color: var(--accent);">Quantum Studio</a>
-    <a href="builder.html" style="color: #38bdf8;">Circuit Builder</a>
+    <a href="studio.html" style="color: var(--emerald);">Quantum Studio</a>
+    <a href="builder.html" style="color: var(--cyan); font-weight: 700;">Circuit Architect</a>
     <a href="academy.html">Quantum Academy</a>
     <a href="teaching/verilog-gcd-fpga-educational-pack.html">Verilog &amp; FPGA</a>
     <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
 
-<h1 style="font-size: 1.7rem; margin-bottom: 6px;">QAYDCircuitBuilder SDK (v0.6.0)</h1>
-<p style="color: var(--muted); font-size: 0.94rem;">Zero-dependency fluent Python SDK to synthesize OpenQASM 3.0 circuits and transfer them directly to Quantum Studio.</p>
-
-<div class="toolbar">
-  <button onclick="addGate('h')">+ H Gate</button>
-  <button onclick="addGate('cx')">+ CX Entangle</button>
-  <button onclick="addGate('ry')">+ RY(0.35)</button>
-  <button onclick="addGate('delay')">+ Delay(900ns)</button>
-  <button onclick="resetCircuit()">Reset</button>
-  <button class="btn-primary" onclick="copyToStudio()">Open in Quantum Studio &rarr;</button>
+<div class="hero-row">
+  <div>
+    <h1 style="font-size: 1.65rem; margin-bottom: 4px;">Quantum Circuit Architect &amp; SDK Generator</h1>
+    <p style="color: var(--muted); font-size: 0.92rem;">Classical-to-Quantum Intent Bridge, Live Entanglement Topology Radar, T<sub>2</sub> Decoherence Stopwatch &amp; Python SDK Emitter.</p>
+  </div>
+  <div class="top-badges">
+    <span class="badge-arch">SDK v0.6.0 · T2 = 110 &mu;s · IBM BRISBANE TOPOLOGY</span>
+    <button id="btn-tuto-toggle" class="btn-tuto" onclick="toggleTutoDrawer()">&#10022; Tuto &#9662;</button>
+  </div>
 </div>
 
-<div class="grid">
-  <div class="card">
-    <div class="card-title"><span>Python SDK Code (qayd_qasm.builder)</span><span>SCROLLABLE · READ-ONLY</span></div>
-    <pre id="py-out"></pre>
+<div id="tuto-drawer" class="tuto-drawer">
+  <div class="btn-group">
+    <span class="lbl-tag" style="color:var(--gold);">GUIDED SPOTLIGHT:</span>
+    <button id="ts-1" class="tuto-step-btn" onclick="startSpotlight(1)">01 · Topology Radar</button>
+    <button id="ts-2" class="tuto-step-btn" onclick="startSpotlight(2)">02 · T2 &amp; X-Ray Lens</button>
+    <button id="ts-3" class="tuto-step-btn" onclick="startSpotlight(3)">03 · Python SDK</button>
+    <button id="ts-4" class="tuto-step-btn" onclick="startSpotlight(4)">04 · Studio Bridge</button>
   </div>
-  <div class="card">
-    <div class="card-title"><span>Compiled OpenQASM 3.0 Output</span><span>EDITABLE · TRANSFERS TO STUDIO</span></div>
-    <textarea id="qasm-out" spellcheck="false"></textarea>
+  <button onclick="startSpotlight(1, true)" style="border-color:var(--emerald); color:var(--emerald); font-weight:700;">&#9654; Auto Tour</button>
+</div>
+
+<div id="spot-backdrop" class="spot-backdrop" onclick="stopSpotlight()"></div>
+<div id="spot-callout" class="spot-callout" onclick="event.stopPropagation()">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+    <span id="spot-title" style="font:800 0.78rem ui-monospace,monospace; color:#fbbf24;">STEP 01</span>
+    <button onclick="stopSpotlight()" style="padding:2px 8px; font-size:0.7rem; border-color:#475569;">&#10005; Exit</button>
   </div>
+  <p id="spot-desc" style="font-size:0.85rem; color:#e2e8f0; line-height:1.5;"></p>
+  <div class="spot-prog-bg"><div id="spot-prog" class="spot-prog-fill"></div></div>
+  <div style="display:flex; justify-content:space-between; align-items:center; font:0.72rem ui-monospace,monospace; color:#94a3b8;">
+    <span>Click anywhere outside to exit</span>
+    <button id="spot-next-btn" onclick="nextSpotlight()" style="background:#fbbf24; color:#020617; font-weight:800; border:none; padding:5px 12px;">Next &rarr;</button>
+  </div>
+</div>
+
+<div class="control-deck">
+  <div class="deck-row" style="border-bottom: 1px solid rgba(148,163,184,0.12); padding-bottom: 10px;">
+    <div class="btn-group">
+      <span class="lbl-tag">Intent Blueprints:</span>
+      <button onclick="loadBlueprint('bell')">Bell Entangle (2Q)</button>
+      <button onclick="loadBlueprint('ghz')">GHZ State (6Q)</button>
+      <button onclick="loadBlueprint('qaoa')">QAOA Max-Cut (3Q)</button>
+      <button onclick="loadBlueprint('teleport')">Teleportation (3Q)</button>
+      <button onclick="loadBlueprint('grover')">Grover Oracle 101 (3Q)</button>
+    </div>
+    <div class="btn-group">
+      <button onclick="downloadFile('circuit.qasm', document.getElementById('qasm-out').value)">&darr; .qasm</button>
+      <button onclick="downloadFile('qayd_pipeline.py', document.getElementById('py-out').textContent)">&darr; .py</button>
+      <button class="btn-primary" onclick="copyToStudio()">Open in Quantum Studio &rarr;</button>
+    </div>
+  </div>
+
+  <div class="deck-row">
+    <div class="btn-group">
+      <span class="lbl-tag">Target Qubit:</span>
+      <select id="q-target" title="Target Qubit">
+        <option value="0">q[0]</option><option value="1">q[1]</option><option value="2">q[2]</option>
+        <option value="3">q[3]</option><option value="4">q[4]</option><option value="5">q[5]</option>
+      </select>
+      <button class="btn-gate" onclick="injectOp('h')">+ H</button>
+      <button class="btn-gate" onclick="injectOp('x')">+ X</button>
+      <button class="btn-gate" onclick="injectOp('ry')">+ RY(0.35)</button>
+      <button class="btn-gate" onclick="injectOp('cx')">+ CX(q, q+1)</button>
+    </div>
+    <div class="btn-group">
+      <span class="lbl-tag">Idle Stress:</span>
+      <button class="btn-stress" onclick="injectOp('delay300')">+ Delay 300ns</button>
+      <button class="btn-stress" onclick="injectOp('delay900')">+ Delay 900ns</button>
+      <button class="btn-stress" onclick="injectOp('delay1500')">+ Delay 1.5&mu;s</button>
+      <button id="btn-xray" class="btn-xray" onclick="toggleXray()">&#9762; X-Ray Lens</button>
+    </div>
+  </div>
+</div>
+
+<div class="workspace">
+  <div class="card">
+    <div class="card-title">
+      <span>OPENQASM 3.0 ARCHITECT EDITOR</span>
+      <span style="color: var(--cyan);">LIVE SYNCED</span>
+    </div>
+    <textarea id="qasm-out" spellcheck="false" oninput="analyzeCircuit()"></textarea>
+    <div id="xray-panel" class="xray-box"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>LIVE ENTANGLEMENT RADAR &amp; T<sub>2</sub> STOPWATCH</span>
+      <button onclick="takeSnapshot()" style="padding: 3px 8px; font-size: 0.7rem;">&#128248; Freeze Snapshot</button>
+    </div>
+    <div class="radar-wrap">
+      <svg id="radar-svg" width="100%" height="175" viewBox="0 0 360 175"></svg>
+    </div>
+    <div class="t2-meter">
+      <div style="display:flex; justify-content:space-between; font:0.72rem ui-monospace,monospace; color:var(--muted);">
+        <span>T<sub>2</sub> COHERENCE BUDGET (110,000 ns)</span>
+        <span id="t2-pct" style="color:var(--emerald); font-weight:700;">0.3% USED</span>
+      </div>
+      <div class="bar-bg"><div id="t2-bar" class="bar-fill"></div></div>
+      <div class="metrics-mini">
+        <div class="m-cell"><span>SCHEDULE TIME</span><strong id="m-time">35 ns</strong></div>
+        <div class="m-cell"><span>ENTANGLED LINKS</span><strong id="m-links">0 CX</strong></div>
+        <div class="m-cell"><span>EST. CONTINUITY &Psi;</span><strong id="m-psi">0.999</strong></div>
+      </div>
+      <div id="snap-diff" class="snap-diff">Tip: Freeze a snapshot before adding delays or CX gates to measure physical cost.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card sdk-section">
+  <div class="card-title">
+    <div class="tab-bar">
+      <button id="tab-audit" class="tab-btn active" onclick="setSdkMode('audit')">1. Pre-Flight Admission SDK</button>
+      <button id="tab-ibm" class="tab-btn" onclick="setSdkMode('ibm')">2. IBM Hardware Bridge</button>
+      <button id="tab-noise" class="tab-btn" onclick="setSdkMode('noise')">3. 3-Point Noise Attribution</button>
+    </div>
+    <button id="btn-copy-py" onclick="copyPython()">Copy Python SDK</button>
+  </div>
+  <pre id="py-out" style="height: 220px;"></pre>
 </div>
 
 <script>
 const NL = String.fromCharCode(10);
-let pyLines = ['from qayd_qasm.builder import QAYDCircuitBuilder', '', 'qc = QAYDCircuitBuilder(num_qubits=4)', 'qc.h(0)'];
-let qasmLines = ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'h q[0];'];
-let step = 0;
+let sdkMode = 'audit', xrayActive = false, snapshot = null;
+let currentSpot = 0, autoAdvance = false, spotTimer = null, spotProgTimer = null;
 
-function render() {
-  document.getElementById('py-out').textContent = pyLines.join(NL) + NL + NL + 'report = qc.audit(backend="ibm_brisbane_sim", dd_scheme="XY8")' + NL + 'print(report.admission_status, report.shielded_fidelity_pct)';
-  document.getElementById('qasm-out').value = qasmLines.join(NL);
+const BLUEPRINTS = {
+  bell: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[2] q;', 'h q[0];', 'cx q[0], q[1];'],
+  ghz: ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[6] q;', 'h q[0];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'cx q[2], q[3];', 'cx q[3], q[4];', 'cx q[4], q[5];', 'delay[900ns] q[2];'],
+  qaoa: ['OPENQASM 3.0;', 'include "stdgates.inc";', '// QAOA Max-Cut (3-Node Ring)', 'qubit[3] q;', 'h q[0];', 'h q[1];', 'h q[2];', 'cx q[0], q[1];', 'rz(0.78) q[1];', 'cx q[0], q[1];', 'cx q[1], q[2];', 'rz(0.78) q[2];', 'cx q[1], q[2];', 'rx(0.42) q[0];', 'rx(0.42) q[1];', 'rx(0.42) q[2];'],
+  teleport: ['OPENQASM 3.0;', 'include "stdgates.inc";', '// Quantum Teleportation', 'qubit[3] q;', 'bit[2] c;', 'ry(0.65) q[0];', 'h q[1];', 'cx q[1], q[2];', 'cx q[0], q[1];', 'h q[0];', 'c[0] = measure q[0];', 'c[1] = measure q[1];'],
+  grover: ['OPENQASM 3.0;', 'include "stdgates.inc";', '// Grover Oracle |101>', 'qubit[3] q;', 'h q[0];', 'h q[1];', 'h q[2];', 'x q[1];', 'h q[2];', 'cx q[0], q[2];', 'cx q[1], q[2];', 'h q[2];', 'x q[1];', 'delay[600ns] q[1];']
+};
+
+function loadBlueprint(k) { document.getElementById('qasm-out').value = BLUEPRINTS[k].join(NL); analyzeCircuit(); }
+function toggleXray() { xrayActive = !xrayActive; document.getElementById('btn-xray').classList.toggle('active', xrayActive); analyzeCircuit(); }
+function setSdkMode(m) { sdkMode = m; ['audit','ibm','noise'].forEach(x => document.getElementById('tab-'+x).classList.toggle('active', x === m)); analyzeCircuit(); }
+
+function injectOp(op) {
+  const ta = document.getElementById('qasm-out');
+  const q = parseInt(document.getElementById('q-target').value, 10) || 0;
+  let txt = ta.value;
+  const maxIdx = (op === 'cx') ? q + 1 : q;
+  const m = txt.match(/qubit\[(\d+)\]/);
+  if (m && parseInt(m[1], 10) <= maxIdx) txt = txt.replace(/qubit\[\d+\]/, 'qubit[' + (maxIdx + 1) + ']');
+  const map = { h:`h q[${q}];`, x:`x q[${q}];`, ry:`ry(0.35) q[${q}];`, cx:`cx q[${q}], q[${q+1}];`, delay300:`delay[300ns] q[${q}];`, delay900:`delay[900ns] q[${q}];`, delay1500:`delay[1500ns] q[${q}];` };
+  ta.value = txt.trimEnd() + NL + (map[op] || '');
+  analyzeCircuit();
 }
-function addGate(g) {
-  const qCtrl = step % 3;
-  const qTarg = qCtrl + 1;
-  const qSingle = step % 4;
-  if (g === 'h') { pyLines.push('qc.h(' + qSingle + ')'); qasmLines.push('h q[' + qSingle + '];'); }
-  if (g === 'cx') { pyLines.push('qc.cx(' + qCtrl + ', ' + qTarg + ')'); qasmLines.push('cx q[' + qCtrl + '], q[' + qTarg + '];'); }
-  if (g === 'ry') { pyLines.push('qc.ry(0.35, ' + qSingle + ')'); qasmLines.push('ry(0.35) q[' + qSingle + '];'); }
-  if (g === 'delay') { pyLines.push('qc.delay(900, ' + qTarg + ')'); qasmLines.push('delay[900ns] q[' + qTarg + '];'); }
-  step++;
-  render();
+function analyzeCircuit() {
+  const raw = document.getElementById('qasm-out').value;
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('//'));
+  const qMatch = raw.match(/qubit\[(\d+)\]/);
+  const numQ = qMatch ? Math.min(8, Math.max(2, parseInt(qMatch[1], 10))) : 4;
+  let totalNs = 0, cxPairs = [], superposed = new Set(), xrayNotes = [];
+
+  lines.forEach((l, idx) => {
+    if (/^(h|x|y|z|rx|ry|rz)\b/.test(l)) {
+      totalNs += 35;
+      const qm = l.match(/q\[(\d+)\]/);
+      if (qm && l.startsWith('h ')) superposed.add(parseInt(qm[1], 10));
+    } else if (/^cx\b/.test(l)) {
+      totalNs += 300;
+      const cm = l.match(/q\[(\d+)\]\s*,\s*q\[(\d+)\]/);
+      if (cm) {
+        const a = parseInt(cm[1], 10), b = parseInt(cm[2], 10);
+        cxPairs.push([a, b]);
+        if (Math.abs(a - b) > 1) xrayNotes.push('Line ' + (idx + 1) + ': Non-adjacent CX requires SWAP routing.');
+      }
+    } else if (/^delay\[/.test(l)) {
+      const dm = l.match(/delay\[(\d+)(ns|us)\]/);
+      if (dm) {
+        const ns = dm[2] === 'us' ? parseInt(dm[1], 10) * 1000 : parseInt(dm[1], 10);
+        totalNs += ns;
+        if (ns >= 600) xrayNotes.push('Line ' + (idx + 1) + ': Idle window (' + ns + 'ns) exposes T2 drift -> XY8 DD recommended.');
+      }
+    }
+  });
+
+  if (totalNs === 0) totalNs = 35;
+  const pct = Math.min(100, (totalNs / 110000) * 100);
+  const psi = Math.max(0.12, Math.exp(-totalNs / 42000) - (cxPairs.length * 0.012));
+
+  document.getElementById('m-time').textContent = totalNs + ' ns';
+  document.getElementById('m-links').textContent = cxPairs.length + ' CX';
+  document.getElementById('m-psi').textContent = psi.toFixed(3);
+  document.getElementById('t2-pct').textContent = pct.toFixed(2) + '% USED';
+
+  if (snapshot) {
+    const dt = totalNs - snapshot.time, dPsi = (psi - snapshot.psi).toFixed(3);
+    document.getElementById('snap-diff').textContent = 'DELTA: ' + (dt>=0?'+':'') + dt + ' ns | Psi: ' + (dPsi>=0?'+':'') + dPsi;
+  }
+
+  const bar = document.getElementById('t2-bar');
+  bar.style.width = Math.max(4, pct) + '%';
+  bar.style.background = psi >= 0.75 ? 'var(--emerald)' : (psi >= 0.55 ? 'var(--gold)' : 'var(--danger)');
+
+  const xp = document.getElementById('xray-panel');
+  if (xrayActive) {
+    xp.classList.add('visible');
+    xp.innerHTML = xrayNotes.length ? '<strong>&#9762; X-RAY:</strong><br>' + xrayNotes.join('<br>') : '<strong>&#9762; X-RAY:</strong> Clean schedule. Zero idle hazards.';
+  } else { xp.classList.remove('visible'); }
+
+  drawRadar(numQ, cxPairs, superposed);
+  renderPythonSdk(raw);
 }
-function resetCircuit() {
-  pyLines = ['from qayd_qasm.builder import QAYDCircuitBuilder', '', 'qc = QAYDCircuitBuilder(num_qubits=4)', 'qc.h(0)'];
-  qasmLines = ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'h q[0];'];
-  step = 0;
-  render();
+
+function drawRadar(numQ, cxPairs, superposed) {
+  const svg = document.getElementById('radar-svg');
+  let coords = [];
+  for (let i = 0; i < numQ; i++) {
+    const a = (2 * Math.PI * i / numQ) - Math.PI / 2;
+    coords.push({ x: 180 + 62 * Math.cos(a), y: 88 + 62 * Math.sin(a) });
+  }
+  let out = '<circle cx="180" cy="88" r="62" fill="none" stroke="rgba(56,189,248,0.14)" stroke-dasharray="4 4"/>';
+  let ent = new Set();
+  cxPairs.forEach(([a, b]) => {
+    if (coords[a] && coords[b]) {
+      ent.add(a); ent.add(b);
+      out += `<line x1="${coords[a].x}" y1="${coords[a].y}" x2="${coords[b].x}" y2="${coords[b].y}" stroke="#10b981" stroke-width="2.2"/>`;
+    }
+  });
+  coords.forEach((pt, idx) => {
+    const isE = ent.has(idx), isS = superposed.has(idx);
+    const fill = isE ? '#10b981' : (isS ? '#38bdf8' : '#1e293b');
+    const txt = (isE || isS) ? '#020617' : '#e2e8f0';
+    out += `<circle cx="${pt.x}" cy="${pt.y}" r="13" fill="${fill}" stroke="#94a3b8" stroke-width="1.5"/>`;
+    out += `<text x="${pt.x}" y="${pt.y+4}" text-anchor="middle" fill="${txt}" font-family="monospace" font-size="10" font-weight="bold">q${idx}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+function renderPythonSdk(qasm) {
+  const hdr = 'from qayd_qasm import QAYDQASMCompiler' + (sdkMode==='audit' ? ', generate_admission_certificate' : '') + NL + 'from qayd_qasm.calibration import PRESET_PROFILES' + NL + NL + 'qasm_source = """' + NL + qasm + NL + '"""' + NL;
+  let body = 'profile = PRESET_PROFILES["ibm_brisbane_sim"]' + NL + 'compiler = QAYDQASMCompiler(profile=profile, dd_scheme="XY8")' + NL + 'report = compiler.compile_and_audit(qasm_source)' + NL + 'print("Verdict:", report.admission_status, "| Gain:", report.net_fidelity_gain_pct)';
+  if (sdkMode === 'noise') body = 'from qayd_qasm.noise_attribution import attribute_noise' + NL + 'breakdown = attribute_noise(qasm_source, PRESET_PROFILES["ibm_brisbane_sim"])' + NL + 'print(breakdown.details)';
+  document.getElementById('py-out').textContent = hdr + body;
+}
+function takeSnapshot() {
+  snapshot = { time: parseInt(document.getElementById('m-time').textContent, 10), psi: parseFloat(document.getElementById('m-psi').textContent) };
+  document.getElementById('snap-diff').textContent = 'Snapshot locked at ' + snapshot.time + ' ns (Psi = ' + snapshot.psi.toFixed(3) + ').';
+}
+function copyPython() {
+  navigator.clipboard.writeText(document.getElementById('py-out').textContent);
+  const b = document.getElementById('btn-copy-py'); b.textContent = 'Copied!';
+  setTimeout(() => b.textContent = 'Copy Python SDK', 1400);
+}
+function downloadFile(name, text) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type:'text/plain'})); a.download = name; a.click();
 }
 function copyToStudio() {
-  const exactCode = document.getElementById('qasm-out').value;
-  localStorage.setItem('qayd_custom_qasm', exactCode);
+  localStorage.setItem('qayd_custom_qasm', document.getElementById('qasm-out').value);
   window.location.href = 'studio.html';
 }
-render();
+function toggleTutoDrawer() {
+  const d = document.getElementById('tuto-drawer'), b = document.getElementById('btn-tuto-toggle');
+  b.innerHTML = d.classList.toggle('open') ? '&#10022; Tuto &#9652;' : '&#10022; Tuto &#9662;';
+}
+function stopSpotlight() {
+  clearTimeout(spotTimer); clearInterval(spotProgTimer);
+  document.querySelectorAll('.spot-highlight').forEach(e => e.classList.remove('spot-highlight'));
+  document.querySelectorAll('.tuto-step-btn').forEach(e => e.classList.remove('active'));
+  currentSpot = 0; autoAdvance = false;
+  document.getElementById('spot-backdrop').classList.remove('active');
+  document.getElementById('spot-callout').classList.remove('active');
+}
+function startSpotlight(step, isAuto) {
+  clearTimeout(spotTimer); clearInterval(spotProgTimer);
+  document.querySelectorAll('.spot-highlight').forEach(e => e.classList.remove('spot-highlight'));
+  document.querySelectorAll('.tuto-step-btn').forEach(e => e.classList.remove('active'));
+  currentSpot = step; if (isAuto === true) autoAdvance = true;
+  let el = null, title = '', desc = '', nextLbl = 'Next &rarr;';
+  if (step === 1) {
+    loadBlueprint('bell'); if (xrayActive) toggleXray();
+    el = document.getElementById('radar-svg').closest('.card');
+    title = '01 · LIVE ENTANGLEMENT RADAR'; desc = 'Bell state (H + CX) illuminates entangled qubits live in emerald green.';
+  } else if (step === 2) {
+    loadBlueprint('ghz'); takeSnapshot(); injectOp('delay1500'); if (!xrayActive) toggleXray();
+    el = document.getElementById('t2-bar').closest('.t2-meter');
+    title = '02 · T2 STOPWATCH & X-RAY LENS'; desc = 'A 1,500ns idle delay consumes T2 coherence and triggers X-Ray phase-drift warnings.';
+  } else if (step === 3) {
+    setSdkMode('noise'); el = document.querySelector('.sdk-section');
+    title = '03 · PYTHON SDK GENERATOR'; desc = 'Automatically emits production Python code for admission certificates and noise attribution.';
+  } else if (step === 4) {
+    loadBlueprint('ghz'); injectOp('delay900'); el = document.querySelector('.control-deck .btn-primary');
+    title = '04 · STUDIO QPU BRIDGE'; desc = 'Transfers this stressed circuit into Quantum Studio for XY8 dynamical decoupling protection.';
+    nextLbl = 'Finish &#10003;';
+  } else { stopSpotlight(); return; }
+
+  document.getElementById('ts-' + step).classList.add('active');
+  document.getElementById('spot-backdrop').classList.add('active');
+  document.getElementById('spot-callout').classList.add('active');
+  document.getElementById('spot-title').textContent = title;
+  document.getElementById('spot-desc').textContent = desc;
+  document.getElementById('spot-next-btn').innerHTML = nextLbl;
+  if (el) { el.classList.add('spot-highlight'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+  const start = Date.now(), dur = 7000, prog = document.getElementById('spot-prog');
+  prog.style.width = '100%';
+  spotProgTimer = setInterval(() => { prog.style.width = Math.max(0, 100 - ((Date.now() - start) / dur) * 100) + '%'; }, 50);
+  spotTimer = setTimeout(() => { if (autoAdvance && currentSpot < 4) startSpotlight(currentSpot + 1, true); else stopSpotlight(); }, dur);
+}
+function nextSpotlight() { if (currentSpot < 4) startSpotlight(currentSpot + 1, autoAdvance); else stopSpotlight(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') stopSpotlight(); });
+loadBlueprint('ghz');
 </script>
 </body>
 </html>
