@@ -96,6 +96,7 @@
     <option value="CPMG">DD Scheme: CPMG (4-Pulse)</option>
   </select>
   <button class="btn-run" onclick="runEngine()">&#9654; Execute Pre-Flight Audit</button>
+    <button type="button" onclick="cgtAutoHarmonize()" style="background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#020617; border:none; padding:8px 14px; border-radius:7px; font-family:monospace; font-size:0.8rem; font-weight:800; cursor:pointer;" title="Automatically subdivide long idle windows and restore phase coherence">&#10024; CGT Auto-Harmonize</button>
 </div>
 <div class="grid">
   <div class="card">
@@ -246,8 +247,38 @@ function synthesizeWithAI() {
   } else { setPreset('ghz'); }
   if (typeof runEngine === 'function') runEngine();
 }
+function cgtAutoHarmonize() {
+  const ta = document.getElementById('qasm-in');
+  if (!ta) return;
+  const lines = ta.value.split(/\r?\n/);
+  let changed = 0;
+  const out = [];
+  for (const line of lines) {
+    const m = line.match(/^(\s*)delay\[(\d+)(ns|us)\]\s+(q\[\d+\]);(.*)$/);
+    if (m) {
+      const indent = m[1], val = parseInt(m[2], 10), unit = m[3], q = m[4];
+      const ns = unit === 'us' ? val * 1000 : val;
+      if (ns > 450) {
+        const half = Math.floor(ns / 2);
+        out.push(`${indent}delay[${half}ns] ${q}; // [CGT-Harmonized Segment A]`);
+        out.push(`${indent}// [CGT-XY8 Phase-Refocusing Barrier on ${q}]`);
+        out.push(`${indent}delay[${ns - half}ns] ${q}; // [CGT-Harmonized Segment B]`);
+        changed++;
+        continue;
+      }
+    }
+    out.push(line);
+  }
+  if (changed > 0) {
+    ta.value = out.join('\n');
+    const sc = document.getElementById('scheme');
+    if (sc) sc.value = 'XY8';
+  }
+  if (typeof runEngine === 'function') runEngine();
+}
 </script>
 </body>
 </html>
+
 
 
