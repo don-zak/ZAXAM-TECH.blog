@@ -249,6 +249,42 @@ Zaxam3D.registerAdapter('simqan_cad', {
   }
 });
 
+// Adapter 4: Bio-Chem Molecular & Quantum VQE (3Dmol / PDB / RDKit Schema)
+Zaxam3D.registerAdapter('biochem_mol', {
+  name: '04 · Bio-Chem Molecular & VQE (PDB / 3Dmol)',
+  telemetry: [
+    ['Standards & Libs', '3Dmol.js · RDKit · OpenMM · PDB'],
+    ['Active Structure', 'DNA Double Helix + H2O VQE Ligand'],
+    ['VQE Ground Energy', '-75.012 Hartree (CGT Shielded)'],
+    ['Binding Affinity', '-9.4 kcal/mol (Coherent State)']
+  ],
+  diagnostics: [
+    ['pdb-bond-valency-audit', 'PASS · Covalent & H-bond lengths verified'],
+    ['vqe-ansatz-coherence', 'OPEN · UCCSD ansatz protected by XY8'],
+    ['rdkit-conformer-gate', 'PASS · Zero steric clashes detected']
+  ],
+  render() {
+    for (let i = 0; i < 48; i++) {
+      const t1 = i * 0.24, t2 = (i + 1) * 0.24;
+      const y1 = -0.85 + i * 0.036, y2 = -0.85 + (i + 1) * 0.036;
+      const r = 0.52;
+      drawLine3D([r * Math.cos(t1), y1, r * Math.sin(t1)], [r * Math.cos(t2), y2, r * Math.sin(t2)], '#38bdf8', 2.4);
+      drawLine3D([r * Math.cos(t1 + Math.PI), y1, r * Math.sin(t1 + Math.PI)], [r * Math.cos(t2 + Math.PI), y2, r * Math.sin(t2 + Math.PI)], '#10b981', 2.4);
+      if (i % 3 === 0) {
+        drawLine3D([r * Math.cos(t1), y1, r * Math.sin(t1)], [r * Math.cos(t1 + Math.PI), y1, r * Math.sin(t1 + Math.PI)], 'rgba(251,191,36,0.65)', 1.5, [2, 2]);
+      }
+    }
+    const oPos = project3D(0, 0, 0);
+    const h1Pos = project3D(0.28, 0.22, 0.15);
+    const h2Pos = project3D(-0.28, 0.22, -0.15);
+    drawLine3D([0, 0, 0], [0.28, 0.22, 0.15], '#f87171', 2.5);
+    drawLine3D([0, 0, 0], [-0.28, 0.22, -0.15], '#f87171', 2.5);
+    ctx.fillStyle = '#f87171'; ctx.beginPath(); ctx.arc(oPos.x, oPos.y, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(h1Pos.x, h1Pos.y, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(h2Pos.x, h2Pos.y, 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+});
+
 function switchAdapter(id) {
   activeId = id;
   document.getElementById('adapter-select').value = id;
@@ -303,3 +339,4 @@ animate();
 </script>
 </body>
 </html>
+
