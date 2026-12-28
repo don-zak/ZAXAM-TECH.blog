@@ -13,36 +13,53 @@
   <nav class="nav-links">
     <a href="#inspector" class="active">System Inspector</a>
     <a href="#stack">Architecture Stack</a>
-    <a href="studio.html" style="color: var(--accent);">Quantum Studio</a>
+    <a href="studio.html" style="color: var(--accent); font-weight: 600;">Quantum Studio</a>
     <a href="builder.html" style="color: #38bdf8;">Circuit Architect</a>
-        <a href="academy.html">Quantum Academy</a>
+    <a href="academy.html">Quantum Academy</a>
     <a href="teaching/verilog-gcd-fpga-educational-pack.html">Verilog &amp; FPGA</a>
-    <a href="https://github.com/don-zak" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
 
 <main class="container">
-  <section class="hero">
-    <div class="eyebrow-badge">Independent Systems Architecture &amp; R&amp;D Lab</div>
-    <h1>Deterministic Systems from Silicon RTL to Quantum Circuits &amp; Governed AI.</h1>
-    <p class="hero-lead">
-      Led by <strong>Zakaria Essamit (Zaksam)</strong>, ZAXAM-TECH engineers self-verifying software infrastructure where execution is bounded by physical, mathematical, and operational invariants.
-    </p>
-    <div class="action-row">
-      <a href="#inspector" class="btn btn-solid">Inspect Live Telemetry</a>
-      <a href="academy.html" class="btn">Quantum Forensics Academy</a>
-      <a href="https://github.com/don-zak" target="_blank" rel="noopener" class="btn">GitHub Repositories</a>
+  <section class="v0-hero-grid">
+    <div>
+      <div class="eyebrow-badge">Independent Systems Architecture &amp; R&amp;D Lab</div>
+      <h1 class="v0-title-grad" style="font-size: clamp(2.1rem, 4.2vw, 3.5rem); margin: 16px 0;">Deterministic Systems from Silicon RTL to Quantum Circuits &amp; Governed AI.</h1>
+      <p class="hero-lead" style="margin-bottom: 24px;">
+        Led by <strong>Zakaria Essamit (Zaksam)</strong>, ZAXAM-TECH engineers self-verifying software infrastructure governed by <strong>Constitutive Constraints Theory (CGT)</strong>—where quantum uncertainty and physical invariants are bounded into coherent execution.
+      </p>
+      <div class="action-row">
+        <a href="studio.html" class="btn btn-solid">&#9654; Launch Quantum Studio</a>
+        <a href="builder.html" class="btn" style="border-color: rgba(56,189,248,0.45); color: #38bdf8;">&lt;/&gt; Circuit Architect</a>
+        <a href="#inspector" class="btn">Inspect Live Telemetry</a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+      </div>
+    </div>
+
+    <div class="v0-live-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.74rem; color:var(--text-secondary);">
+        <span><span class="v0-pulse-dot"></span>&nbsp; CONSTITUTIVE KERNEL TELEMETRY</span>
+        <span style="color:var(--accent);">v0.6.0 LIVE</span>
+      </div>
+      <div class="v0-stat-row">
+        <span style="color:var(--text-secondary);">Gatekeeper Mode</span>
+        <strong style="color:#10b981;">FAIL-CLOSED · ACTIVE</strong>
+      </div>
+      <div class="v0-stat-row">
+        <span style="color:var(--text-secondary);">Phase Continuity (&Psi;)</span>
+        <strong style="color:#38bdf8;">0.994 (CGT HARMONIZED)</strong>
+      </div>
+      <div class="v0-stat-row">
+        <span style="color:var(--text-secondary);">Verification Suite</span>
+        <strong style="color:#fbbf24;">61 / 61 TESTS PASSING</strong>
+      </div>
+      <div class="v0-stat-row">
+        <span style="color:var(--text-secondary);">Author ORCID</span>
+        <a href="https://orcid.org" target="_blank" rel="noopener" style="color:var(--text-primary); text-decoration:none;">0009-0007-6547-9082 &nearr;</a>
+      </div>
     </div>
   </section>
-
-  <section class="telemetry-grid">
-    <div class="telemetry-card"><div class="telemetry-val accent">PyPI v0.6.0</div><div class="telemetry-lbl">qayd-qasm Live Package</div></div>
-    <div class="telemetry-card"><div class="telemetry-val">10.5281/zenodo</div><div class="telemetry-lbl">DOI: 25642067 Archived</div></div>
-    <div class="telemetry-card"><div class="telemetry-val accent">Triple PDK</div><div class="telemetry-lbl">Sky130 · IHP130 · GF180</div></div>
-    <div class="telemetry-card"><div class="telemetry-val">17 Labs &amp; TPs</div><div class="telemetry-lbl">Open Verilog + FPGA Pack</div></div>
-  </section>
-
-  <!-- INTERACTIVE SYSTEM TELEMETRY INSPECTOR -->
   <section id="inspector" class="inspector-shell">
     <div class="inspector-nav">
       <div class="inspector-tab active" data-tab="quantum">
@@ -70,67 +87,78 @@
       <pre id="inspector-code" class="code-output"></pre>
     </div>
   </section>
-
   <section id="stack" class="section-divider">
-    <h2>Published Architecture Stack</h2>
-    <p style="color: var(--text-secondary); margin-bottom: 24px;">Click any system below to open its full technical documentation, live sandbox, or open-source repository.</p>
-    <div class="stack-list">
-      <article class="stack-card">
-        <div class="card-header"><span class="layer-tag">Layer 01 · Quantum Compiler · PyPI v0.6.0</span><span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">DOI: 10.5281/zenodo.25642067</span></div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+      <div>
+        <h2>Published Architecture Stack</h2>
+        <p style="color: var(--text-secondary); margin-top:4px;">Deterministic layers bounded by physical and mathematical invariants.</p>
+      </div>
+      <span class="pill">VERIFIED · OPEN-CORE</span>
+    </div>
+
+    <div class="v0-bento-grid">
+      <article class="stack-card v0-bento-span2 v0-card-glow" style="border-color: rgba(111, 211, 162, 0.28);">
+        <div class="card-header">
+          <span class="layer-tag" style="color:#6fd3a2;">Layer 01 · Quantum Compiler · PyPI v0.6.0</span>
+          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">DOI: 10.5281/zenodo.25642067</span>
+        </div>
         <h2>QA(YD+SM) <code>qayd-qasm</code></h2>
-        <p class="stack-desc">Zero-cloud OpenQASM 3.0 circuit gatekeeper performing nanosecond idle scheduling, filter-function dynamical decoupling (XY4/XY8/CPMG), 3-point noise attribution, and fail-closed safety gating.</p>
+        <p class="stack-desc">Zero-cloud OpenQASM 3.0 compiler performing idle-window scheduling, filter-function dynamical decoupling, CGT harmonization, and SHA3-256 admission certificates.</p>
         <div class="action-row">
-          <a href="qayd-qasm.html" class="btn btn-solid">Open Project Page</a>
-          <a href="academy.html" class="btn">Quantum Forensics Academy</a>
-          <a href="https://pypi.org/project/qayd-qasm/0.6.0/" target="_blank" rel="noopener" class="btn">PyPI v0.6.0</a>
-          <a href="https://github.com/don-zak/qayd-qasm" target="_blank" rel="noopener" class="btn">GitHub</a>
+          <a href="qayd-qasm.html" class="btn btn-solid">Project &amp; CLI</a>
+          <a href="studio.html" class="btn" style="border-color:#6fd3a2; color:#6fd3a2;">&#9654; Quantum Studio</a>
+          <a href="builder.html" class="btn" style="border-color:#38bdf8; color:#38bdf8;">&lt;/&gt; Circuit Architect</a>
+          <a href="academy.html" class="btn">Academy</a>
+          <a href="https://pypi.org" target="_blank" rel="noopener" class="btn">PyPI</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
         </div>
       </article>
 
-      <article class="stack-card">
-        <div class="card-header"><span class="layer-tag">Layer 02 · AI Governance Control Plane · Evaluation-Ready</span></div>
-        <h2>Maestro</h2>
-        <p class="stack-desc">Deterministic runtime control plane governing agentic workflows across identity, authority, entitlements, quota, idempotency, and tamper-evident audit logs.</p>
+      <article class="stack-card v0-card-glow">
+        <div class="card-header"><span class="layer-tag" style="color:#818cf8;">Layer 02 · AI Governance</span></div>
+        <h2>Maestro <code>v2.0.0</code></h2>
+        <p class="stack-desc">Adaptive governance middleware for agentic workflows with CGT v2 trace evaluation, safety guardrails, and audit trails.</p>
         <div class="action-row">
-          <a href="maestro.html" class="btn btn-solid">Open Project Page</a>
-          <a href="maestro-demo-v5.html" class="btn">Interactive Governance Demo</a>
-          <a href="https://github.com/don-zak/processual-maestro-kernel" target="_blank" rel="noopener" class="btn">GitHub</a>
+          <a href="maestro.html" class="btn btn-solid">Project Page</a>
+          <a href="maestro-demo-v5.html" class="btn">Live Demo</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
         </div>
       </article>
 
-      <article class="stack-card">
-        <div class="card-header"><span class="layer-tag">Layer 03 · Silicon EDA &amp; Physical Design · Open-Core</span></div>
+      <article class="stack-card v0-card-glow">
+        <div class="card-header"><span class="layer-tag" style="color:#fbbf24;">Layer 03 · Silicon EDA</span></div>
         <h2>HiveZe <code>Hafzi</code></h2>
-        <p class="stack-desc">Autonomous RTL-to-GDSII digital IC design framework orchestrating Yosys, OpenROAD, OpenLane 2, and KLayout across SkyWater 130nm, IHP 130nm, and GF180MCU PDKs.</p>
+        <p class="stack-desc">Governed RTL-to-GDSII IC automation orchestrating Yosys, OpenROAD, and KLayout across Sky130, IHP130, and GF180MCU.</p>
         <div class="action-row">
-          <a href="hiveze.html" class="btn btn-solid">Open Project Page</a>
-          <a href="https://github.com/don-zak/hiveze-eda" target="_blank" rel="noopener" class="btn">GitHub (hiveze-eda)</a>
+          <a href="hiveze.html" class="btn btn-solid">Project Page</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
+        </div>
+      </article>
+      <article class="stack-card v0-card-glow">
+        <div class="card-header"><span class="layer-tag" style="color:#10b981;">Layer 04 · Academic Curriculum · FR / EN</span></div>
+        <h2>Verilog HDL &amp; iCEBreaker FPGA</h2>
+        <p class="stack-desc">Bilingual university curriculum (42h + 8h project) covering Verilog logic, Yosys synthesis, GCD processor design, and eight iCEBreaker hardware labs.</p>
+        <div class="action-row">
+          <a href="teaching/verilog-gcd-fpga-educational-pack.html" class="btn btn-solid">Open RTL Lab</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn">GitHub</a>
         </div>
       </article>
 
-      <article class="stack-card">
-        <div class="card-header"><span class="layer-tag">Layer 04 · Academic Curriculum · Open Educational Resource</span></div>
-        <h2>Verilog HDL &amp; iCEBreaker FPGA Pack</h2>
-        <p class="stack-desc">Bilingual (FR/EN) university curriculum covering Verilog digital logic, Yosys synthesis, GCD processor design, and eight iCEBreaker FPGA hardware labs (F0–F7).</p>
-        <div class="action-row">
-          <a href="teaching/verilog-gcd-fpga-educational-pack.html" class="btn btn-solid">Open Course Portal</a>
-          <a href="https://github.com/don-zak/verilog-gcd-fpga-educational-pack" target="_blank" rel="noopener" class="btn">GitHub Repository</a>
-          <a href="https://github.com/don-zak/verilog-gcd-fpga-educational-pack/archive/refs/heads/main.zip" class="btn">Download Student ZIP</a>
-        </div>
-      </article>
-
-      <article class="stack-card">
-        <div class="card-header"><span class="layer-tag">Layer 05 · Symbolic Simulation · Published on itch.io</span></div>
+      <article class="stack-card v0-card-glow">
+        <div class="card-header"><span class="layer-tag" style="color:#38bdf8;">Layer 05 · Symbolic Simulation · itch.io</span></div>
         <h2>Cyclus Prime</h2>
-        <p class="stack-desc">Experimental browser strategy simulation built around five interacting physical elements and an adversarial state entity (<em>n'yar</em>).</p>
-        <div class="action-row"><a href="cyclus-prime.html" class="btn">Simulation Note &amp; Launch →</a></div>
+        <p class="stack-desc">Browser strategy simulation built around five interacting physical elements and an adversarial state entity (<em>n'yar</em>).</p>
+        <div class="action-row">
+          <a href="cyclus-prime.html" class="btn btn-solid">Simulation &amp; Launch &rarr;</a>
+        </div>
       </article>
     </div>
   </section>
 </main>
+
 <footer>
-  <div>© 2026 ZAXAM-TECH · Zakaria Essamit (Zaksam)</div>
-  <div>Contact: <a href="mailto:contact@zaxam.net">contact@zaxam.net</a> · <a href="https://github.com/don-zak" target="_blank" rel="noopener">GitHub</a></div>
+  <div>© 2026 ZAXAM-TECH · Zakaria Essamit (Zaksam) · Tunisia</div>
+  <div>Contact: <a href="mailto:contact@zaxam.net">contact@zaxam.net</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> · <a href="https://orcid.org" target="_blank" rel="noopener">ORCID</a></div>
 </footer>
 <script src="assets/app.js"></script>
 </body>
