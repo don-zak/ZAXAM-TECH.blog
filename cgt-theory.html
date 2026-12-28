@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constraint Generative Theory (CGT) — Zenodo DOI: 10.5281/zenodo.25732980 | ZAXAM-TECH</title>
+<link rel="stylesheet" href="assets/design-system.css">
+<style>
+  .cgt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 22px 0; }
+  .cgt-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 18px; }
+  .math-pill { font-family: var(--font-mono); background: rgba(111,211,162,0.08); border: 1px solid rgba(111,211,162,0.25); padding: 10px 14px; border-radius: 8px; color: #e2e8f0; margin: 12px 0; overflow-x: auto; }
+  .fate-badge { display: inline-block; padding: 3px 9px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; }
+  .slider-row { display: grid; grid-template-columns: 180px 1fr 60px; gap: 12px; align-items: center; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.8rem; }
+  input[type=range] { accent-color: #6fd3a2; cursor: pointer; }
+</style>
+</head>
+<body>
+<header class="topbar" style="display:flex; justify-content:space-between; align-items:center; padding:14px 6vw; background:rgba(7,9,13,0.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,0.08); flex-wrap:wrap; gap:12px;">
+  <a href="index.html" class="brand"><span class="brand-dot"></span>ZAXAM<span>-TECH</span></a>
+  <nav class="nav-links">
+    <a href="index.html#stack">Architecture Stack</a>
+    <a href="cgt-theory.html" class="active" style="color:#fbbf24;">CGT Theory (DOI)</a>
+    <a href="studio.html" style="color:#6fd3a2;">Quantum Studio</a>
+    <a href="builder.html" style="color:#38bdf8;">Circuit Architect</a>
+    <a href="studio-3d.html">3D Studio</a>
+    <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero" style="padding-bottom: 24px;">
+    <div class="eyebrow-badge" style="border-color:rgba(251,191,36,0.4); color:#fbbf24;">Formal Structural-Dynamical Preprint · CC BY 4.0</div>
+    <h1 style="font-size: clamp(2rem, 4vw, 3.2rem);">Constraint Generative Theory (CGT)</h1>
+    <p class="hero-lead">
+      <strong>نظرية القيود التكوينية:</strong> A formal structural-dynamical framework studying how admissible possibilities are captured, retained, transitioned, and classified into six structural fates under constraint.
+    </p>
+    <div class="action-row">
+      <a href="https://doi.org" target="_blank" rel="noopener" class="btn btn-solid">Zenodo Preprint (10.5281/zenodo.25732980) &nearr;</a>
+      <a href="https://github.com" target="_blank" rel="noopener" class="btn">Read Full Manuscript (GitHub)</a>
+      <button id="btn-bibtex" onclick="copyBibtex()" class="btn" style="cursor:pointer;">Copy BibTeX Citation</button>
+    </div>
+  </section>
+
+  <section class="telemetry-grid" style="margin: 16px 0 36px;">
+    <div class="telemetry-card"><div class="telemetry-val accent">6 / 6 PASS</div><div class="telemetry-lbl">Formal Axioms (A1–A6)</div></div>
+    <div class="telemetry-card"><div class="telemetry-val">12 / 12 PASS</div><div class="telemetry-lbl">Verified Theorems (T1–T12)</div></div>
+    <div class="telemetry-card"><div class="telemetry-val accent">6 Fates</div><div class="telemetry-lbl">Structural Phase Taxonomy</div></div>
+    <div class="telemetry-card"><div class="telemetry-val">K &lt; 0.55</div><div class="telemetry-lbl">Critical Transition Threshold</div></div>
+  </section>
+
+  <!-- Theoretical Positioning -->
+  <div class="data-table-wrap">
+    <table>
+      <thead>
+        <tr><th>Framework</th><th>Primary Focus</th><th>Role of Constraint</th><th>Outcome Classification</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Stability Theory</strong></td><td>Dynamical States</td><td>External Boundary</td><td>Attractor / Repeller</td></tr>
+        <tr><td><strong>Viability Theory</strong></td><td>State Trajectories</td><td>External Restriction</td><td>Viable / Non-Viable</td></tr>
+        <tr style="background:rgba(111,211,162,0.06);"><td><strong style="color:#6fd3a2;">CGT (Essamit, 2026)</strong></td><td><strong>Admissible Structures</strong></td><td><strong>Condition of Possibility</strong></td><td><strong>6 Fates (B, S, Y, D, E, C)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Interactive CGT Dynamic Sufficiency Calculator -->
+  <section class="stack-card" style="margin: 30px 0; border-color: rgba(111,211,162,0.32);">
+    <div class="card-header">
+      <span class="layer-tag" style="color:#6fd3a2;">INTERACTIVE FORMALISM · S_dyn = &Sigma; w_i &middot; &phi;_i</span>
+      <span id="cgt-fate-out" class="fate-badge" style="background:rgba(16,185,129,0.2); color:#10b981;">S_dyn = 0.7955 &rarr; STABILITY</span>
+    </div>
+    <h2 style="font-size:1.4rem;">CGT 7-Dimension Dynamic Sufficiency Simulator</h2>
+    <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:16px;">Adjust the seven empirically weighted dimensions (derived via Pearson correlation across 10 quantum circuits) to observe phase transitions across the six CGT fates:</p>
+
+    <div class="slider-row"><span>&phi;1 Harmony (H) [w=0.1727]</span><input type="range" id="s1" min="0" max="1" step="0.01" value="0.94" oninput="calcCgt()"><span id="v1">0.94</span></div>
+    <div class="slider-row"><span>&phi;2 Compatibility (K) [w=0.1743]</span><input type="range" id="s2" min="0" max="1" step="0.01" value="0.89" oninput="calcCgt()"><span id="v2">0.89</span></div>
+    <div class="slider-row"><span>&phi;3 Entanglement (1-D) [w=0.1727]</span><input type="range" id="s3" min="0" max="1" step="0.01" value="0.90" oninput="calcCgt()"><span id="v3">0.90</span></div>
+    <div class="slider-row"><span>&phi;4 Comm. (1-Cx/Cmax) [w=0.0839]</span><input type="range" id="s4" min="0" max="1" step="0.01" value="0.75" oninput="calcCgt()"><span id="v4">0.75</span></div>
+    <div class="slider-row"><span>&phi;5 Gate (G) [w=0.1121]</span><input type="range" id="s5" min="0" max="1" step="0.01" value="0.57" oninput="calcCgt()"><span id="v5">0.57</span></div>
+    <div class="slider-row"><span>&phi;6 Synergy (&rho;) [w=0.1729]</span><input type="range" id="s6" min="0" max="1" step="0.01" value="0.88" oninput="calcCgt()"><span id="v6">0.88</span></div>
+    <div class="slider-row"><span>&phi;7 Driving (L/Lmax) [w=0.1115]</span><input type="range" id="s7" min="0" max="1" step="0.01" value="0.55" oninput="calcCgt()"><span id="v7">0.55</span></div>
+
+    <div class="action-row" style="margin-top:14px;">
+      <button class="btn" onclick="presetCgt([0.94,0.89,0.90,0.75,0.57,0.88,0.55])" style="cursor:pointer;">Preset: GHZ 7q (Good · Stability)</button>
+      <button class="btn" onclick="presetCgt([0.35,0.19,0.28,0.20,0.40,0.22,0.35])" style="cursor:pointer;">Preset: GHZ 7q (Bad · Distortion)</button>
+      <button class="btn" onclick="presetCgt([0.98,0.95,0.92,0.88,0.85,0.94,0.82])" style="cursor:pointer;">Preset: Flourishing Regime</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>© 2026 ZAXAM-TECH · Zakaria Essamit (Zaksam) · DOI: 10.5281/zenodo.25732980</div>
+  <div>Contact: <a href="mailto:contact@zaxam.net">contact@zaxam.net</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+
+<script>
+const W = [0.1727, 0.1743, 0.1727, 0.0839, 0.1121, 0.1729, 0.1115];
+function calcCgt() {
+  let sdyn = 0;
+  for (let i = 1; i <= 7; i++) {
+    const val = parseFloat(document.getElementById('s' + i).value);
+    document.getElementById('v' + i).textContent = val.toFixed(2);
+    sdyn += val * W[i - 1];
+  }
+  let phase = 'COLLAPSE', color = '#f87171', bg = 'rgba(248,113,113,0.18)';
+  if (sdyn > 0.8) { phase = 'FLOURISHING'; color = '#38bdf8'; bg = 'rgba(56,189,248,0.18)'; }
+  else if (sdyn >= 0.6) { phase = 'STABILITY'; color = '#10b981'; bg = 'rgba(16,185,129,0.18)'; }
+  else if (sdyn >= 0.4) { phase = 'HYBRIDITY'; color = '#818cf8'; bg = 'rgba(129,140,248,0.18)'; }
+  else if (sdyn >= 0.2) { phase = 'DISTORTION'; color = '#fbbf24'; bg = 'rgba(251,191,36,0.18)'; }
+  else if (sdyn >= 0.0) { phase = 'EXTINCTION'; color = '#fb923c'; bg = 'rgba(251,146,60,0.18)'; }
+  const out = document.getElementById('cgt-fate-out');
+  out.textContent = 'S_dyn = ' + sdyn.toFixed(4) + ' → ' + phase;
+  out.style.color = color; out.style.background = bg;
+}
+function presetCgt(vals) {
+  vals.forEach((v, idx) => { document.getElementById('s' + (idx + 1)).value = v; });
+  calcCgt();
+}
+function copyBibtex() {
+  const bib = `@misc{essamit_2026_cgt,\n  author = {Essamit, Zakaria},\n  title = {Constraint Generative Theory (CGT): A Structural-Generative Framework for the Fate of the Possible under Constraint},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.25732980},\n  url = {https://doi.org}\n}`;
+  navigator.clipboard.writeText(bib);
+  const b = document.getElementById('btn-bibtex'); b.textContent = 'BibTeX Copied!';
+  setTimeout(() => b.textContent = 'Copy BibTeX Citation', 1800);
+}
+calcCgt();
+</script>
+</body>
+</html>
