@@ -263,9 +263,9 @@ function cgtAutoHarmonize() {
       const ns = unit === 'us' ? val * 1000 : val;
       if (ns > 450) {
         const half = Math.floor(ns / 2);
-        out.push(`${indent}delay[${half}ns] ${q}; // [CGT-Harmonized Segment A]`);
+        out.push(`${indent}// [CGT-Harmonized Segment A]`); out.push(`${indent}delay[${half}ns] ${q};`);
         out.push(`${indent}// [CGT-XY8 Phase-Refocusing Barrier on ${q}]`);
-        out.push(`${indent}delay[${ns - half}ns] ${q}; // [CGT-Harmonized Segment B]`);
+        out.push(`${indent}// [CGT-Harmonized Segment B]`); out.push(`${indent}delay[${ns - half}ns] ${q};`);
         changed++;
         continue;
       }
@@ -305,6 +305,7 @@ function sendTo3DStudio() {
 </footer>
 </body>
 </html>
+
 
 
 
