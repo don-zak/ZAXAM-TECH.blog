@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QAYDCircuitBuilder — Programmatic Quantum Circuit SDK | ZAXAM-TECH</title>
+<style>
+  :root {
+    --bg: #04060a; --panel: rgba(11, 16, 26, 0.92); --border: rgba(56, 189, 248, 0.18);
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --emerald: #6fd3a2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 18px 5vw 60px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .brand { font-family: monospace; font-weight: 800; letter-spacing: 0.12em; color: #fff; text-decoration: none; }
+  .brand span { color: var(--emerald); }
+  .nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+  .nav a:hover, .nav a.active { color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card-title { font-family: monospace; font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  pre, textarea { width: 100%; height: 260px; background: #020306; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; font-family: Consolas, monospace; font-size: 0.84rem; line-height: 1.5; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 7px; font-family: monospace; font-size: 0.8rem; cursor: pointer; }
+  button:hover { border-color: var(--cyan); color: #fff; }
+  .btn-primary { background: var(--emerald); color: #040806; font-weight: 700; border-color: var(--emerald); }
+  @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="index.html" class="brand">ZAXAM<span>-TECH</span></a>
+  <nav class="nav">
+    <a href="index.html">System Inspector</a>
+    <a href="qayd-qasm.html">QA(YD+SM)</a>
+    <a href="builder.html" class="active" style="color: var(--cyan);">Circuit Builder</a>
+    <a href="studio.html" style="color: var(--emerald);">Quantum Studio</a>
+    <a href="academy.html">Quantum Academy</a>
+  </nav>
+</header>
+
+<h1 style="font-size: 1.7rem; margin-bottom: 6px;">QAYDCircuitBuilder SDK (v0.6.0)</h1>
+<p style="color: var(--muted); font-size: 0.94rem;">Zero-dependency fluent Python SDK to synthesize OpenQASM 3.0 circuits and run pre-flight audits without external frameworks.</p>
+
+<div class="toolbar">
+  <button onclick="addGate('h')">+ H Gate</button>
+  <button onclick="addGate('cx')">+ CX Entangle</button>
+  <button onclick="addGate('ry')">+ RY(0.35)</button>
+  <button onclick="addGate('delay')">+ Delay(900ns)</button>
+  <button onclick="resetCircuit()">Reset</button>
+  <button class="btn-primary" onclick="copyToStudio()">Open in Quantum Studio &rarr;</button>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-title"><span>Python SDK Code (qayd_qasm.builder)</span><span>ZERO-DEPENDENCY</span></div>
+    <pre id="py-out"></pre>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>Compiled OpenQASM 3.0 Output</span><span>READY FOR QPU</span></div>
+    <pre id="qasm-out"></pre>
+  </div>
+</div>
+
+<script>
+let pyLines = ['from qayd_qasm.builder import QAYDCircuitBuilder', '', 'qc = QAYDCircuitBuilder(num_qubits=4)', 'qc.h(0)'];
+let qasmLines = ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'h q[0];'];
+let step = 0;
+
+function render() {
+  document.getElementById('py-out').textContent = pyLines.join('\n') + '\n\nreport = qc.audit(backend="ibm_brisbane_sim", dd_scheme="XY8")\nprint(report.admission_status, report.shielded_fidelity_pct)';
+  document.getElementById('qasm-out').textContent = qasmLines.join('\n');
+}
+function addGate(g) {
+  const q1 = step % 3;
+  const q2 = (step + 1) % 4;
+  if (g === 'h') { pyLines.push(`qc.h(${q2})`); qasmLines.push(`h q[${q2}];`); }
+  if (g === 'cx') { pyLines.push(`qc.cx(${q1}, ${q2})`); qasmLines.push(`cx q[${q1}], q[${q2}];`); }
+  if (g === 'ry') { pyLines.push(`qc.ry(0.35, ${q2})`); qasmLines.push(`ry(0.35) q[${q2}];`); }
+  if (g === 'delay') { pyLines.push(`qc.delay(900, ${q2})`); qasmLines.push(`delay[900ns] q[${q2}];`); }
+  step++;
+  render();
+}
+function resetCircuit() {
+  pyLines = ['from qayd_qasm.builder import QAYDCircuitBuilder', '', 'qc = QAYDCircuitBuilder(num_qubits=4)', 'qc.h(0)'];
+  qasmLines = ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'h q[0];'];
+  step = 0;
+  render();
+}
+function copyToStudio() {
+  localStorage.setItem('qayd_custom_qasm', qasmLines.join('\n'));
+  window.location.href = 'studio.html';
+}
+render();
+</script>
+</body>
+</html>
