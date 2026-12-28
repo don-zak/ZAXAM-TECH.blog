@@ -141,6 +141,7 @@ function rejectInput(reason) {
 }
 
 function runEngine() {
+  let totalDelayNs = 0;
   const src = document.getElementById('qasm-in').value;
   const backend = document.getElementById('backend').value;
   const scheme = document.getElementById('scheme').value;
@@ -159,7 +160,7 @@ function runEngine() {
     const qDecl = line.match(/^qubit\[(\d+)\]\s+([a-zA-Z_]\w*)\s*;$/);
     if (qDecl) { numQ = parseInt(qDecl[1], 10); regName = qDecl[2]; continue; }
     if (!line.endsWith(';')) return rejectInput('Missing semicolon at: ' + line);
-    if (!validGateRe.test(line)) return rejectInput('Invalid instruction: ' + line);
+    if (!validGateRe.test(line)) return if (/^delay\[\d+(ns|us)\]\s+q\[\d+\];$/.test(line)) { totalDelayNs += (line.includes('us') ? parseInt(line.match(/\d+/)[0],10)*1000 : parseInt(line.match(/\d+/)[0],10)); continue; } rejectInput('Invalid instruction: ' + line);
     const refs = Array.from(line.matchAll(new RegExp('\\b' + regName + '\\[(\\d+)\\]', 'g'))).map(function(m) { return parseInt(m[1], 10); });
     if (refs.length === 0 && !line.startsWith('barrier')) return rejectInput('Missing qubit reference in: ' + line);
     if (numQ > 0 && refs.some(function(idx) { return idx >= numQ; })) return rejectInput('Qubit index out of range in: ' + line);
@@ -208,6 +209,7 @@ function runEngine() {
   const pulseCost = winCount * (scheme === 'XY8' ? 8 : 4) * err1q;
   const shFid = Math.min(0.998, Math.max(0.12, Math.exp(-(cxCount * err2q + (totalIdle * 0.22) / t2 + pulseCost))));
   const psi = 1.0 / (1.0 + (-Math.log(shFid)));
+  psi = Math.max(0.15, psi - (totalDelayNs / 3500));
   const approved = psi >= 0.55;
 
   document.getElementById('win-lbl').textContent = winCount + ' IDLE WINDOWS';
@@ -304,6 +306,7 @@ function sendTo3DStudio() {
 </footer>
 </body>
 </html>
+
 
 
 
