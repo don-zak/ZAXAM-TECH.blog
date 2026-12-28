@@ -70,18 +70,14 @@
 </div>
 
 <script>
+const NL = String.fromCharCode(10);
 let pyLines = ['from qayd_qasm.builder import QAYDCircuitBuilder', '', 'qc = QAYDCircuitBuilder(num_qubits=4)', 'qc.h(0)'];
 let qasmLines = ['OPENQASM 3.0;', 'include "stdgates.inc";', 'qubit[4] q;', 'h q[0];'];
 let step = 0;
 
 function render() {
-  document.getElementById('py-out').textContent = pyLines.join('
-') + '
-
-report = qc.audit(backend="ibm_brisbane_sim", dd_scheme="XY8")
-print(report.admission_status, report.shielded_fidelity_pct)';
-  document.getElementById('qasm-out').value = qasmLines.join('
-');
+  document.getElementById('py-out').textContent = pyLines.join(NL) + NL + NL + 'report = qc.audit(backend="ibm_brisbane_sim", dd_scheme="XY8")' + NL + 'print(report.admission_status, report.shielded_fidelity_pct)';
+  document.getElementById('qasm-out').value = qasmLines.join(NL);
 }
 function addGate(g) {
   const qCtrl = step % 3;
