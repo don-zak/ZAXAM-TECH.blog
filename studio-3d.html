@@ -194,7 +194,13 @@ Zaxam3D.registerAdapter('quantum_bloch', {
     // Raw Noisy Vector (Red)
     drawLine3D([0, 0, 0], [Math.sin(thetaRaw)*0.85, Math.cos(thetaRaw), Math.sin(thetaRaw)*0.52], '#f87171', 2.6, [3, 3]);
     // Shielded Coherent Vector (Emerald)
-    drawLine3D([0, 0, 0], [Math.sin(thetaShield)*0.7, Math.cos(thetaShield), Math.sin(thetaShield)*0.7], '#10b981', 3.6);
+    drawLine3D([0, 0, 0], [Math.sin(thetaShield)*0.7, Math.cos(thetaShield), Math.sin(thetaShield)*0.7], '#10b981', 4.0);
+    const pN = project3D(0, 1.36, 0), pS = project3D(0, -1.42, 0), pE = project3D(1.36, 0, 0), pW = project3D(-1.45, 0, 0);
+    ctx.font = 'bold 13px monospace'; ctx.fillStyle = '#38bdf8';
+    ctx.fillText('|0⟩', pN.x - 10, pN.y); ctx.fillText('|1⟩', pS.x - 10, pS.y);
+    ctx.fillStyle = '#94a3b8'; ctx.fillText('|+⟩', pE.x, pE.y + 4); ctx.fillText('|-⟩', pW.x - 12, pW.y + 4);
+    const tipG = project3D(Math.sin(thetaShield)*0.7, Math.cos(thetaShield), Math.sin(thetaShield)*0.7);
+    ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(tipG.x, tipG.y, 5, 0, Math.PI * 2); ctx.fill();
   }
 });
 
@@ -324,7 +330,18 @@ function setStudioMode(m) {
 
 function toggleSpin() { spinning = !spinning; document.getElementById('btn-spin').textContent = spinning ? '⏸ Pause Orbit' : '▶ Auto-Orbit'; }
 function resetCamera(v) { spinning = false; if (v === 'top') { rotX = 1.55; rotY = 0; } else { rotX = 0.35; rotY = -0.55; } zoom = 1.0; }
-function exportPng() { const a = document.createElement('a'); a.download = 'zaxam_3d_audit.png'; a.href = canvas.toDataURL('image/png'); a.click(); }
+function exportPng() {
+  const out = document.createElement('canvas');
+  out.width = canvas.width; out.height = canvas.height;
+  const octx = out.getContext('2d');
+  octx.fillStyle = '#020617'; octx.fillRect(0, 0, out.width, out.height);
+  octx.drawImage(canvas, 0, 0);
+  octx.fillStyle = '#10b981'; octx.font = 'bold 14px monospace';
+  octx.fillText('ZAXAM-TECH 3D AUDIT | ' + (Adapters[activeId]?.name || activeId), 20, 28);
+  octx.fillStyle = '#94a3b8'; octx.font = '12px monospace';
+  octx.fillText(document.getElementById('bridge-badge').textContent + ' | Psi=' + livePsi.toFixed(3), 20, out.height - 18);
+  const a = document.createElement('a'); a.download = 'zaxam_3d_audit_hd.png'; a.href = out.toDataURL('image/png'); a.click();
+}
 
 canvas.addEventListener('mousedown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; spinning = false; });
 window.addEventListener('mouseup', () => dragging = false);
@@ -348,5 +365,6 @@ animate();
 </script>
 </body>
 </html>
+
 
 
