@@ -16,7 +16,7 @@
 html { scroll-behavior: smooth; background: var(--bg-canvas); color: var(--text-primary); font-family: var(--font-sans); }
 body { min-height: 100vh; line-height: 1.65; }
 .topbar { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 14px 6vw; background: rgba(7, 9, 13, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-subtle); }
-.brand { font-family: var(--font-mono); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.1em; text-decoration: none; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
+.brand { white-space: nowrap; flex-shrink: 0; font-family: var(--font-mono); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.1em; text-decoration: none; color: var(--text-primary); display: flex; align-items: center; gap: 10px; }
 .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .brand span { color: var(--accent); }
 .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
@@ -123,3 +123,4 @@ body {
   .v0-hero-grid, .v0-bento-grid { grid-template-columns: 1fr; }
   .v0-bento-span2 { grid-column: span 1; }
 }
+
