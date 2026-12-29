@@ -1,4 +1,4 @@
-﻿name: Deploy ZAXAM-TECH to GitHub Pages
+name: Deploy ZAXAM-TECH to GitHub Pages
 
 on:
   push:
@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           url="https://zaxam.net/external-evaluation.html"
           body="$(mktemp)"
-          status="$(curl --silent --show-error --location --max-time 30 --output "$body" --write-out '%{http_code}' "$url")"
+          status="$(curl --silent --show-error --location --max-time 90 --retry 3 --retry-delay 5 --retry-all-errors --output "$body" --write-out '%{http_code}' "$url")"
           test "$status" = "200"
           grep -Fq 'evaluation-launch=' "$body"
           grep -Fq 'API key still required' "$body"
@@ -50,7 +50,7 @@ jobs:
           set -euo pipefail
           url="https://processual-maestro-external-evaluation.onrender.com/console/evaluation.html"
           headers="$(mktemp)"
-          status="$(curl --silent --show-error --max-time 30 --dump-header "$headers" --output /dev/null --write-out '%{http_code}' "$url")"
+          status="$(curl --silent --show-error --max-time 90 --retry 3 --retry-delay 5 --retry-all-errors --dump-header "$headers" --output /dev/null --write-out '%{http_code}' "$url")"
 
           tr -d '\r' < "$headers" > "${headers}.normalized"
           cat "${headers}.normalized"
