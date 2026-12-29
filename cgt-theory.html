@@ -49,6 +49,37 @@
     <div class="telemetry-card"><div class="telemetry-val">K &lt; 0.55</div><div class="telemetry-lbl">Critical Transition Threshold</div></div>
   </section>
 
+    <!-- Philosophical & Structural Bridge: The Second Leg of Quantum -->
+  <section class="stack-card" style="margin: 28px 0; border-color: rgba(251,191,36,0.38); background: linear-gradient(160deg, rgba(17,22,31,0.96), rgba(7,9,13,0.98));">
+    <div class="card-header" style="margin-bottom:14px;">
+      <span class="layer-tag" style="color:#fbbf24; border-color:rgba(251,191,36,0.4);">STRUCTURAL ONTOLOGY · QUANTUM &amp; CGT SYNERGY</span>
+      <div style="display:flex; gap:6px;">
+        <button id="btn-m-en" onclick="setManifestoLang('en')" style="background:#fbbf24; color:#020617; border:none; padding:4px 10px; border-radius:6px; font:700 0.72rem monospace; cursor:pointer;">EN</button>
+        <button id="btn-m-ar" onclick="setManifestoLang('ar')" style="background:transparent; color:#fbbf24; border:1px solid rgba(251,191,36,0.4); padding:4px 10px; border-radius:6px; font:700 0.75rem sans-serif; cursor:pointer;">العربية</button>
+      </div>
+    </div>
+
+    <div id="manifesto-en">
+      <h2 style="font-size:1.45rem; margin-bottom:10px;"><a href="https://github.com/don-zak/qayd-qasm/blob/main/paper/Quantum_CGT_Symbiosis.md" target="_blank" rel="noopener" style="color:#f8fafc; text-decoration:none; border-bottom:1px dashed #fbbf24;">Why Quantum Mechanics Needs Constitutive Constraints to Endure &nearr;</a></h2>
+      <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.7; margin-bottom:12px;">
+        Quantum mechanics provides the first leg of reality: <strong>superposition and physical uncertainty</strong>—the open wave-phase space where multiple possibilities coexist without premature collapse. Yet without structural bounds, open quantum states rapidly decohere into thermal noise when exposed to real environments.
+      </p>
+      <p style="color:#cbd5e1; font-size:0.95rem; line-height:1.7;">
+        <strong>Constraint Generative Theory (CGT)</strong> supplies the indispensable second leg: <em>constitutive constraints are not external walls that restrict possibility, but the internal structural conditions that make persistence, phase harmony (&Psi;), and evolutionary growth possible</em>—building dynamical bridges whenever a system stumbles toward distortion or collapse.
+      </p>
+    </div>
+
+    <div id="manifesto-ar" dir="rtl" style="display:none; text-align:right; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;">
+      <h2 style="font-size:1.45rem; margin-bottom:10px;"><a href="https://github.com/don-zak/qayd-qasm/blob/main/paper/Quantum_CGT_Symbiosis.md" target="_blank" rel="noopener" style="color:#fbbf24; text-decoration:none; border-bottom:1px dashed #fbbf24;">الساق الثانية للكوانتم: كيف تجعل القيود التكوينية (CGT) الممكنَ مستمراً في النمو؟ &nearr;</a></h2>
+      <p style="color:#e2e8f0; font-size:0.98rem; line-height:1.8; margin-bottom:12px;">
+        يمنحنا عالم الكوانتم الساق الأولى للوجود: <strong>التراكب واللايقين الفيزيائي</strong>؛ وهو الفضاء الموجي المنفتح الذي تتعايش فيه الأطوار والاختلافات دون انغلاق مبكر. لكن هذا الانفتاح، إن تُرك بلا ضابط بنيوي، يتشتت سريعاً تحت وطأة الضوضاء الحرارية وتلاشي الترابط (Decoherence).
+      </p>
+      <p style="color:#e2e8f0; font-size:0.98rem; line-height:1.8;">
+        هنا تتجلى <strong>نظرية القيود التكوينية (CGT)</strong> بوصفها الساق الثانية التي تمنح الكيان توازنه واستمراره؛ فالقيد التكويني ليس جداراً خارجياً يمنع الحركة، بل هو <strong>الشرط البنيوي الداخلي</strong> الذي يحرس تناغم الأطوار (&Psi;)، ويحوّل اللايقين إلى طاقة دافعة (<em>L</em>) تبني الجسور للكيان حين يتعثر، ليبقى الممكن قادراً على الوجود والنمو والتجدد المستمر.
+      </p>
+    </div>
+  </section>
+
   <!-- Theoretical Positioning -->
   <div class="data-table-wrap">
     <table>
@@ -114,7 +145,15 @@ function calcCgt() {
 }
 function presetCgt(vals) {
   vals.forEach((v, idx) => { document.getElementById('s' + (idx + 1)).value = v; });
-  calcCgt();
+  function setManifestoLang(l) {
+  document.getElementById('manifesto-en').style.display = l === 'en' ? 'block' : 'none';
+  document.getElementById('manifesto-ar').style.display = l === 'ar' ? 'block' : 'none';
+  document.getElementById('btn-m-en').style.background = l === 'en' ? '#fbbf24' : 'transparent';
+  document.getElementById('btn-m-en').style.color = l === 'en' ? '#020617' : '#fbbf24';
+  document.getElementById('btn-m-ar').style.background = l === 'ar' ? '#fbbf24' : 'transparent';
+  document.getElementById('btn-m-ar').style.color = l === 'ar' ? '#020617' : '#fbbf24';
+}
+calcCgt();
 }
 function copyBibtex() {
   const bib = `@misc{essamit_2026_cgt,\n  author = {Essamit, Zakaria},\n  title = {Constraint Generative Theory (CGT): A Structural-Generative Framework for the Fate of the Possible under Constraint},\n  year = {2026},\n  publisher = {Zenodo},\n  doi = {10.5281/zenodo.25732980},\n  url = {https://doi.org/10.5281/zenodo.25732980}\n}`;
@@ -122,10 +161,20 @@ function copyBibtex() {
   const b = document.getElementById('btn-bibtex'); b.textContent = 'BibTeX Copied!';
   setTimeout(() => b.textContent = 'Copy BibTeX Citation', 1800);
 }
+function setManifestoLang(l) {
+  document.getElementById('manifesto-en').style.display = l === 'en' ? 'block' : 'none';
+  document.getElementById('manifesto-ar').style.display = l === 'ar' ? 'block' : 'none';
+  document.getElementById('btn-m-en').style.background = l === 'en' ? '#fbbf24' : 'transparent';
+  document.getElementById('btn-m-en').style.color = l === 'en' ? '#020617' : '#fbbf24';
+  document.getElementById('btn-m-ar').style.background = l === 'ar' ? '#fbbf24' : 'transparent';
+  document.getElementById('btn-m-ar').style.color = l === 'ar' ? '#020617' : '#fbbf24';
+}
 calcCgt();
 </script>
 </body>
 </html>
+
+
 
 
 
